@@ -70,6 +70,29 @@ Labelled variants used to investigate the News/CW gap (none is the default):
 | `results/` | all experiment results (`results.jsonl`, one line per run) |
 | `scripts/` | experiment sweeps |
 
+## Trained model for the app
+
+`src/predict.py` runs the detector on a single text. The weights in `weights/sgg-atd-all.pt` come from one model trained on
+News, CW and Essay together (default settings, seed 0, 80/20 split), because the app does not know the domain of a text:
+
+```bash
+.venv/bin/python src/train.py --domains news cw essay --seeds 0 --tag app --save weights/sgg-atd-all.pt
+```
+
+| Held-out part of | F1 | AUROC |
+|---|---|---|
+| Essay | 0.806 | 0.923 |
+| CW | 0.544 | 0.567 |
+| News | 0.480 | 0.496 |
+| all three | 0.776 | 0.906 |
+
+Essay makes up 93% of the training texts, and the joint model works only there. On News and CW it is at or near chance,
+below the models trained on one domain. This fits the out-of-domain result below: the cues point in different directions
+in different domains.
+
+For the same input the single-text path gives exactly the probability of the training pipeline. FastText vectors are read
+directly from `models/cc.en.300.bin` on disk, so the 7 GB file is not loaded into memory.
+
 ## Data
 
 The paper takes News, Creative Writing and Student Essay "from Verma et al. (2023)".
@@ -189,8 +212,10 @@ experiment (3 seeds, F1 with AI = positive class):
 | paper, RAIDAR baseline (Table 2) | 0.63 | 0.65 |
 
 None of these closes the gap; AUROC stays around 0.70 in every variant, so the signal itself is weak on
-these two small datasets (about 1k texts, median 40 words). Two further observations:
+these two small datasets (about 1k texts, median 40 words). Further observations:
 
+* Some texts in the "human" half of RAIDAR News read like ChatGPT output ("In conclusion, internet access providers fear ...").
+  We have not measured how many, but label noise of this kind would limit every detector on this set.
 * With many masks in one short text, ALBERT-base-v2 collapses to one token (for example "them" for every
   mask). We checked that this is the model's real behaviour: transformers 4.44 gives identical outputs.
 * Our News/CW numbers are close to the RAIDAR numbers the paper itself reports on the same data.

@@ -49,6 +49,7 @@ class Detector:
         raise NotImplementedError
 
     def metrics(self):
+        """AUROC on texts not seen in training, {"all": x} or one value per domain."""
         return None
 
     def run(self, text):
@@ -69,7 +70,7 @@ class Depth(Detector):
         self.reader.read("The first pass compiles the kernels, so it is done here and not on the first request.")
 
     def metrics(self):
-        return {"auroc": self.w["metrics"]["auroc"], "accuracy": self.w["metrics"]["accuracy"]}
+        return {"all": self.w["metrics"]["auroc"]}
 
     def probability(self, features):
         c = self.w["classifier"]
@@ -109,8 +110,8 @@ class SGGATD(Detector):
         self.model = import_from("baselines/sgg-atd/src", "predict").SGGATDPredictor()
 
     def metrics(self):
-        m = self.model.info["metrics"]["all"]
-        return {"auroc": m["auroc"], "accuracy": m["acc"]}
+        m = self.model.info["metrics"]           # by domain: the average hides that only essays work
+        return {d: m[d]["auroc"] for d in ("essay", "cw", "news")}
 
     def run(self, text):
         r = self.model.predict(text)

@@ -94,7 +94,7 @@ function renderModels() {
 // ---------------------------------------------------------------- view of the opened model
 function facts(m) {
   const parts = [];
-  if (m.metrics) parts.push(t("metrics", { acc: num(m.metrics.accuracy * 100, 0), auc: num(m.metrics.auroc, 2) }));
+  if (m.metrics) parts.push(t("metrics", { list: Object.entries(m.metrics).map(([d, v]) => `${t("domains." + d)} ${num(v, 2)}`.trim()).join(", ") }));
   const node = el("p", { className: "facts" }, parts.join(" "));
   if (m.paper) node.append(parts.length ? " " : "", el("a", { href: m.paper, target: "_blank", rel: "noopener", textContent: t("paper") }));
   return node;

@@ -13,7 +13,8 @@ const TEXT = {
     notEnglish: "Modeller İngilizce metinlerle eğitildi. Başka dillerde sonuç anlamlı olmaz.",
     short: "Metin kısa. 65 kelimenin altında sonuçlar güvenilir değil.",
     missingFiles: "Eksik dosyalar: {f}. Kurulum adımları README dosyasında.",
-    paper: "Makale", metrics: "Eğitimde görmediği metinlerde doğruluk %{acc}, AUROC {auc}.",
+    paper: "Makale", metrics: "Eğitimde görmediği metinlerde AUROC: {list}. 1 kusursuz ayrım, 0,5 yazı tura demek.",
+    domains: { all: "", essay: "öğrenci yazısı", cw: "hikâye", news: "haber" },
     models: {
       depth: { what: "Her kelimenin tahmini, GPT-2-XL'in 48 katmanında nasıl değişiyor?", lead: "" },
       "sgg-atd": {
@@ -76,7 +77,8 @@ const TEXT = {
     notEnglish: "The models were trained on English. Results for other languages mean nothing.",
     short: "Short text. Results below 65 words are not reliable.",
     missingFiles: "Missing files: {f}. The README has the setup steps.",
-    paper: "Paper", metrics: "On texts not seen in training: accuracy {acc}%, AUROC {auc}.",
+    paper: "Paper", metrics: "AUROC on texts not seen in training: {list}. 1 is perfect separation, 0.5 is a coin flip.",
+    domains: { all: "", essay: "student essays", cw: "stories", news: "news" },
     models: {
       depth: { what: "How does the prediction of each word change across the 48 layers of GPT-2-XL?", lead: "" },
       "sgg-atd": {
