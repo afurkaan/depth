@@ -12,6 +12,7 @@ function light(s) {
   const x = Math.min(1, Math.sqrt(Math.max(0, s) / MAX_S)) * (RAMP.length - 1), i = Math.min(RAMP.length - 2, Math.floor(x));
   return RAMP[i].map((c, k) => Math.round(c + (RAMP[i + 1][k] - c) * (x - i)));
 }
+const bare = w => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "") || w;      // without punctuation around it
 const css = c => `rgb(${c})`;
 const svg = (tag, attrs, text) => {
   const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -104,7 +105,7 @@ export class DepthView {
     let best = null;
     this.words.forEach((w, i) => {
       const guess = this.layers[this.L]?.guesses[i]?.trim(), d = this.result.depth[i];
-      if (guess && d != null && this.info.scored[i] && w.length > 4 && w.replace(/\W+$/, "") === guess && (best == null || d > this.result.depth[best])) best = i;
+      if (guess && d != null && this.info.scored[i] && guess.length > 3 && bare(w) === guess && (best == null || d > this.result.depth[best])) best = i;
     });
     return best;
   }
@@ -300,13 +301,13 @@ export class DepthView {
 
   drawGuesses(shown, focus) {
     const word = this.words[focus];
-    this.guessTitle.textContent = word ? t("depth.guessFor", { w: word }) : t("depth.guess");
+    this.guessTitle.textContent = word ? t("depth.guessFor", { w: bare(word) }) : t("depth.guess");
     if (word == null) return this.guesses.replaceChildren();
     const out = [];
     for (let l = 0; l <= shown; l += 4) {
       const g = this.layers[l].guesses[focus];
       if (g == null) continue;
-      const s = el("span", { textContent: g.trim() || "␣", className: g.trim() && word.startsWith(g.trim()) ? "hit" : "" });
+      const s = el("span", { textContent: g.trim() || "␣", className: g.trim() && bare(word).startsWith(g.trim()) ? "hit" : "" });
       s.style.top = (l + .5) * ROW + "px";
       out.push(s);
     }
@@ -315,7 +316,7 @@ export class DepthView {
 
   drawWordInfo(focus) {
     if (!this.wordInfo || this.step !== 3) return;
-    const w = this.words[focus], d = this.result?.depth[focus], n = this.result?.normal[focus];
+    const w = this.words[focus] && bare(this.words[focus]), d = this.result?.depth[focus], n = this.result?.normal[focus];
     this.wordInfo.textContent = w == null ? "" : d == null || n == null ? t("depth.wordSkipped", { w })
       : t("depth.word", { w, l: num(d * this.L, 0), n: num(n * this.L, 0) });
   }
