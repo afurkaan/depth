@@ -9,40 +9,42 @@
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<header class="wrap top">
-  <strong class="brand">DEPTH</strong>
-  <span class="topic" data-t="topic"></span>
-  <div class="lang" role="group" aria-label="Dil / Language">
-    <button type="button" data-lang="tr">Türkçe</button><button type="button" data-lang="en">English</button>
-  </div>
-</header>
-
-<main>
-  <section class="wrap try">
-    <form id="form" class="entry">
-      <div class="entry-head">
-        <label for="text" data-t="textLabel"></label>
-        <label class="pick"><span data-t="samples"></span>
-          <select id="sample"></select>
-        </label>
-      </div>
-      <textarea id="text" spellcheck="false" maxlength="50000" data-ph="placeholder"></textarea>
-      <p id="note" class="note" hidden></p>
-      <div class="entry-foot">
-        <button id="go" class="go" type="submit" data-t="analyze"></button>
-        <button id="clear" class="plain" type="button" data-t="clear"></button>
-        <span id="count" class="muted"></span>
-      </div>
-      <p id="truth" class="truth" hidden></p>
-    </form>
-
-    <div class="models">
-      <h2 data-t="modelsTitle"></h2>
-      <div id="models"></div>
+<div class="surface">
+  <svg class="waves" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#a5d6d3" d="M0 62C200 12 420 20 640 66S1120 128 1440 48V600H0Z"/>
+    <path fill="#68b1b8" d="M0 176C260 232 470 214 700 164S1180 108 1440 180V600H0Z"/>
+    <path fill="#35808f" d="M0 304C220 256 460 262 720 312S1220 356 1440 290V600H0Z"/>
+    <path fill="#175467" d="M0 418C280 462 520 446 760 408S1200 368 1440 424V600H0Z"/>
+    <path fill="#0b3344" d="M0 532C240 496 500 500 740 534S1210 562 1440 522V600H0Z"/>
+  </svg>
+  <header class="wrap top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><use href="icon.svg#mark"/></svg>
+    <strong>DEPTH</strong>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe">TR</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
     </div>
-  </section>
+  </header>
+  <main class="wrap">
+    <form id="form" class="entry">
+      <div class="write">
+        <textarea id="text" spellcheck="false" maxlength="50000" data-ph="placeholder"></textarea>
+        <p id="note" class="note" hidden></p>
+        <div class="foot">
+          <button id="go" class="go" type="submit"></button>
+          <button id="clear" class="plain" type="button" data-t="clear"></button>
+          <span id="count"></span>
+        </div>
+      </div>
+      <div class="samples">
+        <h2 data-t="samples"></h2>
+        <div id="samples"></div>
+      </div>
+    </form>
+  </main>
+</div>
 
-  <section id="inside" class="inside"></section>
-</main>
+<section id="stage" class="stage" hidden></section>
+
+<section id="baselines" class="floor" hidden></section>
 </body>
 </html>

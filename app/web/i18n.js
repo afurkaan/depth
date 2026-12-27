@@ -1,62 +1,42 @@
 // Every visible string of the page, in both languages.
 const TEXT = {
   tr: {
-    topic: "Bu metni insan mı yazdı, yapay zekâ mı?",
-    textLabel: "Metin", samples: "Örnek", placeholder: "İngilizce bir metin yapıştırın",
-    ownText: "Kendi metnim", analyze: "Analiz et", running: "Analiz ediliyor", clear: "Temizle",
-    words: "{n} kelime", modelsTitle: "Modeller",
-    human: "İnsan", ai: "Yapay zekâ", unsure: "Kararsız",
-    conf: "{v} %{p}", truth: "Doğru cevap:", by: "Üreten model: {g}.", source: "Kaynak: {s}.",
-    state: { planned: "Henüz eklenmedi", loading: "Yükleniyor", missing: "Dosyalar eksik", error: "Açılamadı" },
-    failed: "Hata oluştu", noScore: "Metin çok kısa",
-    offline: "Sunucuya ulaşılamıyor. app/server.py çalışıyor mu?",
-    notEnglish: "Modeller İngilizce metinlerle eğitildi. Başka dillerde sonuç anlamlı olmaz.",
-    short: "Metin kısa. 65 kelimenin altında sonuçlar güvenilir değil.",
-    missingFiles: "Eksik dosyalar: {f}. Kurulum adımları README dosyasında.",
-    paper: "Makale", metrics: "Eğitimde görmediği metinlerde AUROC: {list}. 1 kusursuz ayrım, 0,5 yazı tura demek.",
-    domains: { all: "", essay: "öğrenci yazısı", cw: "hikâye", news: "haber" },
-    models: {
-      depth: { what: "Her kelimenin tahmini, GPT-2-XL'in 48 katmanında nasıl değişiyor?", lead: "" },
-      "sgg-atd": {
-        what: "Gizlenen anahtar kelimeleri ALBERT ne kadar doğru tahmin ediyor?",
-        lead: "Model isim ve fiilleri bulur, yüzde 30'unu gizler ve ALBERT'ten tahmin etmesini ister. Asıl kelimeler ile tahminler bir benzerlik grafiğine yerleştirilir, kararı bu grafiği okuyan bir GCN verir.",
-      },
-      "m-range": {
-        what: "Kelimeler arasındaki ilişkiler yakın ve uzak mesafelerde nasıl?",
-        lead: "Donmuş bir dil modelinin son katmanını global, yerel, aralıklı ve rastgele dikkat maskeleriyle inceler, sonuçları birleştirir.",
-      },
-      magret: {
-        what: "Metin yeniden yazdırılınca aslına ne kadar benziyor?",
-        lead: "Metni bir dil modeline yeniden yazdırır, yeni sürümlerin aslına anlamca ve istatistiksel olarak ne kadar yakın olduğunu ölçer.",
-      },
+    text: "Metin", samples: "Örnek metinler", placeholder: "İngilizce bir metin yapıştırın veya yazın",
+    analyze: "Analiz et", running: "Analiz ediliyor", loading: "Modeller yükleniyor", clear: "Temizle", words: "{n} kelime",
+    human: "İnsan", ai: "Yapay zekâ", unsure: "Kararsız", percent: "%{p}", confidence: "Güven",
+    truth: "Gerçek etiket", source: "Kaynak",
+    state: { planned: "Henüz eklenmedi", loading: "Yükleniyor", missing: "Model dosyaları eksik", error: "Model açılamadı" },
+    running1: "Hesaplanıyor", failed: "Analiz tamamlanamadı", noScore: "Metin çok kısa",
+    offline: "Sunucuya bağlanılamıyor.",
+    notEnglish: "Modeller yalnızca İngilizce metinlerle eğitildi.",
+    short: "65 kelimeden kısa metinlerde doğruluk düşüktür.",
+    missingFiles: "Eksik dosyalar: {f}",
+    baselines: "Baseline sonuçları", model: "Model", prediction: "Tahmin", auroc: "Test AUROC", paper: "Makale",
+    domains: { essay: "Öğrenci yazısı", cw: "Hikâye", news: "Haber" },
+    methods: {
+      "sgg-atd": "Kelime maskeleme, benzerlik grafiği ve GCN",
+      "m-range": "Dört farklı dikkat maskesiyle sınıflandırma",
+      magret: "Yeniden yazılan metinlerle benzerlik ölçümü",
     },
-    planned: "Bu modelin kodu henüz depoda yok. Eklendiğinde buradan çalıştırılabilecek.",
     sgg: {
-      idle: "Metni analiz ettiğinizde gizlenen kelimeler ve ALBERT'in tahminleri burada görünür.",
-      count: "{k} anahtar kelimeden {m} tanesi gizlendi. ALBERT {c} tanesini doğru bildi.",
-      legend: "Altı çizili: anahtar kelime. Kutu: gizlenen kelime ve yanında ALBERT'in tahmini. Koyu kutu: doğru tahmin.",
+      open: "Maskelenen kelimeler",
+      count: "{k} anahtar kelimenin {m} tanesi maskelendi, ALBERT bunların {c} tanesini doğru tahmin etti.",
+      hit: "doğru tahmin", miss: "yanlış tahmin (gri: ALBERT'in tahmini)",
     },
     depth: {
-      title: "DEPTH nasıl karar veriyor?",
-      steps: ["Kelimeler", "48 katman", "Katman profili", "Karar"],
-      say: [
-        "GPT-2-XL metni baştan sona okur ve her kelimeyi, ondan önce gelenlere bakarak tahmin etmeye çalışır.",
-        "Tahmin katman katman şekillenir. Parlak kelimeler o katmanda modeli hâlâ şaşırtıyor, koyulaşanlar artık bekleniyor.",
-        "Her katmandaki ortalama şaşkınlık bu metnin profilini verir. Profil, insan ve yapay zekâ metinlerinin ortalamalarıyla karşılaştırılır.",
-        "Sınıflandırıcı profili ve son katmanın istatistiklerini birlikte değerlendirip kararı verir.",
-      ],
-      idle: "Metni analiz ettiğinizde model çalışırken katmanlar burada tek tek dolar.",
-      heat: "Kelimeler (soldan sağa) ve katmanlar (yukarıdan aşağıya)",
-      profile: "Ortalama şaşkınlık", guessFor: "“{w}” yerine tahmin", guess: "Modelin tahmini",
-      low: "bekleniyor", high: "şaşırtıcı",
-      early: "insana göre erken oturan kelime", late: "insana göre geç oturan kelime",
-      layer: "Katman {l}", replay: "Baştan oynat", pause: "Duraklat", play: "Devam et",
-      thisText: "bu metin", humanAvg: "insan", aiAvg: "yapay zekâ",
-      word: "“{w}” yaklaşık {l}. katmanda oturdu. İnsan metinlerinde aynı zorluktaki kelimeler ortalama {n}. katmanda oturuyor.",
-      wordSkipped: "“{w}” puana katılmıyor: öncesinde yeterli bağlam yok ya da tahmini katmanlar boyunca değişmiyor.",
-      pick: "Ayrıntısını görmek için bir kelimeye tıklayın.",
-      truncated: "Metnin yalnızca ilk 512 parçası okundu.",
-      tooShort: "Puanlamak için en az 10 kelimelik bağlam gerekiyor.",
+      prediction: "DEPTH tahmini", title: "Katman analizi",
+      caption: "Satırlar GPT-2-XL'in katmanları, sütunlar metindeki kelimeler. Açık renk, kelimenin o katmanda düşük olasılıkla tahmin edildiğini gösterir.",
+      steps: ["Metin", "GPT-2-XL katmanları", "Katman profili", "Sınıflandırıcı"],
+      heat: "Kelime surprisal değerleri", profile: "Ortalama surprisal",
+      guessFor: "“{w}” tahminleri", guess: "Tahminler",
+      low: "düşük", high: "yüksek", early: "beklenenden sığ", late: "beklenenden derin",
+      layer: "Katman {l}", reading: "Metin okunuyor", deciding: "Sınıflandırılıyor",
+      replay: "Yeniden oynat", pause: "Duraklat", play: "Devam et",
+      thisText: "bu metin", humanAvg: "insan ort.", aiAvg: "yapay zekâ ort.",
+      meanDepth: "Ortalama derinlik", meanNormal: "İnsan referansı", atLayer: "{l}. katman",
+      word: "Kelime", wordDepth: "Derinlik", expected: "Beklenen", difference: "Fark", notScored: "Puanlamaya dahil değil",
+      truncated: "Metnin ilk 512 token'ı analiz edildi.",
+      tooShort: "Analiz için en az 10 kelimelik bağlam gerekir.",
     },
     topics: {
       wrestling: "Güreş belgeselleri", piano: "Alışveriş merkezinde piyano", computers: "Bilgisayarların sınırları",
@@ -65,62 +45,42 @@ const TEXT = {
     },
   },
   en: {
-    topic: "Did a person or an AI write this text?",
-    textLabel: "Text", samples: "Example", placeholder: "Paste an English text",
-    ownText: "My own text", analyze: "Analyze", running: "Analyzing", clear: "Clear",
-    words: "{n} words", modelsTitle: "Models",
-    human: "Human", ai: "AI", unsure: "Unsure",
-    conf: "{v} {p}%", truth: "Correct answer:", by: "Generated by {g}.", source: "Source: {s}.",
-    state: { planned: "Not added yet", loading: "Loading", missing: "Files missing", error: "Failed to load" },
-    failed: "Something went wrong", noScore: "Text too short",
-    offline: "Cannot reach the server. Is app/server.py running?",
-    notEnglish: "The models were trained on English. Results for other languages mean nothing.",
-    short: "Short text. Results below 65 words are not reliable.",
-    missingFiles: "Missing files: {f}. The README has the setup steps.",
-    paper: "Paper", metrics: "AUROC on texts not seen in training: {list}. 1 is perfect separation, 0.5 is a coin flip.",
-    domains: { all: "", essay: "student essays", cw: "stories", news: "news" },
-    models: {
-      depth: { what: "How does the prediction of each word change across the 48 layers of GPT-2-XL?", lead: "" },
-      "sgg-atd": {
-        what: "How well can ALBERT guess keywords that were hidden?",
-        lead: "The model finds nouns and verbs, hides 30 percent of them and asks ALBERT to fill them in. Original words and guesses go into a similarity graph, and a GCN reads that graph to decide.",
-      },
-      "m-range": {
-        what: "How do words relate to each other at short and long range?",
-        lead: "Reads the last layer of a frozen language model through global, local, dilated and random attention masks and combines the results.",
-      },
-      magret: {
-        what: "How close does the text stay to itself when it is rewritten?",
-        lead: "Has a language model rewrite the text, then measures how close the new versions are to the original in meaning and statistics.",
-      },
+    text: "Text", samples: "Example texts", placeholder: "Paste or type an English text",
+    analyze: "Analyze", running: "Analyzing", loading: "Loading models", clear: "Clear", words: "{n} words",
+    human: "Human", ai: "AI", unsure: "Uncertain", percent: "{p}%", confidence: "Confidence",
+    truth: "True label", source: "Source",
+    state: { planned: "Not added yet", loading: "Loading", missing: "Model files missing", error: "Model failed to load" },
+    running1: "Running", failed: "Analysis failed", noScore: "Text too short",
+    offline: "Cannot connect to the server.",
+    notEnglish: "The models were trained on English text only.",
+    short: "Accuracy is low for texts under 65 words.",
+    missingFiles: "Missing files: {f}",
+    baselines: "Baseline results", model: "Model", prediction: "Prediction", auroc: "Test AUROC", paper: "Paper",
+    domains: { essay: "Student essays", cw: "Stories", news: "News" },
+    methods: {
+      "sgg-atd": "Word masking, similarity graph and GCN",
+      "m-range": "Classification with four attention masks",
+      magret: "Similarity to rewritten versions of the text",
     },
-    planned: "The code of this model is not in the repository yet. Once added, it will run from here.",
     sgg: {
-      idle: "Analyze a text to see which words were hidden and what ALBERT guessed.",
-      count: "{m} of {k} keywords were hidden. ALBERT got {c} of them right.",
-      legend: "Underlined: keyword. Box: hidden word, with ALBERT's guess next to it. Dark box: correct guess.",
+      open: "Masked words",
+      count: "{m} of {k} keywords were masked. ALBERT predicted {c} of them correctly.",
+      hit: "correct prediction", miss: "wrong prediction (grey: ALBERT's prediction)",
     },
     depth: {
-      title: "How does DEPTH decide?",
-      steps: ["Words", "48 layers", "Layer profile", "Decision"],
-      say: [
-        "GPT-2-XL reads the text from start to end and tries to predict each word from the ones before it.",
-        "The prediction forms layer by layer. Bright words still surprise the model at that layer, dark ones are expected by now.",
-        "The mean surprise at each layer is the profile of this text. It is compared with the averages of human and AI texts.",
-        "A classifier weighs the profile together with statistics of the last layer and decides.",
-      ],
-      idle: "Analyze a text and the layers fill in here one by one while the model runs.",
-      heat: "Words (left to right) and layers (top to bottom)",
-      profile: "Mean surprise", guessFor: "Guess for “{w}”", guess: "The model's guess",
-      low: "expected", high: "surprising",
-      early: "word that settled earlier than in human text", late: "word that settled later than in human text",
-      layer: "Layer {l}", replay: "Play again", pause: "Pause", play: "Continue",
-      thisText: "this text", humanAvg: "human", aiAvg: "AI",
-      word: "“{w}” settled around layer {l}. Equally hard words in human text settle around layer {n} on average.",
-      wordSkipped: "“{w}” is not scored: too little context before it, or its prediction does not change across layers.",
-      pick: "Click a word to see its details.",
-      truncated: "Only the first 512 tokens of the text were read.",
-      tooShort: "Scoring needs at least 10 words with context.",
+      prediction: "DEPTH prediction", title: "Layer analysis",
+      caption: "Rows are the layers of GPT-2-XL, columns are the words of the text. Light colours mark words that are predicted with low probability at that layer.",
+      steps: ["Text", "GPT-2-XL layers", "Layer profile", "Classifier"],
+      heat: "Word surprisal", profile: "Mean surprisal",
+      guessFor: "“{w}” predictions", guess: "Predictions",
+      low: "low", high: "high", early: "shallower than expected", late: "deeper than expected",
+      layer: "Layer {l}", reading: "Reading text", deciding: "Classifying",
+      replay: "Replay", pause: "Pause", play: "Resume",
+      thisText: "this text", humanAvg: "human avg.", aiAvg: "AI avg.",
+      meanDepth: "Mean depth", meanNormal: "Human reference", atLayer: "layer {l}",
+      word: "Word", wordDepth: "Depth", expected: "Expected", difference: "Difference", notScored: "Not scored",
+      truncated: "The first 512 tokens of the text were analyzed.",
+      tooShort: "The analysis needs at least 10 words of context.",
     },
     topics: {
       wrestling: "Wrestling documentaries", piano: "Piano in a shopping centre", computers: "Limits of computers",
@@ -138,15 +98,26 @@ export function t(path, values = {}) {
   return typeof s === "string" ? s.replace(/\{(\w+)\}/g, (_, k) => values[k] ?? "") : s;
 }
 export const num = (x, digits) => x.toLocaleString(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits });
-export const pct = p => Math.min(99, Math.max(1, Math.round(p * 100)));
-export const verdict = p => p > 0.4 && p < 0.6 ? "unsure" : p >= 0.5 ? "ai" : "human";
-export const tone = p => ({ ai: "is-ai", human: "is-human", unsure: "" })[verdict(p)];
 
-/** "AI 87%": the verdict with the probability of that verdict. */
-export const label = p => verdict(p) === "unsure" ? t("unsure") : t("conf", { v: t(verdict(p)), p: pct(Math.max(p, 1 - p)) });
+export const verdict = p => p > 0.45 && p < 0.55 ? "unsure" : p >= 0.5 ? "ai" : "human";
+export const tone = p => ({ ai: "is-ai", human: "is-human", unsure: "" })[verdict(p)];
+/** Probability of the likelier class, as "72%". */
+export const confidence = p => t("percent", { p: Math.min(99, Math.round(Math.max(p, 1 - p) * 100)) });
 
 export function el(tag, props = {}, ...children) {
   const n = Object.assign(document.createElement(tag), props);
   n.append(...children.filter(c => c != null));
   return n;
 }
+
+/** Human on the left, AI on the right, a marker at the probability. */
+export function gauge(p, running = false) {
+  const bar = el("div", { className: "bar" });
+  if (p != null) { const dot = el("i"); dot.style.left = p * 100 + "%"; bar.append(dot); }
+  const ends = el("div", { className: "ends" }, el("span", { textContent: t("human") }), el("span", { textContent: t("ai") }));
+  return el("div", { className: "gauge" + (p == null ? " empty" : "") + (running ? " running" : "") }, bar, ends);
+}
+
+/** A row of labelled values; pairs with an empty value are left out. */
+export const values = (...pairs) => el("dl", { className: "values" },
+  ...pairs.filter(([, v]) => v != null && v !== "").map(([k, v, cls]) => el("div", {}, el("dt", { textContent: k }), el("dd", { className: cls ?? "", textContent: v }))));

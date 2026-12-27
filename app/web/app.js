@@ -1,11 +1,10 @@
 import { DepthView } from "./depth-view.js";
 import { renderMasked } from "./sgg-view.js";
-import { el, label, lang, num, setLang, t, tone } from "./i18n.js";
+import { confidence, el, gauge, lang, num, setLang, t, tone, values, verdict } from "./i18n.js";
 
 const $ = id => document.getElementById(id);
 const text = $("text");
-let models = [], samples = [], sample = null, open = "depth", offline = false;
-const off = new Set(JSON.parse(localStorage.getItem("off") || "[]"));   // models the user unticked
+let models = [], samples = [], sample = null, offline = false, unfolded = false;
 let run = { text: "", results: {} };                                     // results[id] = {state, result}
 let ticket = 0;                                                          // a newer run cancels an older one
 const depthView = new DepthView();
@@ -14,7 +13,7 @@ const depthView = new DepthView();
 function chooseSample(s) {
   sample = s;
   text.value = s ? s.text : "";
-  $("sample").value = s ? s.id : "";
+  text.scrollTop = 0;
   resetRun();
 }
 
@@ -39,86 +38,73 @@ function renderForm() {
   document.querySelectorAll("[data-t]").forEach(n => n.textContent = t(n.dataset.t));
   document.querySelectorAll("[data-ph]").forEach(n => n.placeholder = t(n.dataset.ph));
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  $("sample").replaceChildren(el("option", { value: "", textContent: t("ownText") }),
-    ...samples.map(s => el("option", { value: s.id, textContent: t("topics." + s.id) })));
-  $("sample").value = sample?.id ?? "";
+  text.setAttribute("aria-label", t("text"));
+  if ($("samples").childElementCount !== samples.length)
+    $("samples").replaceChildren(...samples.map(s => el("button", { type: "button", onclick: () => chooseSample(s) })));
+  samples.forEach((s, i) => {
+    const b = $("samples").children[i];
+    b.textContent = t("topics." + s.id);
+    b.setAttribute("aria-pressed", s === sample);
+  });
 
   const n = wordCount(), busy = Object.values(run.results).some(r => r.state === "running");
+  const loading = !offline && (!models.length || models.some(m => m.state === "loading"));
   $("count").textContent = n ? t("words", { n }) : "";
-  $("go").disabled = busy || !n || !models.some(m => m.state === "ready" && !off.has(m.id));
-  $("go").textContent = t(busy ? "running" : "analyze");
+  $("go").disabled = busy || loading || !n || !models.some(m => m.state === "ready");
+  $("go").textContent = t(busy ? "running" : loading ? "loading" : "analyze");
   const note = offline ? "offline" : n && !looksEnglish(text.value) ? "notEnglish" : n && n < 65 ? "short" : null;
   $("note").hidden = !note;
   $("note").textContent = note ? t(note) : "";
-
-  const finished = !busy && Object.values(run.results).some(r => r.state === "done");
-  $("truth").hidden = !(sample && finished);
-  if (sample && finished) {
-    const kind = sample.ai ? "ai" : "human";
-    $("truth").replaceChildren(t("truth") + " ", el("b", { className: "is-" + kind, textContent: t(kind) }), ". ",
-      sample.generator ? t("by", { g: sample.generator }) + " " : "",
-      el("span", { className: "muted", textContent: t("source", { s: sample.source }) }));
-  }
 }
 
-// ---------------------------------------------------------------- model list
-function renderModels() {
-  $("models").replaceChildren(...models.map(m => {
-    const r = run.results[m.id], ready = m.state === "ready", p = r?.result?.p_ai;
-    let status = "", cls = "";
-    if (!ready) status = t("state." + m.state);
-    else if (r?.state === "error") status = t("failed");
-    else if (r?.state === "done") { status = p == null ? t("noScore") : label(p); cls = p == null ? "" : tone(p); }
-
-    const box = el("input", { type: "checkbox", id: "use-" + m.id, checked: ready && !off.has(m.id), disabled: !ready });
-    box.setAttribute("aria-label", m.name);
-    box.onchange = () => {
-      box.checked ? off.delete(m.id) : off.add(m.id);
-      localStorage.setItem("off", JSON.stringify([...off]));
-      renderForm();
-    };
-    const button = el("button", { type: "button", onclick: () => { open = m.id; render(); } },
-      el("div", { className: "name" }, el("span", { textContent: m.name }), el("span", { className: r?.state === "done" && p != null ? "result " + cls : "state", textContent: status })),
-      el("div", { className: "what", textContent: t(`models.${m.id}.what`) }));
-    button.setAttribute("aria-pressed", open === m.id);
-    if (r && r.state !== "error" && !(r.state === "done" && p == null)) {
-      const fill = el("div", { className: "fill " + cls });
-      if (p != null) { fill.style.left = Math.min(p, .5) * 100 + "%"; fill.style.width = Math.abs(p - .5) * 100 + "%"; }
-      button.append(el("div", { className: "scale" }, el("div", { className: "track " + cls }, fill, el("div", { className: "mid" })),
-        el("div", { className: "ends" }, el("span", { textContent: t("human") }), el("span", { textContent: t("ai") }))));
-    }
-    return el("div", { className: `model${open === m.id ? " open" : ""}${ready ? "" : " off"}${r?.state === "running" ? " running" : ""}` }, box, button);
-  }));
-}
-
-// ---------------------------------------------------------------- view of the opened model
-function facts(m) {
-  const parts = [];
-  if (m.metrics) parts.push(t("metrics", { list: Object.entries(m.metrics).map(([d, v]) => `${t("domains." + d)} ${num(v, 2)}`.trim()).join(", ") }));
-  const node = el("p", { className: "facts" }, parts.join(" "));
-  if (m.paper) node.append(parts.length ? " " : "", el("a", { href: m.paper, target: "_blank", rel: "noopener", textContent: t("paper") }));
-  return node;
-}
-
-function renderInside() {
-  const m = models.find(x => x.id === open), root = $("inside");
-  if (!m) return root.replaceChildren();
-  root.className = "inside " + (m.id === "depth" ? "depth" : "other");
+// ---------------------------------------------------------------- DEPTH, the main view
+function renderStage() {
+  const m = models.find(x => x.id === "depth"), r = run.results.depth, root = $("stage");
+  root.hidden = !run.text || !m;
+  if (root.hidden) return root.replaceChildren();
   const wrap = el("div", { className: "wrap" });
-  if (m.id === "depth") {
-    wrap.append(depthView.node);
-  } else {
-    wrap.append(el("h2", { textContent: m.name }), el("p", { className: "lead", textContent: t(`models.${m.id}.lead`) }));
-    if (m.state === "planned") wrap.append(el("p", { className: "facts", textContent: t("planned") }));
-    if (m.id === "sgg-atd" && m.state !== "missing") wrap.append(...renderMasked(run.text, run.results[m.id]?.result));
-  }
-  if (m.state === "missing") wrap.append(el("p", { className: "facts", textContent: t("missingFiles", { f: m.missing.join(", ") }) }));
-  wrap.append(facts(m));
   root.replaceChildren(wrap);
-  if (m.id === "depth") depthView.render();
+  if (!r || r.state === "error") {
+    wrap.append(el("h2", { textContent: "DEPTH" }), el("p", { textContent: r ? t("failed") : t("state." + m.state) }));
+    if (m.state === "missing") wrap.append(el("p", { textContent: t("missingFiles", { f: m.missing.join(", ") }) }));
+    return;
+  }
+  depthView.sample = sample;
+  depthView.auroc = m.metrics?.all;
+  wrap.append(depthView.node);
+  depthView.render();
 }
 
-function render() { renderForm(); renderModels(); renderInside(); }
+// ---------------------------------------------------------------- baselines
+function baselineRow(m) {
+  const r = run.results[m.id], p = r?.result?.p_ai, done = r?.state === "done";
+  const name = el("div", { className: "who" }, el("h3", { textContent: m.name }), el("p", { textContent: t("methods." + m.id) ?? "" }),
+    m.paper ? el("a", { href: m.paper, target: "_blank", rel: "noopener", textContent: t("paper") }) : null);
+  if (m.state !== "ready")
+    return el("li", { className: "off" }, name, el("p", { className: "state", textContent: t("state." + m.state) }));
+
+  const out = el("div", { className: "out" });
+  if (done && p != null) out.append(el("b", { className: tone(p), textContent: t(verdict(p)) }), el("span", { textContent: `${t("confidence")} ${confidence(p)}` }));
+  else out.append(el("span", { textContent: t(r?.state === "error" ? "failed" : done ? "noScore" : "running1") }));
+  const scores = el("div", { className: "scores" }, el("h4", { textContent: t("auroc") }),
+    values(...Object.entries(m.metrics ?? {}).map(([d, v]) => [t("domains." + d) ?? "", num(v, 2)])));
+  const row = el("li", {}, name, out, gauge(p, r?.state === "running"), m.metrics ? scores : null);
+  if (m.id === "sgg-atd" && done && p != null) {
+    const more = el("details", { open: unfolded }, el("summary", { textContent: t("sgg.open") }), ...renderMasked(run.text, r.result));
+    more.ontoggle = () => { unfolded = more.open; };
+    row.append(more);
+  }
+  return row;
+}
+
+function renderBaselines() {
+  const root = $("baselines");
+  root.hidden = !run.text;
+  root.replaceChildren(el("div", { className: "wrap" }, el("h2", { textContent: t("baselines") }),
+    el("ul", {}, ...models.filter(m => m.id !== "depth").map(baselineRow))));
+}
+
+function render() { renderForm(); renderStage(); renderBaselines(); }
 
 // ---------------------------------------------------------------- running the models
 /** Python counts code points, JavaScript UTF-16 units: shift positions in texts that contain emoji and the like. */
@@ -140,8 +126,8 @@ async function analyze(id, mine) {
   const finish = (state, result) => {
     if (mine !== ticket) return;
     Object.assign(slot, { state, result });
-    renderForm(); renderModels();
-    if (open === id && id !== "depth") renderInside();
+    renderForm(); renderBaselines();
+    if (id === "depth" && state === "error") renderStage();
   };
   try {
     const res = await fetch("/api/analyze", {
@@ -157,7 +143,7 @@ async function analyze(id, mine) {
       buffer = lines.pop();
       for (const e of lines.map(l => fix(JSON.parse(l)))) {
         if (e.type === "error") throw new Error("model");
-        // the verdict of DEPTH appears in the list when its animation gets there
+        // DEPTH counts as finished when its animation gets to the verdict
         if (id === "depth") depthView.push(e, run.text, () => finish("done", e));
         last = e;
       }
@@ -173,19 +159,17 @@ async function analyze(id, mine) {
 $("form").onsubmit = e => {
   e.preventDefault();
   const mine = ++ticket;
-  const chosen = models.filter(m => m.state === "ready" && !off.has(m.id)).map(m => m.id);
+  const chosen = models.filter(m => m.state === "ready").map(m => m.id);
   run = { text: text.value, results: Object.fromEntries(chosen.map(id => [id, { state: "running" }])) };
   depthView.reset();
-  if (!chosen.includes(open)) open = chosen[0];
   render();
   chosen.forEach(id => analyze(id, mine));
-  $("inside").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
+  $("stage").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
 };
 text.oninput = () => {
   if (sample && text.value !== sample.text) sample = null;
   if (run.text) resetRun(); else renderForm();
 };
-$("sample").onchange = e => chooseSample(samples.find(s => s.id === e.target.value) ?? null);
 $("clear").onclick = () => { chooseSample(null); text.focus(); };
 document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { setLang(b.dataset.lang); render(); });
 

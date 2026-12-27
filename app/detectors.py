@@ -1,7 +1,7 @@
 """The detectors the app can run. To add one, write a class like SGGATD below and put it in DETECTORS.
 
 A detector has:
-  id, name     shown in the list; texts for the page live in web/i18n.js under models.<id>
+  id, name     shown in the list; texts for the page live in web/i18n.js under methods.<id>
   paper        link or None
   missing()    list of files that must exist, empty when it can run
   load()       load weights once, at start-up

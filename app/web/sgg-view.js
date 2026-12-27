@@ -1,23 +1,17 @@
 import { el, t } from "./i18n.js";
 
-/** The text with its keywords, the hidden ones shown together with ALBERT's guess. */
+/** The text with its masked words, each with ALBERT's prediction where that was wrong. */
 export function renderMasked(text, result) {
-  if (!result) return [el("p", { className: "facts", textContent: t("sgg.idle") })];
-  const hidden = new Map(result.masked.map(m => [m.start, m]));
   const node = el("div", { className: "masked" });
-  let at = 0;
-  for (const [start, end] of result.keywords) {
-    node.append(text.slice(at, start));
-    const m = hidden.get(start), word = text.slice(start, end);
-    if (m) {
-      const hit = m.guess === word.toLowerCase();
-      node.append(el("span", { className: "gap" + (hit ? " hit" : "") }, el("b", { textContent: word }), hit ? null : el("em", { textContent: m.guess })));
-    } else node.append(el("span", { className: "kw", textContent: word }));
-    at = end;
+  let at = 0, right = 0;
+  for (const m of [...result.masked].sort((a, b) => a.start - b.start)) {
+    const word = text.slice(m.start, m.end), hit = m.guess === word.toLowerCase();
+    right += hit;
+    node.append(text.slice(at, m.start),
+      el("span", { className: "gap" + (hit ? " hit" : "") }, el("b", { textContent: word }), hit ? null : el("em", { textContent: m.guess })));
+    at = m.end;
   }
   node.append(text.slice(at));
-  const right = result.masked.filter(m => m.guess === m.word.toLowerCase()).length;
-  return [node,
-    el("p", { className: "lead", textContent: t("sgg.count", { k: result.keywords.length, m: result.masked.length, c: right }) }),
-    el("p", { className: "facts", textContent: t("sgg.legend") })];
+  return [el("p", { textContent: t("sgg.count", { k: result.keywords.length, m: result.masked.length, c: right }) }), node,
+    el("p", { className: "keys" }, el("span", {}, el("i", { className: "box hit" }), t("sgg.hit")), el("span", {}, el("i", { className: "box" }), t("sgg.miss")))];
 }

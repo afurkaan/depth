@@ -32,7 +32,7 @@ bash app/download_models.sh
 ```
 
 Then open http://localhost:8000. The first start takes a minute or so while the models load. A detector whose files are
-missing is listed but cannot be selected, so the app also runs with only one of the downloads
+missing is listed with a note and skipped, so the app also runs with only one of the downloads
 (`bash app/download_models.sh depth` or `... sgg-atd`).
 
 On an Apple M1 with 16 GB of memory, DEPTH reads a text of about 200 tokens in a few seconds. CUDA is used when available.
@@ -46,7 +46,7 @@ On an Apple M1 with 16 GB of memory, DEPTH reads a text of about 200 tokens in a
    `run` must end with `{"type": "result", "p_ai": <probability between 0 and 1>}`.
 3. Add extra packages to `requirements.txt`.
 
-The page picks it up without further changes. Its texts are in [`app/web/i18n.js`](app/web/i18n.js) under `models`.
+The page picks it up without further changes. Its one-line description is in [`app/web/i18n.js`](app/web/i18n.js) under `methods`.
 
 ## Examples in the app
 
