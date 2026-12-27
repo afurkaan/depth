@@ -1,0 +1,128 @@
+"""The detectors the app can run. To add one, write a class like SGGATD below and put it in DETECTORS.
+
+A detector has:
+  id, name     shown in the list; texts for the page live in web/i18n.js under models.<id>
+  paper        link or None
+  missing()    list of files that must exist, empty when it can run
+  load()       load weights once, at start-up
+  run(text)    generator of dicts. The last one must be {"type": "result", "p_ai": float or None, ...};
+               earlier ones are optional progress for the page.
+"""
+import importlib
+import json
+import os
+import sys
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def import_from(folder, name):
+    """Import <folder>/<name>.py. Baselines all have files such as train.py, so their modules are taken
+    out of sys.modules afterwards and cannot be mixed up."""
+    folder = os.path.join(ROOT, folder)
+    sys.path.insert(0, folder)
+    try:
+        return importlib.import_module(name)
+    finally:
+        sys.path.remove(folder)
+        for key, mod in list(sys.modules.items()):
+            if (getattr(mod, "__file__", None) or "").startswith(folder + os.sep):
+                del sys.modules[key]
+
+
+def rounded(values, digits):
+    return [None if v is None or not np.isfinite(v) else round(float(v), digits) for v in values]
+
+
+class Detector:
+    id = name = paper = None
+    files = []            # needed files, relative to the repository
+    planned = False       # True: listed, but the code is not in the repository yet
+
+    def missing(self):
+        return [f for f in self.files if not os.path.exists(os.path.join(ROOT, f))]
+
+    def load(self):
+        raise NotImplementedError
+
+    def metrics(self):
+        return None
+
+    def run(self, text):
+        raise NotImplementedError
+
+
+class Depth(Detector):
+    id, name = "depth", "DEPTH"
+    files = ["depth/models/gpt2-xl/model.safetensors", "depth/models/lens-gpt2-xl/params.pt", "depth/weights/gpt2-xl.json"]
+
+    def load(self):
+        sys.path.insert(0, ROOT)
+        from depth.scorer import DepthReader, HumanReference, residual_score
+        self.w = json.load(open(os.path.join(ROOT, self.files[2])))
+        self.reference = HumanReference(**self.w["reference"])
+        self.residual_score = residual_score
+        self.reader = DepthReader()
+        self.reader.read("The first pass compiles the kernels, so it is done here and not on the first request.")
+
+    def metrics(self):
+        return {"auroc": self.w["metrics"]["auroc"], "accuracy": self.w["metrics"]["accuracy"]}
+
+    def probability(self, features):
+        c = self.w["classifier"]
+        z = (features - np.array(c["mean"])) / np.array(c["scale"])
+        return float(1 / (1 + np.exp(-(z @ np.array(c["coef"]) + c["intercept"]))))
+
+    def run(self, text):
+        for event in self.reader.stream(text):
+            if event[0] == "words":
+                _, words, scored, truncated, n_tokens = event
+                yield {"type": "words", "spans": [[a, b] for _, a, b in words], "scored": scored.tolist(),
+                       "truncated": truncated, "tokens": n_tokens, "layers": self.reader.n_layers,
+                       "profiles": {k: rounded(v, 3) for k, v in self.w["profiles"].items()}}
+            elif event[0] == "layer":
+                _, layer, surprisal, guesses = event
+                yield {"type": "layer", "layer": layer, "surprisal": rounded(surprisal, 2),
+                       "guesses": [guesses.get(i) for i in range(len(surprisal))]}
+            else:
+                r = event[1]
+                residual, score = self.residual_score(r, self.reference)
+                normal = np.where(np.isnan(residual), np.nan, r.depth - residual)
+                enough = score is not None and np.isfinite(r.features).all()
+                yield {"type": "result", "p_ai": self.probability(r.features) if enough else None,
+                       "depth": rounded(r.depth, 3), "residual": rounded(residual, 3), "normal": rounded(normal, 3),
+                       "profile": rounded(r.profile, 3), "score": score, "scored_tokens": r.n_scored_tokens}
+
+
+class SGGATD(Detector):
+    id, name = "sgg-atd", "SGG-ATD"
+    paper = "https://aclanthology.org/2025.findings-ijcnlp.84/"
+    files = ["baselines/sgg-atd/weights/sgg-atd-all.pt", "baselines/sgg-atd/models/cc.en.300.bin"]
+
+    def load(self):
+        self.model = import_from("baselines/sgg-atd/src", "predict").SGGATDPredictor()
+
+    def metrics(self):
+        m = self.model.info["metrics"]["all"]
+        return {"auroc": m["auroc"], "accuracy": m["acc"]}
+
+    def run(self, text):
+        r = self.model.predict(text)
+        if not r["masked"]:
+            r["p_ai"] = None                 # no nouns or verbs: nothing to judge
+        yield {"type": "result", **r}
+
+
+class MRangeDetector(Detector):
+    id, name, planned = "m-range", "M-RangeDetector", True
+    paper = "https://aclanthology.org/2025.findings-acl.469/"
+
+
+class MAGRET(Detector):
+    id, name, planned = "magret", "MAGRET", True
+    paper = "https://aclanthology.org/2025.coling-main.557/"
+
+
+DETECTORS = [Depth(), SGGATD(), MRangeDetector(), MAGRET()]

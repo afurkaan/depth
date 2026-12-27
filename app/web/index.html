@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEPTH</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="wrap top">
+  <strong class="brand">DEPTH</strong>
+  <span class="topic" data-t="topic"></span>
+  <div class="lang" role="group" aria-label="Dil / Language">
+    <button type="button" data-lang="tr">Türkçe</button><button type="button" data-lang="en">English</button>
+  </div>
+</header>
+
+<main>
+  <section class="wrap try">
+    <form id="form" class="entry">
+      <div class="entry-head">
+        <label for="text" data-t="textLabel"></label>
+        <label class="pick"><span data-t="samples"></span>
+          <select id="sample"></select>
+        </label>
+      </div>
+      <textarea id="text" spellcheck="false" maxlength="50000" data-ph="placeholder"></textarea>
+      <p id="note" class="note" hidden></p>
+      <div class="entry-foot">
+        <button id="go" class="go" type="submit" data-t="analyze"></button>
+        <button id="clear" class="plain" type="button" data-t="clear"></button>
+        <span id="count" class="muted"></span>
+      </div>
+      <p id="truth" class="truth" hidden></p>
+    </form>
+
+    <div class="models">
+      <h2 data-t="modelsTitle"></h2>
+      <div id="models"></div>
+    </div>
+  </section>
+
+  <section id="inside" class="inside"></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "wrestling",
+  "text": "Documentary filmmakers have studied the lives of wrestlers and the effects the profession has on them and their families. The 1999 theatrical documentary Beyond the Mat focused on Terry Funk, a wrestler nearing retirement; Mick Foley, a wrestler within his prime; Jake Roberts, a former star fallen from grace; and a school of wrestling student trying to break into the business. The 2005 release Lipstick and Dynamite, Piss and Vinegar: The First Ladies of Wrestling chronicled the development of women's wrestling throughout the 20th century. Pro wrestling has been featured several times on HBO's Real Sports with Bryant Gumbel. MTV's documentary series True Life featured two episodes titled \"I'm a Professional Wrestler\" and \"I Want to Be a Professional Wrestler.\" Other documentaries have been produced by The Learning Channel (The Secret World of Professional Wrestling) and AE (Hitman Hart: Wrestling with Shadows). Bloodstained Memoirs explored the careers of several pro wrestlers, including Chris Jericho, Rob Van Dam and Roddy Piper.",
+  "ai": false,
+  "generator": null,
+  "source": "MAGE test, SQuAD"
+ },
+ {
+  "id": "piano",
+  "text": "The star wore a Gary Barlow mask as he began playing Could It Be Magic on a piano at Cabot Circus shopping centre. Shoppers watching the mystery performer were astonished to learn that it was none other than the Take That frontman. The impromptu performance was part of a new campaign from Cabot Circus, which is encouraging shoppers to \"Listen With Your Eyes\" and explore the centre's range of iconic stores in a new way. Barlow's surprise performance was designed to encourage shoppers to look beyond what they expect from their usual shopping experience and try something different. Barlow said: \"It's great to be here in Bristol for this special performance. I hope it inspires people to stop, listen, and enjoy all that Cabot Circus has to offer - you never know what you might find.\"",
+  "ai": true,
+  "generator": "GPT-3.5 (text-davinci-003)",
+  "source": "MAGE test, XSum"
+ },
+ {
+  "id": "computers",
+  "text": "In conclusion computers cannot do everything. Since they are present in most electronic items they can carry out a huge number of actions. However not every action involves electronics and so there are still some actions that computers cannot do. Most actions that computers cannot do have a relation to humans. Humans can move whereas computers cannot. Humans can think and feel whereas computers cannot. This may only be true for the present time since research is being carried out all the time. However, computers will not bring happiness to the lives of people for a very long time, due to its annoying habit of letting people down.",
+  "ai": false,
+  "generator": null,
+  "source": "RAIDAR, Student Essay"
+ },
+ {
+  "id": "tensor",
+  "text": "Tensor completion is a challenging problem with various applications. Many related models based on the low-rank prior of the tensor have been proposed. However, the low-rank prior may not be able to capture all the underlying structures of the tensor, which can negatively impact the accuracy of tensor completion. Therefore, researchers have proposed more advanced regularizations, such as sparsity and smoothness constraints, to improve the performance of tensor completion models. Some applications of tensor completion include image and video processing, recommendation systems, and neuroscience. In image and video processing, tensor completion is used for image and video inpainting, which involves filling in missing or corrupted parts of an image or video. In recommendation systems, tensor completion is used to predict missing ratings in user-item matrices. In neuroscience, tensor completion can be used to reconstruct 3D images of brain structures from 2D image slices. Overall, tensor completion is an important problem with numerous applications, and researchers continue to develop new models and algorithms to improve its accuracy and efficiency.",
+  "ai": true,
+  "generator": "GPT-3.5 Turbo",
+  "source": "MAGE test, SciGen"
+ },
+ {
+  "id": "stars",
+  "text": "'Do you ever think,' she said, 'about what it's like, up there?' Alec's eyes fell closed. His breath was calm and steady. He thought about the way the stars shone, burned in white hot fury and how their tiny glints of light lit up the dark night sky. He thought about how tiny he was compared to their majesty, their brilliance and the sheer vastness of their beauty. He thought of how they became his guide when times were tough, when life's obstacles felt insurmountable. 'Sometimes I do,' he said, and he opened his eyes. 'It gives me hope, it makes me feel like I'm part of something bigger. A part of something timeless.' Cas smiled. 'Me too,' she said and snuggled closer.",
+  "ai": true,
+  "generator": "GPT-3.5 Turbo",
+  "source": "RAIDAR, Creative Writing"
+ },
+ {
+  "id": "striker",
+  "text": "The 25-year-old American born striker made 37 appearances and scored seven goals during his 12 months at Tynecastle. Johnsen also made his first international appearance for Norway while a Hearts player. The Edinburgh club has strengthened up front, signing Kyle Lafferty during this transfer window. Johnsen was brought to Hearts by former head coach Robbie Neilson after leaving Bulgarian club Litex Lovech. And Neilson's successor, Ian Cathro, had to deny reports of an argument with the striker at half-time during a game against St Johnstone in May. Den Haag, managed by Alfons Groenendijk, the former Manchester City midfielder and former Ajax assistant, finished 11th in the Eredivisie last season.",
+  "ai": false,
+  "generator": null,
+  "source": "MAGE test, XSum"
+ },
+ {
+  "id": "nonsense",
+  "text": "To begin with, nonsense poetry challenges the traditional notion of language as a tool for communication and understanding. Conventionally, language is used to convey information in a meaningful and logical manner that can be understood by all. The use of syntax, grammar, and vocabulary allows people to communicate in a clear and comprehensible manner. However, nonsense poetry defies this convention by creating words and phrases that have no clear meaning or purpose. For instance, Edward Lear's \"The Owl and the Pussycat\" features characters like \"runcible spoon\" and \"bong tree,\" which have no real-life equivalent but are used to create a whimsical and imaginative world for the readers. Here, language is not used to convey information but instead to create a mood and atmosphere that is enjoyable and entertaining.",
+  "ai": true,
+  "generator": "GPT-3.5 Turbo",
+  "source": "RAIDAR, Student Essay"
+ },
+ {
+  "id": "hci",
+  "text": "Human computer interaction (HCI) involves a multidisciplinary fusion of technologies, through which the control of external devices could be achieved by monitoring physiological status of users. However, physiological biosignals often vary across users and recording sessions due to unstable physicalmental conditions and task-irrelevant activities. To deal with this challenge, we propose a method of adversarial feature encoding with the concept of a Rateless Autoencoder (RAE), in order to exploit disentangled, nuisance-robust, and universal representations. We achieve a good trade-off between user-specific and task-relevant features by making use of the stochastic disentanglement of the latent representations by adopting additional adversarial networks. The proposed model is applicable to a wider range of unknown users and tasks as well as different classifiers. Results on cross-subject transfer evaluations show the advantages of the proposed framework, with up to an 11.6 improvement in the average subject-transfer classification accuracy.",
+  "ai": false,
+  "generator": null,
+  "source": "MAGE test, SciGen"
+ },
+ {
+  "id": "sandy",
+  "text": "Sandy rolled her eyes again as she tabbed through Social media. The device, when inactive, looked like a clear piece of plastic that could be folded and stretched. It had no buttons whatsoever, because it didn't need any. There were no ports to plug into a power outlet (an out dated home accessory) because the device remained powered through solar energy. She smirked as her father continued to grumble at the kitchen table about how kids these days didn't understand anything and how the government spent too much time in other peoples business.",
+  "ai": false,
+  "generator": null,
+  "source": "RAIDAR, Creative Writing"
+ },
+ {
+  "id": "sandiego",
+  "text": "Downtown San Diego is the central business district of San Diego, though the city is filled with business districts. These include Carmel Valley, Del Mar Heights, Mission Valley, Rancho Bernardo, Sorrento Valley, and Torrey Pines. Downtown San Diego is home to many businesses, including numerous banks, law firms, government offices, corporate headquarters, and a wide variety of shops and restaurants. It is also the hub of the city's nightlife, with numerous bars, nightclubs, and live music venues. The area is also home to a number of popular attractions, such as the USS Midway Museum, the San Diego Zoo, and Seaport Village.",
+  "ai": true,
+  "generator": "GPT-3.5 (text-davinci-003)",
+  "source": "MAGE test, SQuAD"
+ }
+]
