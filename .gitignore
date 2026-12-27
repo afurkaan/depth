@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# DEPTH project: large files stay out of git
+data/
+cache/
+models/
+nltk_data/
+logs/
+checkpoints/
+.DS_Store
