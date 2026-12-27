@@ -86,7 +86,7 @@ News, CW and Essay together (default settings, seed 0, 80/20 split), because the
 | News | 0.480 | 0.496 |
 | all three | 0.776 | 0.906 |
 
-Essay makes up 93% of the training texts, and the joint model works only there. On News and CW it is at or near chance,
+Essay makes up 92% of the training texts, and the joint model works only there. On News and CW it is at or near chance,
 below the models trained on one domain. This fits the out-of-domain result below: the cues point in different directions
 in different domains.
 

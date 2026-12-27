@@ -152,47 +152,43 @@ class DepthReader:
         queue, stats = Queue(), {}
 
         def run():
+            # The worker holds the lock, not this generator: when a reader leaves half-way (page closed, new
+            # text), the generator is never resumed, but the worker still finishes and frees the model.
             hooks = []
-            try:
-                blocks = self.model.transformer.h
+            with self.lock:
+                try:
+                    def on_input(layer):
+                        def hook(_module, args, kwargs):
+                            h = args[0] if args else kwargs["hidden_states"]
+                            queue.put((layer, *self._readout(h[0], layer, targets, guess_at)))
+                        return hook
 
-                def on_input(layer):
-                    def hook(_module, args, kwargs):
-                        h = args[0] if args else kwargs["hidden_states"]
-                        queue.put((layer, *self._readout(h[0], layer, targets, guess_at)))
-                    return hook
+                    for i, block in enumerate(self.model.transformer.h):
+                        hooks.append(block.register_forward_pre_hook(on_input(i), with_kwargs=True))
+                    with torch.inference_mode():
+                        out = self.model.transformer(torch.tensor([ids], device=self.device), use_cache=False)
+                        queue.put((self.n_layers, *self._readout(out.last_hidden_state[0], self.n_layers, targets, guess_at)))
+                    queue.put(None)
+                except Exception as e:                   # hand the error to the consumer
+                    queue.put(e)
+                finally:
+                    for h in hooks:
+                        h.remove()
 
-                for i, block in enumerate(blocks):
-                    hooks.append(block.register_forward_pre_hook(on_input(i), with_kwargs=True))
-                with torch.inference_mode():
-                    out = self.model.transformer(torch.tensor([ids], device=self.device), use_cache=False)
-                    queue.put((self.n_layers, *self._readout(out.last_hidden_state[0], self.n_layers, targets, guess_at)))
-                queue.put(None)
-            except Exception as e:                       # hand the error to the consumer
-                queue.put(e)
-            finally:
-                for h in hooks:
-                    h.remove()
-
-        with self.lock:
-            worker = threading.Thread(target=run, daemon=True)
-            worker.start()
-            try:
-                while (item := queue.get()) is not None:
-                    if isinstance(item, Exception):
-                        raise item
-                    layer, s, extra = item
-                    token_s[layer] = s
-                    for i in words_ok:
-                        curves[i, layer] = s[[t - 1 for t in groups[i]]].sum()
-                    if layer == self.n_layers:
-                        stats = extra
-                    words_guess = {}
-                    if "guess" in extra:
-                        words_guess = dict(zip(words_ok, (self.tok.decode([g]) for g in extra["guess"])))
-                    yield "layer", layer, curves[:, layer], words_guess
-            finally:
-                worker.join()
+        threading.Thread(target=run, daemon=True).start()
+        while (item := queue.get()) is not None:
+            if isinstance(item, Exception):
+                raise item
+            layer, s, extra = item
+            token_s[layer] = s
+            for i in words_ok:
+                curves[i, layer] = s[[t - 1 for t in groups[i]]].sum()
+            if layer == self.n_layers:
+                stats = extra
+            words_guess = {}
+            if "guess" in extra:
+                words_guess = dict(zip(words_ok, (self.tok.decode([g]) for g in extra["guess"])))
+            yield "layer", layer, curves[:, layer], words_guess
 
         keep = slice(SKIP, None)
         s = token_s[:, keep]
