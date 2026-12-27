@@ -39,6 +39,7 @@ export class DepthView {
       this.info = e; this.text = text;
       this.words = e.spans.map(([a, b]) => text.slice(a, b));
       this.L = e.layers;
+      this.picked = this.firstExample(); this.auto = true;
       this.clock = 0; this.playing = true; this.last = null;
       this.render();
       this.frame = requestAnimationFrame(n => this.tick(n));
@@ -46,7 +47,8 @@ export class DepthView {
       this.layers[e.layer] = e;
     } else if (e.type === "result") {
       this.result = e; this.onEnd = onEnd;
-      this.picked ??= this.goodExample();
+      // keep the word chosen at the start unless a clearer one exists and the reader has not got far yet
+      if (this.auto && this.shown < 12) this.picked = this.goodExample() ?? this.picked;
       if (this.layers.length <= this.L) { this.clock = this.end; }        // text too short to run
       if (still()) this.clock = this.end;
     }
@@ -63,7 +65,7 @@ export class DepthView {
   }
 
   tick(now) {
-    const dt = this.last ? Math.min(60, now - this.last) : 0;
+    const dt = this.last ? Math.min(300, now - this.last) : 0;
     this.last = now;
     if (this.playing) {
       let next = this.clock + dt;
@@ -85,6 +87,14 @@ export class DepthView {
   }
 
   replay() { cancelAnimationFrame(this.frame); this.clock = 0; this.last = null; this.playing = true; this.render(); this.frame = requestAnimationFrame(n => this.tick(n)); }
+
+  /** Before the model has finished: a long word seen earlier in the text is likely to be guessed in the end. */
+  firstExample() {
+    const plain = this.words.map(w => w.replace(/\W+$/, "").toLowerCase());
+    const ok = plain.map((w, i) => i).filter(i => this.info.scored[i] && /^[a-z]{4,}$/.test(plain[i]));
+    const long = l => l.reduce((a, b) => a == null || plain[b].length > plain[a].length ? b : a, null);
+    return long(ok.filter(i => plain.indexOf(plain[i]) < i)) ?? long(ok);
+  }
 
   /** A word the model misses at first and gets right at the end; the latest one to settle. */
   goodExample() {
@@ -159,12 +169,18 @@ export class DepthView {
   }
 
   outcome() {
-    const r = this.result, p = r.p_ai;
     this.wordInfo = el("p");
-    return el("div", { className: "outcome" },
-      el("div", {}, p == null ? el("p", { textContent: t("depth.tooShort") }) : el("p", { className: "big " + tone(p), textContent: label(p) }),
-        this.info.truncated ? el("p", { className: "muted", textContent: t("depth.truncated") }) : null),
-      el("div", {}, this.wordInfo, el("p", { className: "muted", textContent: t("depth.pick") })));
+    return el("div", { className: "outcome" }, this.wordInfo, el("p", { className: "muted", textContent: t("depth.pick") }),
+      this.info.truncated ? el("p", { className: "muted", textContent: t("depth.truncated") }) : null);
+  }
+
+  /** Bring the picked word into view inside the text box, without moving the page. */
+  reveal() {
+    const s = this.spans?.[this.picked], box = this.reading;
+    if (!s || this.revealed === s) return;
+    this.revealed = s;
+    const y = s.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    if (y < 0 || y > box.clientHeight - 32) box.scrollTop += y - box.clientHeight / 2;
   }
 
   wordAt(e) {
@@ -172,13 +188,15 @@ export class DepthView {
     return this.words.length ? Math.max(0, Math.min(this.words.length - 1, Math.floor((e.clientX - b.left) / b.width * this.words.length))) : null;
   }
   hover(i) { if (this.hot !== i) { this.hot = i; this.draw(); } }
-  pick(i) { this.picked = i; this.draw(); }
+  pick(i) { this.picked = i; this.auto = false; this.draw(); }
 
   // -------------------------------------------------------------- drawing one moment
   draw() {
     const idle = !this.info, step = idle ? -1 : this.step, shown = idle ? -1 : this.shown;
     this.steps.forEach((li, i) => li.className = i === step ? "on" : i < step ? "past" : "");
-    this.say.textContent = idle ? t("depth.idle") : t("depth.say")[step];
+    const text = idle ? t("depth.idle") : t("depth.say")[step], p = this.result?.p_ai;
+    if (step === 3) this.say.replaceChildren(p == null ? t("depth.tooShort") : el("b", { className: tone(p), textContent: label(p) }), p == null ? "" : text);
+    else this.say.textContent = text;
     const l = Math.max(0, shown);
     this.slider.value = l;
     this.layerLabel.textContent = t("depth.layer", { l });
@@ -191,6 +209,7 @@ export class DepthView {
     this.drawProfile(shown);
     this.drawGuesses(shown, focus);
     this.drawWordInfo(focus);
+    this.reveal();
   }
 
   drawReading(shown, focus) {
@@ -221,7 +240,7 @@ export class DepthView {
         if (row[i] == null) continue;
         g.globalAlpha = this.info.scored[i] ? 1 : .45;
         g.fillStyle = css(light(row[i]));
-        g.fillRect(i * cw, l * ROW, cw - gap, ROW - (cw >= 5 ? .5 : 0));
+        g.fillRect(i * cw, l * ROW, cw - gap, ROW);
       }
     }
     g.globalAlpha = 1;
@@ -240,7 +259,7 @@ export class DepthView {
 
   drawAxis(shown, step) {
     const L = this.L ?? 48, y = l => (l + .5) * ROW + "px";
-    const marks = [0, 12, 24, 36, 48].filter(l => l <= L).map(l => { const s = el("span", { textContent: l }); s.style.top = y(l); return s; });
+    const marks = [0, 12, 24, 36, 48].filter(l => l <= L && !(step === 1 && Math.abs(l - shown) < 3)).map(l => { const s = el("span", { textContent: l }); s.style.top = y(l); return s; });
     if (shown >= 0 && step === 1) { const s = el("span", { className: "now", textContent: shown }); s.style.top = y(shown); marks.push(s); }
     this.axis.replaceChildren(...marks);
   }

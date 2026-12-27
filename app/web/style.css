@@ -68,7 +68,7 @@ b.is-ai,b.is-human{font-weight:700}
 @keyframes run{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
 
 /* inside view */
-.inside{padding-block:24px 48px;min-height:560px}
+.inside{padding-block:24px 48px;min-height:max(560px,100vh)}
 .inside h2{font-size:26px;font-weight:750;line-height:1.2}
 .inside.depth{background:var(--sea);color:var(--foam)}
 .inside.depth :focus-visible{outline-color:#f4efcf}
@@ -82,7 +82,7 @@ b.is-ai,b.is-human{font-weight:700}
 .steps li{border-top:3px solid var(--sea-line);padding-top:8px;color:var(--foam-muted);transition:color .3s,border-color .3s}
 .steps li.on{color:#fff;border-color:#f4efcf;font-weight:650}
 .steps li.past{border-color:#7fa9ae}
-.say{min-height:1.5em;max-width:120ch;margin-top:12px}
+.say{min-height:38px;line-height:38px;margin-top:12px}
 
 .reading{font:18px/1.75 SourceSerif,Georgia,serif;max-height:165px;overflow:auto;margin-top:10px;white-space:pre-wrap;scrollbar-color:#4d7c8b transparent}
 .reading span{padding:2px 1px;border-radius:3px;cursor:pointer}
@@ -90,7 +90,7 @@ b.is-ai,b.is-human{font-weight:700}
 .reading .unread{opacity:.45}
 
 .water{display:grid;grid-template-columns:46px minmax(0,1fr) 250px 150px;column-gap:16px;margin-top:16px}
-.water h3{font-size:15px;font-weight:600;margin:0 0 8px;line-height:1.3;color:var(--foam);align-self:end}
+.water h3{font-size:15px;font-weight:600;margin:0 0 8px;line-height:1.3;min-height:2.6em;display:flex;align-items:flex-end;color:var(--foam)}
 .axis,.guesses{position:relative;font-size:14px;color:var(--foam-muted)}
 .axis span,.guesses span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}
 .axis .now{color:#0c3547;background:#f4efcf;border-radius:4px;padding:0 5px;font-weight:700;z-index:1}
@@ -105,12 +105,12 @@ b.is-ai,b.is-human{font-weight:700}
 .controls{display:flex;align-items:center;gap:16px;margin-top:18px}
 .controls button{height:44px;padding:0 18px;border:1px solid #6f98a5;border-radius:8px;background:none;color:var(--foam);font-weight:600}
 .controls button:hover{background:#17485d}
-.controls input{flex:1;max-width:420px;height:44px;accent-color:#f4efcf}
+.controls input{flex:1;max-width:420px;height:44px;accent-color:#f4efcf;color-scheme:dark}
 .controls label{color:var(--foam-muted)}
-.outcome{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 44px;margin-top:26px;padding-top:22px;border-top:1px solid var(--sea-line)}
-.outcome .big{font-size:34px;font-weight:750;line-height:1.15}
-.outcome .is-ai{color:var(--ai-sea)}.outcome .is-human{color:var(--human-sea)}
-.outcome p+p{margin-top:8px}
+.outcome{margin-top:20px}
+.say b{font-size:30px;font-weight:750;margin-right:18px}
+.say .is-ai{color:var(--ai-sea)}.say .is-human{color:var(--human-sea)}
+.outcome p+p{margin-top:4px}
 .outcome .muted{color:var(--foam-muted)}
 .idle .water,.idle .controls,.idle .keys{opacity:.55;pointer-events:none}
 
@@ -124,15 +124,16 @@ b.is-ai,b.is-human{font-weight:700}
 @media(max-width:980px){
   .try{grid-template-columns:minmax(0,1fr);gap:28px}
   .water{grid-template-columns:40px minmax(0,1fr)}
-  .water .h-prof,.water .prof{grid-column:2}.water .h-guess,.water .guesses{grid-column:2}
+  .water .h-prof{grid-area:3/2}.water .prof{grid-area:4/2}.water .h-guess{grid-area:5/2}.water .guesses{grid-area:6/2}
   .water .h-heat{grid-area:1/2}.water .axis{grid-area:2/1}.water .heat{grid-area:2/2}
-  .water h3{margin-top:18px}
-  .guesses{height:auto!important}.guesses span{position:static;transform:none;margin-right:14px}
+  .water h3{min-height:0}.water .h-prof,.water .h-guess{margin-top:22px}
+  .say{line-height:1.45}.say b{display:block}
+  .guesses{height:auto!important;display:flex;flex-wrap:wrap;gap:4px 14px}.guesses span{position:static;transform:none}
 }
 @media(max-width:620px){
   .top{flex-wrap:wrap}.topic{order:3;width:100%}
   .entry-head{flex-wrap:wrap}.pick{width:100%}.pick select{flex:1;max-width:none}
-  .steps{gap:8px;font-size:14px}.outcome{grid-template-columns:minmax(0,1fr)}
+  .steps{gap:8px;font-size:14px}
   .controls{flex-wrap:wrap}.controls input{order:3;flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

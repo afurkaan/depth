@@ -198,12 +198,13 @@ def run(args, seed, vocab, device):
                   f"macroF1 {m['macro_f1']:.4f} acc {m['acc']:.4f} auroc {m['auroc']:.4f} ({time.time() - t0:.0f}s)", flush=True)
     final = evaluate(model, te_g, te_y, args, device)       # final epoch (paper has no val set)
     if args.save:
+        y_all = np.concatenate(y_parts)                     # `y` is a batch by now
         # row numbers inside each domain file, so the app can take its examples from unseen texts
         sizes, per_domain, test_idx, start = [len(yy) for yy in y_parts], {}, {}, 0
         for d, n in zip(args.domains, sizes):
             keep = [i for i in idx_te if start <= i < start + n]
             test_idx[d] = [int(i - start) for i in keep]
-            per_domain[d] = evaluate(model, [g[i] for i in keep], y[keep], args, device)
+            per_domain[d] = evaluate(model, [g[i] for i in keep], y_all[keep], args, device)
             start += n
         save_model(args.save, model, args, seed, {"all": final, **per_domain}, args.domains, test_idx)
         print(json.dumps({"all": final, **per_domain}, indent=1), "\nsaved", args.save)
