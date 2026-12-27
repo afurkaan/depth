@@ -121,8 +121,22 @@ function renderInside() {
 function render() { renderForm(); renderModels(); renderInside(); }
 
 // ---------------------------------------------------------------- running the models
+/** Python counts code points, JavaScript UTF-16 units: shift positions in texts that contain emoji and the like. */
+function positionFixer(s) {
+  if (!/[\ud800-\udbff]/.test(s)) return e => e;
+  const at = [0];
+  for (const c of s) at.push(at.at(-1) + c.length);
+  const pair = ([a, b]) => [at[a], at[b]];
+  return e => {
+    if (e.spans) e.spans = e.spans.map(pair);
+    if (e.keywords) e.keywords = e.keywords.map(pair);
+    e.masked?.forEach(m => { [m.start, m.end] = pair([m.start, m.end]); });
+    return e;
+  };
+}
+
 async function analyze(id, mine) {
-  const slot = run.results[id];
+  const slot = run.results[id], fix = positionFixer(run.text);
   const finish = (state, result) => {
     if (mine !== ticket) return;
     Object.assign(slot, { state, result });
@@ -141,7 +155,7 @@ async function analyze(id, mine) {
       buffer += value ?? "";
       const lines = buffer.split("\n");
       buffer = lines.pop();
-      for (const e of lines.map(l => JSON.parse(l))) {
+      for (const e of lines.map(l => fix(JSON.parse(l)))) {
         if (e.type === "error") throw new Error("model");
         // the verdict of DEPTH appears in the list when its animation gets there
         if (id === "depth") depthView.push(e, run.text, () => finish("done", e));

@@ -11,6 +11,7 @@ A detector has:
 import importlib
 import json
 import os
+import re
 import sys
 
 import numpy as np
@@ -76,10 +77,13 @@ class Depth(Detector):
         return float(1 / (1 + np.exp(-(z @ np.array(c["coef"]) + c["intercept"]))))
 
     def run(self, text):
-        for event in self.reader.stream(text):
+        # The model sees one line with single spaces, as in the experiments, so that layout cannot decide.
+        # The words are the same ones in the same order; the page gets their places in the text as typed.
+        places = [[m.start(), m.end()] for m in re.finditer(r"\S+", text)]
+        for event in self.reader.stream(" ".join(text.split())):
             if event[0] == "words":
                 _, words, scored, truncated, n_tokens = event
-                yield {"type": "words", "spans": [[a, b] for _, a, b in words], "scored": scored.tolist(),
+                yield {"type": "words", "spans": places[:len(words)], "scored": scored.tolist(),
                        "truncated": truncated, "tokens": n_tokens, "layers": self.reader.n_layers,
                        "profiles": {k: rounded(v, 3) for k, v in self.w["profiles"].items()}}
             elif event[0] == "layer":

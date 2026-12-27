@@ -49,8 +49,7 @@ export class DepthView {
       this.result = e; this.onEnd = onEnd;
       // keep the word chosen at the start unless a clearer one exists and the reader has not got far yet
       if (this.auto && this.shown < 12) this.picked = this.goodExample() ?? this.picked;
-      if (this.layers.length <= this.L) { this.clock = this.end; }        // text too short to run
-      if (still()) this.clock = this.end;
+      if (still() || this.nothing) this.clock = this.end;
     }
   }
 
@@ -58,7 +57,10 @@ export class DepthView {
   get end() { return WORDS_MS + (this.L + 1) * LAYER_MS + PROFILE_MS; }
   /** Last layer shown, -1 before the first one. */
   get shown() { return Math.min(this.L, this.layers.length - 1, Math.floor((this.clock - WORDS_MS) / LAYER_MS)); }
+  /** The text was too short for the model to run at all. */
+  get nothing() { return !!this.result && this.layers.length <= this.L; }
   get step() {
+    if (this.nothing) return 3;
     if (this.clock < WORDS_MS) return 0;
     if (this.shown < this.L) return 1;
     return this.clock >= this.end && this.result ? 3 : 2;
@@ -67,6 +69,7 @@ export class DepthView {
   tick(now) {
     const dt = this.last ? Math.min(300, now - this.last) : 0;
     this.last = now;
+    if (this.nothing) return this.finish();
     if (this.playing) {
       let next = this.clock + dt;
       // never run ahead of the model
