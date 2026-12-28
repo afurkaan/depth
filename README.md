@@ -9,7 +9,7 @@ re-implementations of three published detectors, our own method DEPTH, and a loc
 |---|---|---|
 | [`depth/`](depth) | DEPTH, our method: follows the prediction of every word through the 48 layers of GPT-2-XL | runs in the app |
 | [`baselines/sgg-atd/`](baselines/sgg-atd) | SGG-ATD (Gupta & Li, Findings of IJCNLP-AACL 2025) | runs in the app |
-| `baselines/m-rangedetector/` | M-RangeDetector (Jiao et al., Findings of ACL 2025) | to be added |
+| [`baselines/mrange/`](baselines/mrange) | M-RangeDetector (Jiao et al., Findings of ACL 2025) | standalone CLI |
 | `baselines/magret/` | MAGRET (Huang et al., COLING 2025) | to be added |
 | [`app/`](app) | web app, Turkish and English | |
 

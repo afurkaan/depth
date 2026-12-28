@@ -1,0 +1,103 @@
+{
+  "source": "HYUKI5/turingbench__TuringBench, TuringBench/AA in archive",
+  "labels": {
+    "ctrl": 0,
+    "fair_wmt19": 1,
+    "fair_wmt20": 2,
+    "gpt1": 3,
+    "gpt2_large": 4,
+    "gpt2_medium": 5,
+    "gpt2_pytorch": 6,
+    "gpt2_small": 7,
+    "gpt2_xl": 8,
+    "gpt3": 9,
+    "grover_base": 10,
+    "grover_large": 11,
+    "grover_mega": 12,
+    "human": 13,
+    "pplm_distil": 14,
+    "pplm_gpt2": 15,
+    "transfo_xl": 16,
+    "xlm": 17,
+    "xlnet_base": 18,
+    "xlnet_large": 19
+  },
+  "splits": {
+    "train": {
+      "counts": {
+        "gpt2_pytorch": 5964,
+        "gpt2_small": 5507,
+        "fair_wmt19": 5507,
+        "pplm_gpt2": 5964,
+        "gpt2_large": 5507,
+        "ctrl": 5148,
+        "xlm": 5964,
+        "gpt3": 5507,
+        "xlnet_base": 5964,
+        "transfo_xl": 5401,
+        "gpt2_xl": 5402,
+        "pplm_distil": 5964,
+        "gpt2_medium": 5507,
+        "grover_large": 5507,
+        "grover_mega": 5507,
+        "human": 5964,
+        "gpt1": 5402,
+        "grover_base": 5964,
+        "xlnet_large": 5152,
+        "fair_wmt20": 5402
+      },
+      "empty_removed": 0
+    },
+    "valid": {
+      "counts": {
+        "gpt2_small": 894,
+        "transfo_xl": 991,
+        "gpt2_large": 894,
+        "xlm": 973,
+        "grover_base": 975,
+        "pplm_gpt2": 975,
+        "pplm_distil": 975,
+        "gpt1": 993,
+        "gpt2_xl": 993,
+        "human": 975,
+        "xlnet_large": 1000,
+        "gpt2_pytorch": 975,
+        "ctrl": 1000,
+        "gpt2_medium": 894,
+        "xlnet_base": 975,
+        "fair_wmt19": 894,
+        "fair_wmt20": 993,
+        "gpt3": 894,
+        "grover_large": 894,
+        "grover_mega": 894
+      },
+      "empty_removed": 0
+    },
+    "test": {
+      "counts": {
+        "xlm": 1915,
+        "xlnet_large": 1982,
+        "fair_wmt20": 1914,
+        "gpt1": 1914,
+        "human": 1915,
+        "gpt2_medium": 1763,
+        "pplm_gpt2": 1915,
+        "grover_base": 1915,
+        "gpt2_pytorch": 1915,
+        "transfo_xl": 1914,
+        "xlnet_base": 1915,
+        "gpt2_small": 1763,
+        "gpt2_large": 1763,
+        "fair_wmt19": 1763,
+        "gpt3": 1763,
+        "grover_mega": 1763,
+        "grover_large": 1763,
+        "gpt2_xl": 1914,
+        "pplm_distil": 1915,
+        "ctrl": 1973
+      },
+      "empty_removed": 0
+    }
+  },
+  "checkpoint_selection": "validation macro F1 (assumption)"
+}

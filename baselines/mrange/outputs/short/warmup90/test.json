@@ -1,0 +1,19 @@
+{
+  "accuracy": 0.76010101010101,
+  "precision_machine": 0.6885245901639344,
+  "recall_human": 0.489247311827957,
+  "recall_machine": 1.0,
+  "avg_recall": 0.7446236559139785,
+  "f1_machine": 0.8155339805825242,
+  "count": 396,
+  "confusion_matrix": [
+    [
+      91,
+      95
+    ],
+    [
+      0,
+      210
+    ]
+  ]
+}
