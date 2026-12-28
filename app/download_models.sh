@@ -1,5 +1,5 @@
 #!/bin/bash
-# Download the files the app needs.   bash app/download_models.sh [depth|sgg-atd]
+# Download the files the app needs.   bash app/download_models.sh [depth|sgg-atd|m-range]
 set -e
 cd "$(dirname "$0")/.."
 want=${1:-all}
@@ -20,5 +20,20 @@ if [ "$want" = all ] || [ "$want" = sgg-atd ]; then
     get https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.en.300.bin.gz "$bin.gz"
     gunzip "$bin.gz"
   fi
+fi
+
+if [ "$want" = all ] || [ "$want" = m-range ]; then
+  proxy=baselines/mrange/data/models/Llama-3.2-1B
+  for file in config.json model.safetensors tokenizer.json tokenizer_config.json; do
+    if [ ! -s "$proxy/$file" ]; then
+      python="$PWD/.venv/bin/python"
+      [ -x "$python" ] || python=$(command -v python3)
+      if ! (cd baselines/mrange && "$python" fetch_proxy.py Llama-3.2-1B); then
+        echo "Check access to meta-llama/Llama-3.2-1B and run .venv/bin/hf auth login." >&2
+        [ "$want" = all ] || exit 1
+      fi
+      break
+    fi
+  done
 fi
 echo done

@@ -148,34 +148,44 @@ def run_train(args):
             save(out / 'best.pt', model, args, epoch, result)
 
 
-def run_eval(args):
-    ckpt = torch.load(args.checkpoint, map_location='cpu', weights_only=True)
+def load_checkpoint(checkpoint, proxy, device, dtype):
+    ckpt = torch.load(checkpoint, map_location='cpu', weights_only=True)
     config = ModelConfig(**ckpt['config'])
-    if args.proxy:
-        config.proxy = args.proxy
-    device = torch.device(args.device)
-    dtype = torch.bfloat16 if args.proxy_dtype == 'bf16' else torch.float32
+    if proxy:
+        config.proxy = proxy
     model = MRangeDetector(make_proxy(config, dtype), config)
     missing, unexpected = model.load_state_dict(ckpt['head'], strict=False)
     if unexpected or any(not k.startswith('proxy.') for k in missing):
         raise ValueError(f'Invalid checkpoint: missing={missing}, unexpected={unexpected}')
     model.to(device)
+    model.eval()
+    return model, config, ckpt['max_length']
+
+
+@torch.inference_mode()
+def predict_one(model, tok, text, max_length, device):
+    import hashlib
+    if not text.strip():
+        raise ValueError('Text must not be empty')
+    inputs = tok([text], truncation=True, max_length=max_length, padding=True, return_tensors='pt')
+    seed = int.from_bytes(hashlib.sha256(text.encode()).digest()[:8], 'big') % (2**63 - 1)
+    result = model(input_ids=inputs['input_ids'].to(device),
+                   attention_mask=inputs['attention_mask'].to(device), seeds=[seed])
+    human, machine = result['logits'].softmax(-1)[0].tolist()
+    return {'label': int(machine > human), 'human_probability': human, 'machine_probability': machine}
+
+
+def run_eval(args):
+    device = torch.device(args.device)
+    dtype = torch.bfloat16 if args.proxy_dtype == 'bf16' else torch.float32
+    model, config, max_length = load_checkpoint(args.checkpoint, args.proxy, device, dtype)
+    tok = tokenizer_for(config.proxy)
     if args.command == 'predict':
-        import hashlib
         if config.num_classes != 2:
             raise ValueError('predict currently supports binary models only; use evaluate')
-        if not args.text.strip():
-            raise ValueError('Text must not be empty')
-        tok = tokenizer_for(config.proxy)
-        inputs = tok([args.text], truncation=True, max_length=ckpt['max_length'], padding=True, return_tensors='pt')
-        seed = int.from_bytes(hashlib.sha256(args.text.encode()).digest()[:8], 'big') % (2**63 - 1)
-        model.eval()
-        with torch.no_grad():
-            result = model(input_ids=inputs['input_ids'].to(device), attention_mask=inputs['attention_mask'].to(device), seeds=[seed])
-            probabilities = result['logits'].softmax(-1)[0].tolist()
-        print(json.dumps({'label': int(probabilities[1] > probabilities[0]), 'human_probability': probabilities[0], 'machine_probability': probabilities[1]}, indent=2))
+        print(json.dumps(predict_one(model, tok, args.text, max_length, device), indent=2))
     else:
-        data = loader(args.data, tokenizer_for(config.proxy), ckpt['max_length'], args.micro_batch_size, num_classes=config.num_classes)
+        data = loader(args.data, tok, max_length, args.micro_batch_size, num_classes=config.num_classes)
         print(json.dumps(evaluate(model, data, device), indent=2))
 
 

@@ -15,7 +15,7 @@ const TEXT = {
     domains: { essay: "Öğrenci yazısı", cw: "Hikâye", news: "Haber" },
     methods: {
       "sgg-atd": "Kelime maskeleme, benzerlik grafiği ve GCN",
-      "m-range": "Dört farklı dikkat maskesiyle sınıflandırma",
+      "m-range": "Dört dikkat maskesi · İngilizce · İlk 512 token",
       magret: "Yeniden yazılan metinlerle benzerlik ölçümü",
     },
     sgg: {
@@ -59,7 +59,7 @@ const TEXT = {
     domains: { essay: "Student essays", cw: "Stories", news: "News" },
     methods: {
       "sgg-atd": "Word masking, similarity graph and GCN",
-      "m-range": "Classification with four attention masks",
+      "m-range": "Four attention masks · English · First 512 tokens",
       magret: "Similarity to rewritten versions of the text",
     },
     sgg: {
