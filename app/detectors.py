@@ -13,10 +13,12 @@ import json
 import os
 import re
 import sys
+import threading
 
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GPU = threading.Lock()        # DEPTH and M-RangeDetector share the GPU: one of them at a time
 
 
 def import_from(folder, name):
@@ -67,6 +69,7 @@ class Depth(Detector):
         self.reference = HumanReference(**self.w["reference"])
         self.residual_score = residual_score
         self.reader = DepthReader()
+        self.reader.lock = GPU
         self.reader.read("The first pass compiles the kernels, so it is done here and not on the first request.")
 
     def metrics(self):
@@ -132,22 +135,31 @@ class MRangeDetector(Detector):
     def load(self):
         import torch
         cli = import_from("baselines/mrange", "mrange.cli")
-        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        bf16 = self.device.type == "cuda" and torch.cuda.is_bf16_supported()
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
+        half = self.device.type == "mps" or self.device.type == "cuda" and torch.cuda.is_bf16_supported()
         proxy = os.path.join(ROOT, self.proxy)
-        self.model, config, self.limit = cli.load_checkpoint(
-            os.path.join(ROOT, self.checkpoint), proxy, self.device,
-            torch.bfloat16 if bf16 else torch.float32)
+        with GPU:
+            self.model, config, self.limit = cli.load_checkpoint(
+                os.path.join(ROOT, self.checkpoint), proxy, self.device, torch.bfloat16 if half else torch.float32)
         if config.num_classes != 2:
             raise ValueError("M-Range requires a binary checkpoint")
         self.tokenizer = cli.tokenizer_for(proxy)
         self.predict = cli.predict_one
 
+    def metrics(self):
+        path = os.path.join(ROOT, "app/mrange_metrics.json")      # written by evaluate_mrange.py
+        if not os.path.exists(path):
+            return None
+        with open(path) as f:
+            m = json.load(f)
+        return {"ghostbuster": np.mean([m[d]["auroc"] for d in ("essay", "cw", "news")]), "mage": m["mage"]["auroc"]}
+
     def run(self, text):
         if not text.strip():
             yield {"type": "result", "p_ai": None}
             return
-        result = self.predict(self.model, self.tokenizer, text, self.limit, self.device)
+        with GPU:
+            result = self.predict(self.model, self.tokenizer, text, self.limit, self.device)
         yield {"type": "result", "p_ai": result["machine_probability"], **result}
 
 

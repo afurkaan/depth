@@ -1,0 +1,30 @@
+{
+ "mage": {
+  "auroc": 0.568768,
+  "accuracy": 0.55,
+  "human_called_ai": 0.012,
+  "ai_called_human": 0.888,
+  "n": 500
+ },
+ "cw": {
+  "auroc": 1.0,
+  "accuracy": 0.9896103896103896,
+  "human_called_ai": 0.0,
+  "ai_called_human": 0.021505376344086023,
+  "n": 385
+ },
+ "news": {
+  "auroc": 1.0,
+  "accuracy": 0.9976076555023924,
+  "human_called_ai": 0.0,
+  "ai_called_human": 0.004784688995215311,
+  "n": 418
+ },
+ "essay": {
+  "auroc": 1.0,
+  "accuracy": 1.0,
+  "human_called_ai": 0.0,
+  "ai_called_human": 0.0,
+  "n": 396
+ }
+}

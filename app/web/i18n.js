@@ -12,10 +12,10 @@ const TEXT = {
     short: "65 kelimeden kısa metinlerde doğruluk düşüktür.",
     missingFiles: "Eksik dosyalar: {f}",
     baselines: "Baseline sonuçları", model: "Model", prediction: "Tahmin", auroc: "Test AUROC", paper: "Makale",
-    domains: { essay: "Öğrenci yazısı", cw: "Hikâye", news: "Haber" },
+    domains: { essay: "Öğrenci yazısı", cw: "Hikâye", news: "Haber", ghostbuster: "Ghostbuster", mage: "MAGE" },
     methods: {
       "sgg-atd": "Kelime maskeleme, benzerlik grafiği ve GCN",
-      "m-range": "Dört dikkat maskesi · İngilizce · İlk 512 token",
+      "m-range": "Llama 3.2 1B üzerinde dört dikkat maskesi",
       magret: "Yeniden yazılan metinlerle benzerlik ölçümü",
     },
     sgg: {
@@ -56,10 +56,10 @@ const TEXT = {
     short: "Accuracy is low for texts under 65 words.",
     missingFiles: "Missing files: {f}",
     baselines: "Baseline results", model: "Model", prediction: "Prediction", auroc: "Test AUROC", paper: "Paper",
-    domains: { essay: "Student essays", cw: "Stories", news: "News" },
+    domains: { essay: "Student essays", cw: "Stories", news: "News", ghostbuster: "Ghostbuster", mage: "MAGE" },
     methods: {
       "sgg-atd": "Word masking, similarity graph and GCN",
-      "m-range": "Four attention masks · English · First 512 tokens",
+      "m-range": "Four attention masks on top of Llama 3.2 1B",
       magret: "Similarity to rewritten versions of the text",
     },
     sgg: {

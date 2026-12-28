@@ -23,17 +23,13 @@ if [ "$want" = all ] || [ "$want" = sgg-atd ]; then
 fi
 
 if [ "$want" = all ] || [ "$want" = m-range ]; then
+  # Copy of meta-llama/Llama-3.2-1B that needs no account; model.safetensors has the same SHA-256 as Meta's file.
+  # Downloading it means accepting the Llama 3.2 Community License (baselines/mrange/licenses/Llama-3.2-1B).
+  llama=https://huggingface.co/unsloth/Llama-3.2-1B/resolve/9535bd9b1d1dea6acafbdc4813b728796aeb28da
   proxy=baselines/mrange/data/models/Llama-3.2-1B
-  for file in config.json model.safetensors tokenizer.json tokenizer_config.json; do
-    if [ ! -s "$proxy/$file" ]; then
-      python="$PWD/.venv/bin/python"
-      [ -x "$python" ] || python=$(command -v python3)
-      if ! (cd baselines/mrange && "$python" fetch_proxy.py Llama-3.2-1B); then
-        echo "Check access to meta-llama/Llama-3.2-1B and run .venv/bin/hf auth login." >&2
-        [ "$want" = all ] || exit 1
-      fi
-      break
-    fi
+  for f in config.json tokenizer.json tokenizer_config.json model.safetensors; do
+    get "$llama/$f" "$proxy/$f"
   done
+  echo "68a2e4be76fa709455a60272fba8e512c02d81c46e6c671cc9449e374fd6809a  $proxy/model.safetensors" | shasum -a 256 -c -
 fi
 echo done

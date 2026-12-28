@@ -21,18 +21,16 @@ Python 3.11 and [uv](https://docs.astral.sh/uv/) are needed. Everything is insta
 uv venv .venv --python 3.11 && uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
-For M-Range, request access to [Llama 3.2 1B](https://huggingface.co/meta-llama/Llama-3.2-1B)
-and sign in with `.venv/bin/hf auth login`. The app uses the English Ghostbuster
-`indomain_all` checkpoint and the first 512 tokens. No dataset extraction or training is required.
-Use the app environment above, without installing the baseline's separate training requirements.
-To reuse an existing snapshot, link its directory to
-`baselines/mrange/data/models/Llama-3.2-1B` before downloading.
-
 Get the model files (about 7 GB for DEPTH, 7 GB for SGG-ATD, 2.5 GB for M-Range; they stay out of git):
 
 ```bash
 bash app/download_models.sh
 ```
+
+M-RangeDetector needs Llama 3.2 1B. The script takes it from the [unsloth copy](https://huggingface.co/unsloth/Llama-3.2-1B),
+which needs no account; the weight file is identical to Meta's (same SHA-256). Downloading it means accepting the
+[Llama 3.2 Community License](baselines/mrange/licenses/Llama-3.2-1B/LICENSE.txt). The app uses the weights trained on
+all three Ghostbuster domains and reads the first 512 tokens. Its scores in the app come from `app/evaluate_mrange.py`.
 
 ```bash
 .venv/bin/python app/server.py
@@ -40,7 +38,7 @@ bash app/download_models.sh
 
 Then open http://localhost:8000. The first start takes a minute or so while the models load. A detector whose files are
 missing is listed with a note and skipped, so the app also runs with only one of the downloads
-(`bash app/download_models.sh depth` or `... sgg-atd` or `bash app/download_models.sh m-range`).
+(`bash app/download_models.sh depth`, `... sgg-atd` or `... m-range`).
 
 On an Apple M1 with 16 GB of memory, DEPTH reads a text of about 200 tokens in a few seconds. CUDA is used when available.
 
