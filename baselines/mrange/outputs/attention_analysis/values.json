@@ -1,0 +1,10012 @@
+{
+  "assumptions": {
+    "checkpoint": "indomain_all/best.pt",
+    "sample": "1000 from all Ghostbuster splits; seed 42",
+    "special_token": "existing proxy EOS appended; max length includes token",
+    "global_ts": "last query attends all preceding tokens in each branch",
+    "threshold": 3e-05,
+    "denominator": "preceding tokens excluding Ts"
+  },
+  "values": [
+    {
+      "source": "reuter/gpt/GrahamEarnshaw/20.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JonathanBirt/10.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/EricAuchard/4.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/888.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/180.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/718.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/GrahamEarnshaw/1.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/BernardHickey/17.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/SarahDavison/4.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JohnMastrini/19.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/WilliamKazer/18.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/692.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/523.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JoWinterbottom/20.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KevinDrawbaugh/19.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/HeatherScoffield/13.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/383.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/993.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/889.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/816.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JimGilchrist/12.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/gpt/594.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/375.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/807.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MarkBendeich/4.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/380.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/WilliamKazer/6.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/537.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/human/173.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/634.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/101.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/235.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/EricAuchard/11.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KevinMorrison/3.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/392.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/384.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/860.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/465.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JoeOrtiz/7.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/human/829.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/934.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/AaronPressman/6.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/AlanCrosby/11.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/human/281.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/EricAuchard/17.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/685.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/142.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/338.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/gpt/210.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/EricAuchard/1.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/162.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/432.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/BradDorfman/8.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JaneMacartney/6.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/986.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JoWinterbottom/12.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/236.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/53.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/833.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/861.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/854.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/488.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/124.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/678.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/human/BernardHickey/17.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MatthewBunce/11.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JaneMacartney/20.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/35.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/944.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JaneMacartney/7.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/515.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/SamuelPerry/20.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/98.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/764.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/640.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JaneMacartney/18.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/751.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/SarahDavison/9.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/452.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/615.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/150.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/WilliamKazer/9.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/776.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/359.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/981.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KirstinRidley/5.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/BradDorfman/13.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/373.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/LynneO'Donnell/17.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MarkBendeich/12.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/HeatherScoffield/8.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/477.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/5.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/PatriciaCommins/15.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/430.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/807.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/723.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/BernardHickey/7.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/407.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/403.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/552.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/809.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/896.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MarkBendeich/17.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/805.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KarlPenhaul/19.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/909.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/729.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/40.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/SimonCowell/9.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/568.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/565.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/914.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/200.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/491.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KevinMorrison/18.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/437.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/241.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/LydiaZajc/13.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/957.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/RobinSidel/13.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/809.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/60.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/385.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/LydiaZajc/12.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/777.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/830.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/701.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/gpt/628.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/942.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/819.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/87.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/AlexanderSmith/11.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/901.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/609.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/PierreTran/9.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KevinMorrison/7.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/PierreTran/5.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/AlexanderSmith/5.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/gpt/286.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MureDickie/12.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/BradDorfman/4.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/985.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/498.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/HeatherScoffield/15.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/857.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/19.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/454.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/346.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KeithWeir/4.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/265.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/229.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JanLopatka/19.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/TimFarrand/11.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/528.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/TheresePoletti/16.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/FumikoFujisaki/9.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/LynnleyBrowning/14.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/35.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JonathanBirt/15.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/982.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/SarahDavison/3.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/780.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/698.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JoWinterbottom/20.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/706.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/LydiaZajc/17.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/286.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/379.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/165.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/414.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/271.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/577.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/ToddNissen/13.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/876.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/571.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JoWinterbottom/3.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/326.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/156.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/967.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/PeterHumphrey/10.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KevinDrawbaugh/3.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/LynnleyBrowning/15.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/TheresePoletti/10.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/308.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/254.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/599.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JoWinterbottom/7.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/PeterHumphrey/4.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/259.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/695.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/human/817.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/human/AlexanderSmith/8.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/203.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/human/470.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MartinWolk/2.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/gpt/357.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MatthewBunce/13.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/EricAuchard/14.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MureDickie/7.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/EdnaFernandes/15.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/ScottHillis/17.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/253.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/983.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/WilliamKazer/10.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/816.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/RobinSidel/19.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/gpt/975.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/90.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/938.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KarlPenhaul/19.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/416.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/781.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/215.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/582.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/621.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/770.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MartinWolk/12.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/human/114.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/949.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/272.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/551.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/BradDorfman/1.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/415.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/523.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/FumikoFujisaki/16.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/271.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KeithWeir/8.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/565.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/594.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/311.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/76.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/472.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/human/EdnaFernandes/4.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JonathanBirt/13.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/941.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/48.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JoeOrtiz/7.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/955.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/NickLouth/18.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/WilliamKazer/11.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/31.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/LydiaZajc/10.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/172.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/868.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/846.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/TanEeLyn/12.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/775.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/418.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/SimonCowell/1.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/692.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/652.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/382.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/182.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/117.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/991.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/765.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/396.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/AaronPressman/11.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/PierreTran/1.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/FumikoFujisaki/14.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/883.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/920.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/553.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/491.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/510.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/882.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MureDickie/8.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MarkBendeich/2.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/BenjaminKangLim/8.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KevinDrawbaugh/8.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/DarrenSchuettler/3.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/DavidLawder/7.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/237.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/47.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/438.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/PierreTran/10.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/717.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/341.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/919.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/TheresePoletti/5.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/831.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JohnMastrini/18.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/733.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/345.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/848.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/TimFarrand/19.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/69.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/294.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/SarahDavison/17.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/SamuelPerry/20.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/LynneO'Donnell/7.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/LydiaZajc/6.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/human/JohnMastrini/9.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KouroshKarimkhany/5.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/346.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/AlanCrosby/18.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/484.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/167.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/91.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/404.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/566.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/TanEeLyn/11.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/BradDorfman/19.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/388.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JanLopatka/15.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/555.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/850.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/254.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/514.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/275.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/92.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/958.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/663.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JaneMacartney/19.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/688.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/896.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/DarrenSchuettler/11.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/149.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/333.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/755.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MatthewBunce/8.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/gpt/742.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/LydiaZajc/10.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JanLopatka/8.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/436.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/BradDorfman/10.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MartinWolk/10.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/716.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/777.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/813.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/RobinSidel/9.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MureDickie/19.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/RogerFillion/17.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/13.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/PatriciaCommins/15.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/450.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/FumikoFujisaki/10.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/728.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/human/TanEeLyn/4.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KouroshKarimkhany/19.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/human/874.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/312.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/WilliamKazer/16.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/753.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/269.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/967.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/651.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MartinWolk/8.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/634.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/TimFarrand/1.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/540.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/TimFarrand/8.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/gpt/612.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/48.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/925.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/76.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/995.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/310.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JanLopatka/9.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/632.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/168.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/666.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/289.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/331.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KevinDrawbaugh/11.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JanLopatka/17.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/706.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/289.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/671.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JoeOrtiz/9.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/PierreTran/8.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/941.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/485.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/563.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/gpt/LynneO'Donnell/15.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/TimFarrand/16.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/PatriciaCommins/20.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/750.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/969.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/RogerFillion/19.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/220.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MarcelMichelson/17.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/802.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/251.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/32.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/DavidLawder/4.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/760.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MarkBendeich/7.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/846.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/49.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/52.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/EricAuchard/19.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/SimonCowell/14.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/human/KevinDrawbaugh/20.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/SamuelPerry/10.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/767.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/564.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/DavidLawder/15.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/EricAuchard/5.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/SarahDavison/5.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MureDickie/17.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MarkBendeich/10.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/386.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/255.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/590.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/870.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/460.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/994.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/693.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/160.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KirstinRidley/20.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/991.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/783.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/302.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/HeatherScoffield/18.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/LynneO'Donnell/2.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JimGilchrist/14.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/779.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/GrahamEarnshaw/2.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MartinWolk/19.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/gpt/411.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/DavidLawder/10.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/ToddNissen/15.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/44.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/746.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/958.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/553.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/966.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/13.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/RobinSidel/5.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JaneMacartney/3.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/506.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MartinWolk/9.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KeithWeir/3.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KirstinRidley/3.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/373.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/168.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/76.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MarkBendeich/11.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/399.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/LynneO'Donnell/3.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/ScottHillis/14.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/170.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/44.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JoeOrtiz/12.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/988.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/612.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/AlexanderSmith/15.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/470.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MichaelConnor/9.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/FumikoFujisaki/18.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/639.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/12.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/246.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/BernardHickey/11.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/622.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/SamuelPerry/2.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/411.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/867.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/GrahamEarnshaw/9.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/126.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/197.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/30.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/gpt/FumikoFujisaki/17.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/246.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/BernardHickey/12.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/gpt/148.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/PierreTran/18.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/538.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/SarahDavison/1.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/16.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/174.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/human/32.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/gpt/903.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/82.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/240.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/181.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/968.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/human/ScottHillis/7.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JimGilchrist/19.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/247.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/868.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/399.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/156.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JonathanBirt/17.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/859.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/325.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JohnMastrini/6.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/gpt/160.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/416.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/HeatherScoffield/2.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/295.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KeithWeir/18.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/DarrenSchuettler/1.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/832.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/559.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/159.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/690.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/human/JohnMastrini/17.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/ScottHillis/4.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/893.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/992.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/546.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/520.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/947.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/818.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/806.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/EdnaFernandes/10.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/88.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/307.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/388.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/356.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/PierreTran/18.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/75.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/657.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JonathanBirt/9.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/gpt/553.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JoeOrtiz/8.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/423.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/959.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/RobinSidel/8.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/837.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/749.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/428.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/RogerFillion/7.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JohnMastrini/5.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/300.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/500.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/902.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KevinDrawbaugh/12.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/366.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/205.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/805.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/46.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/125.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/138.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/human/601.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/841.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/67.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/348.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MichaelConnor/12.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/395.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/782.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JaneMacartney/6.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/708.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JaneMacartney/8.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/303.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/684.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/102.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/510.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/357.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/726.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JohnMastrini/12.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/gpt/23.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/555.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/690.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/80.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/442.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/ScottHillis/19.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/122.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/568.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/684.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/RogerFillion/2.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/24.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/124.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/79.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/BradDorfman/9.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/LynneO'Donnell/16.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/AlanCrosby/8.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/421.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/165.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/AaronPressman/12.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MarkBendeich/16.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/681.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/146.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/EricAuchard/4.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/463.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/HeatherScoffield/7.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/155.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/235.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KarlPenhaul/7.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/HeatherScoffield/4.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KevinDrawbaugh/9.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/884.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/317.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JimGilchrist/6.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/gpt/509.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/617.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/629.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/gpt/337.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/592.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/410.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/732.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/341.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/575.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/666.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/653.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/PierreTran/20.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MarkBendeich/13.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/3.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/BernardHickey/2.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MartinWolk/15.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/750.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/364.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/494.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/264.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/895.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/539.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/ToddNissen/15.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/518.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/129.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/AlexanderSmith/14.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/897.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/LynnleyBrowning/7.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/753.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JonathanBirt/2.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/EdnaFernandes/8.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/266.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/190.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/167.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/681.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/436.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/285.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/230.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/279.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/898.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/AlanCrosby/12.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/6.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/gpt/518.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/327.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/113.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KeithWeir/11.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/799.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/561.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/585.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/68.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/202.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/729.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/572.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/human/LynneO'Donnell/2.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/911.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/693.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/400.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/377.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/471.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/651.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/BenjaminKangLim/14.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/PierreTran/7.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KevinDrawbaugh/6.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/988.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/494.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/731.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/BenjaminKangLim/13.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/858.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/935.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JaneMacartney/14.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/686.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/495.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/662.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/TheresePoletti/8.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/324.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/269.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/DarrenSchuettler/19.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/58.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/377.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/136.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/944.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/997.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/SamuelPerry/12.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/469.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/7.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/955.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/EdnaFernandes/9.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/707.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/45.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/811.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/550.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/LynneO'Donnell/10.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KouroshKarimkhany/11.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/human/970.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/222.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/4.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/21.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/398.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/974.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/TanEeLyn/5.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/658.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/566.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JonathanBirt/8.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/PierreTran/16.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/226.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/191.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/627.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/SarahDavison/7.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/25.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JimGilchrist/16.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/315.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/558.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/177.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MureDickie/12.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/EdnaFernandes/15.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/BradDorfman/1.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/BernardHickey/16.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/616.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MartinWolk/19.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/463.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/163.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/102.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/440.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/268.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/347.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/774.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/gpt/65.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/107.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/457.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/199.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/LydiaZajc/9.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/496.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/HeatherScoffield/5.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MartinWolk/18.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/945.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/300.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/FumikoFujisaki/15.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MureDickie/15.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KevinDrawbaugh/11.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/DarrenSchuettler/7.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/PeterHumphrey/1.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/184.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/PierreTran/1.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/489.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/SimonCowell/20.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/978.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/NickLouth/14.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/327.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JaneMacartney/2.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MarkBendeich/3.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/248.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/906.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/500.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/22.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/268.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/FumikoFujisaki/19.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/624.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/480.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/TanEeLyn/1.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/444.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/978.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/DarrenSchuettler/15.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/673.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/139.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/100.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/732.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/397.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/ToddNissen/5.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/66.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/734.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/792.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/human/566.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JohnMastrini/11.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/102.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/504.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/90.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/746.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/TheresePoletti/11.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/495.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KirstinRidley/15.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/WilliamKazer/16.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/73.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/FumikoFujisaki/12.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/BradDorfman/5.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/805.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/BenjaminKangLim/7.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/636.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KouroshKarimkhany/12.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/371.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/human/982.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/human/ToddNissen/3.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/631.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/814.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/gpt/TanEeLyn/16.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/146.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/299.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/569.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/human/ToddNissen/1.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/988.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/822.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/NickLouth/16.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/434.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/868.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/694.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/930.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/726.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/730.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/116.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/556.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/WilliamKazer/1.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/900.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/194.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/699.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/52.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/725.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/RogerFillion/2.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/433.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MartinWolk/14.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/629.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/313.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/302.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/645.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/568.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/538.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/733.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/487.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/951.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/374.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/240.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/ScottHillis/9.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/797.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/367.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/19.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/913.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/719.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/740.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/826.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MichaelConnor/10.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/771.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/489.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/484.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/LynneO'Donnell/18.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/AaronPressman/14.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/513.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/human/239.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/474.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/975.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/956.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/NickLouth/7.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/341.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/363.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/548.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KevinMorrison/2.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/891.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/332.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/350.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/418.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/752.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/790.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/654.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/576.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/800.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/NickLouth/12.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/232.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/611.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MarcelMichelson/15.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/RobinSidel/17.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/671.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/603.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/952.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/331.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/475.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/179.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/667.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/338.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/263.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/164.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/DavidLawder/13.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/186.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/238.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/219.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/human/218.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/507.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/PeterHumphrey/20.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/81.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/ScottHillis/5.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/260.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/TanEeLyn/18.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/LydiaZajc/19.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/857.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/198.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/766.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/NickLouth/6.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/733.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/TanEeLyn/13.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/JonathanBirt/8.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/47.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/263.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/gpt/404.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/65.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/113.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/955.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/925.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/human/MichaelConnor/11.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/82.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/423.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MatthewBunce/7.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KevinMorrison/9.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/561.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/197.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/RobinSidel/11.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/586.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/249.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/507.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "reuter/human/RogerFillion/6.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/PatriciaCommins/13.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/LydiaZajc/18.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/741.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/BernardHickey/18.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/human/708.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KeithWeir/2.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/908.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/360.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/human/105.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/334.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/264.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/301.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/498.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/898.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/human/856.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/775.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/928.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/395.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KirstinRidley/11.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/416.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/TanEeLyn/17.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/576.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/520.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/187.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/EdnaFernandes/3.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/AlanCrosby/16.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MureDickie/1.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/374.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JanLopatka/18.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/844.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/AlexanderSmith/10.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/WilliamKazer/3.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/DavidLawder/5.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/230.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/738.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/826.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/656.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/697.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/GrahamEarnshaw/3.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/838.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/166.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/864.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/347.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/969.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/866.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MarcelMichelson/4.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/917.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/630.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/801.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/SimonCowell/10.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/574.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/SarahDavison/6.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/MartinWolk/4.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/218.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/TimFarrand/20.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/AaronPressman/18.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/gpt/294.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/GrahamEarnshaw/5.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/PeterHumphrey/10.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/KeithWeir/20.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/919.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/464.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/SimonCowell/13.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/220.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/606.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/373.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/450.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/24.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/251.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/75.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/AaronPressman/10.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/921.txt",
+      "label": 1,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/gpt/869.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/MatthewBunce/16.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "wp/gpt/942.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/163.txt",
+      "label": 0,
+      "theta": [
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "source": "essay/human/967.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/AaronPressman/7.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/LynnleyBrowning/18.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/NickLouth/2.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/292.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/871.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/SimonCowell/18.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/JohnMastrini/10.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/943.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/104.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/92.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/207.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/KeithWeir/7.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/human/503.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/human/313.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/SamuelPerry/4.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/gpt/BernardHickey/8.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "wp/gpt/237.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/493.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/431.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "essay/gpt/635.txt",
+      "label": 1,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "reuter/human/PierreTran/12.txt",
+      "label": 0,
+      "theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "data/ghostbuster-indomain/all/test.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-indomain/all/test.jsonl.000.gz"
+    ],
+    "sha256": "8c62c094e552d3814ed36790cb21bb40582b0ac2cb6c8b0da9716a7c22fb486e"
+  },
+  "data/ghostbuster-indomain/all/train.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-indomain/all/train.jsonl.000.gz"
+    ],
+    "sha256": "ce6fa28e2ddd4f90e794a69d28fb2499d118b9c453d77a0c77ffea8a14fa080f"
+  },
+  "data/ghostbuster-indomain/all/validation.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-indomain/all/validation.jsonl.000.gz"
+    ],
+    "sha256": "0de28fb342f46ce1c73255668c2c6ec2dc558b4b5225e976b9c571720281711d"
+  },
+  "data/ghostbuster-indomain/essay/test.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-indomain/essay/test.jsonl.000.gz"
+    ],
+    "sha256": "832d4fc04a0d3636d34e453ec4c3e09efa7b53590fbdbfa6345e9dbf26cfd4f9"
+  },
+  "data/ghostbuster-indomain/essay/train.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-indomain/essay/train.jsonl.000.gz"
+    ],
+    "sha256": "5a1e0f06ce7dda804feaab11a2660ccc1760e090e245f05a09602cfbbfa47d52"
+  },
+  "data/ghostbuster-indomain/essay/validation.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-indomain/essay/validation.jsonl.000.gz"
+    ],
+    "sha256": "04e0bb19f78d760cf7e4108d43b470fb23bd55a59a2020114be6fb5505434889"
+  },
+  "data/ghostbuster-indomain/reuter/test.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-indomain/reuter/test.jsonl.000.gz"
+    ],
+    "sha256": "ef8cb18f630adc1cea80b2e5b2b3ca7eab61678e7a2d67b1174d97bba66f2a7d"
+  },
+  "data/ghostbuster-indomain/reuter/train.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-indomain/reuter/train.jsonl.000.gz"
+    ],
+    "sha256": "4b3216406cda4a4a80813abc633065ed0cc9593eb351ff38372905cb96c0929f"
+  },
+  "data/ghostbuster-indomain/reuter/validation.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-indomain/reuter/validation.jsonl.000.gz"
+    ],
+    "sha256": "784aacb4fc83fc28a3588e4bf153f33a89a08a1b28b14a5343f231c97653c48b"
+  },
+  "data/ghostbuster-indomain/wp/test.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-indomain/wp/test.jsonl.000.gz"
+    ],
+    "sha256": "01ff357d9ed71362010bb0d318d3fdf15e8338b5eaa00f2866d8e34924a5c7b7"
+  },
+  "data/ghostbuster-indomain/wp/train.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-indomain/wp/train.jsonl.000.gz"
+    ],
+    "sha256": "236550d1fd01e3af03c250a3233043d253a7820e311c03a000be8ef198e585f0"
+  },
+  "data/ghostbuster-indomain/wp/validation.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-indomain/wp/validation.jsonl.000.gz"
+    ],
+    "sha256": "e3f1d8820101fc08428737ece071c2e58f574ccd4b9687b263ded21ec5c91872"
+  },
+  "data/ghostbuster-processed/ood_essay/test.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-processed/ood_essay/test.jsonl.000.gz"
+    ],
+    "sha256": "832d4fc04a0d3636d34e453ec4c3e09efa7b53590fbdbfa6345e9dbf26cfd4f9"
+  },
+  "data/ghostbuster-processed/ood_essay/train.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-processed/ood_essay/train.jsonl.000.gz"
+    ],
+    "sha256": "bef468c56c7377e94024654bf2c0344d2e1a692da486f25ca7086d0e5c43e121"
+  },
+  "data/ghostbuster-processed/ood_essay/validation.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-processed/ood_essay/validation.jsonl.000.gz"
+    ],
+    "sha256": "fc64612ff1d698dbacf41ff0e6e7ebafb5f6efea2919cdcc3551051a5a49c5bc"
+  },
+  "data/ghostbuster-processed/ood_reuter/test.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-processed/ood_reuter/test.jsonl.000.gz"
+    ],
+    "sha256": "ef8cb18f630adc1cea80b2e5b2b3ca7eab61678e7a2d67b1174d97bba66f2a7d"
+  },
+  "data/ghostbuster-processed/ood_reuter/train.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-processed/ood_reuter/train.jsonl.000.gz"
+    ],
+    "sha256": "bb8dbb79f2f4d822df260fa671760b6af4f0739a3ddf16337d3ce0af1df028ab"
+  },
+  "data/ghostbuster-processed/ood_reuter/validation.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-processed/ood_reuter/validation.jsonl.000.gz"
+    ],
+    "sha256": "52ce9051507fd5987338b07c1eb3f3fd7c385476e38a914b059ea4ba3ab8874e"
+  },
+  "data/ghostbuster-processed/ood_wp/test.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-processed/ood_wp/test.jsonl.000.gz"
+    ],
+    "sha256": "01ff357d9ed71362010bb0d318d3fdf15e8338b5eaa00f2866d8e34924a5c7b7"
+  },
+  "data/ghostbuster-processed/ood_wp/train.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-processed/ood_wp/train.jsonl.000.gz"
+    ],
+    "sha256": "338eacad3d32fb869050f1a4689229e8d1c7bcb9d8429e319a5da5ead2fa4375"
+  },
+  "data/ghostbuster-processed/ood_wp/validation.jsonl": {
+    "parts": [
+      "datasets/ghostbuster-processed/ood_wp/validation.jsonl.000.gz"
+    ],
+    "sha256": "322e6483b7b2691074af10aca39ddb6a822309ae2294372d08511db01127d53b"
+  },
+  "data/m4/monolingual/subtaskA_dev_monolingual.jsonl": {
+    "parts": [
+      "datasets/m4/monolingual/subtaskA_dev_monolingual.jsonl.000.gz"
+    ],
+    "sha256": "771dcbc01f7d24cc7c3a52d3f14a7c53c85208b6799e33352078233430111b8e"
+  },
+  "data/m4/monolingual/subtaskA_monolingual.jsonl": {
+    "parts": [
+      "datasets/m4/monolingual/subtaskA_monolingual.jsonl.000.gz",
+      "datasets/m4/monolingual/subtaskA_monolingual.jsonl.001.gz"
+    ],
+    "sha256": "5a9bc9a85e67c8efee827e45558dc11e6d182ebc4a93e509dd6af04009c9b18a"
+  },
+  "data/m4/monolingual/subtaskA_train_monolingual.jsonl": {
+    "parts": [
+      "datasets/m4/monolingual/subtaskA_train_monolingual.jsonl.000.gz",
+      "datasets/m4/monolingual/subtaskA_train_monolingual.jsonl.001.gz",
+      "datasets/m4/monolingual/subtaskA_train_monolingual.jsonl.002.gz",
+      "datasets/m4/monolingual/subtaskA_train_monolingual.jsonl.003.gz",
+      "datasets/m4/monolingual/subtaskA_train_monolingual.jsonl.004.gz",
+      "datasets/m4/monolingual/subtaskA_train_monolingual.jsonl.005.gz",
+      "datasets/m4/monolingual/subtaskA_train_monolingual.jsonl.006.gz",
+      "datasets/m4/monolingual/subtaskA_train_monolingual.jsonl.007.gz"
+    ],
+    "sha256": "b8c74b014dbb3e3f1b36a5734991a561d743b77428874cc85de0d302defb175b"
+  },
+  "data/m4/multilingual/subtaskA_dev_multilingual.jsonl": {
+    "parts": [
+      "datasets/m4/multilingual/subtaskA_dev_multilingual.jsonl.000.gz"
+    ],
+    "sha256": "d27b96f27521269ce4aa6477a44c867fef84187752d699e84f4e9b4338ff2d59"
+  },
+  "data/m4/multilingual/subtaskA_multilingual.jsonl": {
+    "parts": [
+      "datasets/m4/multilingual/subtaskA_multilingual.jsonl.000.gz",
+      "datasets/m4/multilingual/subtaskA_multilingual.jsonl.001.gz",
+      "datasets/m4/multilingual/subtaskA_multilingual.jsonl.002.gz"
+    ],
+    "sha256": "d5ec6de82ddb7e5235e5e3237674c603cc65f333d97e79c4ad71210eaee61fa3"
+  },
+  "data/m4-clean/train_multilingual.jsonl": {
+    "parts": [
+      "datasets/m4-clean/train_multilingual.jsonl.000.gz",
+      "datasets/m4-clean/train_multilingual.jsonl.001.gz",
+      "datasets/m4-clean/train_multilingual.jsonl.002.gz",
+      "datasets/m4-clean/train_multilingual.jsonl.003.gz",
+      "datasets/m4-clean/train_multilingual.jsonl.004.gz",
+      "datasets/m4-clean/train_multilingual.jsonl.005.gz",
+      "datasets/m4-clean/train_multilingual.jsonl.006.gz",
+      "datasets/m4-clean/train_multilingual.jsonl.007.gz",
+      "datasets/m4-clean/train_multilingual.jsonl.008.gz",
+      "datasets/m4-clean/train_multilingual.jsonl.009.gz",
+      "datasets/m4-clean/train_multilingual.jsonl.010.gz",
+      "datasets/m4-clean/train_multilingual.jsonl.011.gz",
+      "datasets/m4-clean/train_multilingual.jsonl.012.gz"
+    ],
+    "sha256": "f8680673ac94c462e9f6e2b59f69251963d41a5845c7a0e3b604a7940b82bd36"
+  },
+  "data/outfox-processed/dipper.jsonl": {
+    "parts": [
+      "datasets/outfox-processed/dipper.jsonl.000.gz"
+    ],
+    "sha256": "7a667d9bb3ae92e8443b0c80255bdb23a026f693f26c4d648699c308942d1800"
+  },
+  "data/outfox-processed/outfox.jsonl": {
+    "parts": [
+      "datasets/outfox-processed/outfox.jsonl.000.gz"
+    ],
+    "sha256": "b1fa46da07ceddde159c97c894aaf4b784360ca7104ee3677183cc6cb613136e"
+  },
+  "data/outfox-processed/test.jsonl": {
+    "parts": [
+      "datasets/outfox-processed/test.jsonl.000.gz"
+    ],
+    "sha256": "7afbd1e861dae436ce97fef1cadb4aa6a04628778580c551707e00d527d6de9f"
+  },
+  "data/outfox-processed/train.jsonl": {
+    "parts": [
+      "datasets/outfox-processed/train.jsonl.000.gz",
+      "datasets/outfox-processed/train.jsonl.001.gz"
+    ],
+    "sha256": "cc4c54d6f5dd82572f42ffa609f04baed22760c7496c3a9849e39c32d2a0ba02"
+  },
+  "data/outfox-processed/valid.jsonl": {
+    "parts": [
+      "datasets/outfox-processed/valid.jsonl.000.gz"
+    ],
+    "sha256": "14e5fb6f475afba86cd8554bcd71d861dfdd8117ec47c6abaf234f778e6ffe9f"
+  },
+  "data/table3_claude.jsonl": {
+    "parts": [
+      "datasets/table3_claude.jsonl.000.gz"
+    ],
+    "sha256": "a76a8c5d68ecffab26657298a5d82843cc94a69b6a7f4d82b5f85821cbb98a26"
+  },
+  "data/table3_ets.jsonl": {
+    "parts": [
+      "datasets/table3_ets.jsonl.000.gz"
+    ],
+    "sha256": "f5b3b145f097588144529bac8dc596a5484ad8054e2ea8f4cf5943b64e9d3ab1"
+  },
+  "data/table3_gpt_prompt1.jsonl": {
+    "parts": [
+      "datasets/table3_gpt_prompt1.jsonl.000.gz"
+    ],
+    "sha256": "332dd5806b90a057435ff9f254780c1826c7c7ecd63823ecd8b12ab3ee3e8125"
+  },
+  "data/table3_gpt_prompt2.jsonl": {
+    "parts": [
+      "datasets/table3_gpt_prompt2.jsonl.000.gz"
+    ],
+    "sha256": "d2ec679fb33711e2e580f068861ea7b821c7fc1f3cb2ac48246dbc91612a0894"
+  },
+  "data/table3_gpt_semantic.jsonl": {
+    "parts": [
+      "datasets/table3_gpt_semantic.jsonl.000.gz"
+    ],
+    "sha256": "b37e2fbc100d87f3fb5bd23114ac8f66e05da3e48807cd6c95ab2fd263974355"
+  },
+  "data/table3_gpt_writing.jsonl": {
+    "parts": [
+      "datasets/table3_gpt_writing.jsonl.000.gz"
+    ],
+    "sha256": "58adfd688f2b71d754800fae978d2b17a44079614b09a74f76e9f6990586fdbb"
+  },
+  "data/table3_lang8.jsonl": {
+    "parts": [
+      "datasets/table3_lang8.jsonl.000.gz"
+    ],
+    "sha256": "9639248111b8ee456ac1a5df2cf1661cff97ac85433ace82901ddb2593c7ec95"
+  },
+  "data/table3_toefl91.jsonl": {
+    "parts": [
+      "datasets/table3_toefl91.jsonl.000.gz"
+    ],
+    "sha256": "447e60ddeef7b75217def919d3825b3e46400f18c357ec35f1ddd52566ff30f6"
+  },
+  "data/turingbench-processed/test.jsonl": {
+    "parts": [
+      "datasets/turingbench-processed/test.jsonl.000.gz",
+      "datasets/turingbench-processed/test.jsonl.001.gz"
+    ],
+    "sha256": "4c05a2d50fc6a5947920bf3ffb004ce631f86285fee55f5837955c7e46e79382"
+  },
+  "data/turingbench-processed/train.jsonl": {
+    "parts": [
+      "datasets/turingbench-processed/train.jsonl.000.gz",
+      "datasets/turingbench-processed/train.jsonl.001.gz",
+      "datasets/turingbench-processed/train.jsonl.002.gz",
+      "datasets/turingbench-processed/train.jsonl.003.gz"
+    ],
+    "sha256": "11c57594a6ae314453e90f1366d5452ca61751c00d016bda2acce29d4c8973a2"
+  },
+  "data/turingbench-processed/valid.jsonl": {
+    "parts": [
+      "datasets/turingbench-processed/valid.jsonl.000.gz"
+    ],
+    "sha256": "202c1c3cc05c1c81c609c474d30b547dba321d7701b989a46439fdd24b8ee477"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "generator": "chatgpt",
+  "train_validation": "original train/valid splits",
+  "test": "same test human essays paired with each provided ChatGPT attack condition",
+  "note": "Exact M-RangeDetector training protocol not specified; no attacked text in training."
+}

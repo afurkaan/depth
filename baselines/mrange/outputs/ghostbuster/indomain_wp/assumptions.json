@@ -1,0 +1,20 @@
+{
+  "paper": "https://aclanthology.org/2025.findings-acl.469.pdf",
+  "unspecified_choices": {
+    "proxy_id": "data/models/Llama-3.2-1B",
+    "attention_dim": 256,
+    "global_tokens": 1,
+    "band_width": 16,
+    "dilation": 4,
+    "random_ratio": 0.25,
+    "qkv_activation": "tanh",
+    "attention_heads": 1,
+    "classifier": "linear",
+    "checkpoint_selection": "validation machine F1",
+    "evaluation_random_mask": "sha256(text) seed",
+    "proxy_dtype": "bf16",
+    "ablation": "none",
+    "raw_ablation_interpretation": "remove raw pooled representation",
+    "ablation_loss": "remaining auxiliary losses keep original weights; no auxiliary losses uses main CE"
+  }
+}

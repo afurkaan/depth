@@ -1,0 +1,134 @@
+{
+  "seed": 0,
+  "validation_fraction_of_reference_train": 0.1,
+  "source": "data/ghostbuster-source",
+  "ordering": "sorted relative filenames within each upstream dataset",
+  "reference_split": "numpy RandomState permutation of 6000, first 4800 train+validation, rest test",
+  "empty_files_excluded_after_reference_split": [
+    "essay/human/280.txt",
+    "essay/human/304.txt",
+    "essay/human/431.txt",
+    "essay/human/756.txt",
+    "essay/human/843.txt",
+    "essay/human/939.txt"
+  ],
+  "experiments": {
+    "wp": {
+      "train": {
+        "count": 2862,
+        "labels": {
+          "0": 1439,
+          "1": 1423
+        },
+        "domains": {
+          "reuter": 1424,
+          "essay": 1438
+        }
+      },
+      "validation": {
+        "count": 318,
+        "labels": {
+          "0": 160,
+          "1": 158
+        },
+        "domains": {
+          "reuter": 158,
+          "essay": 160
+        }
+      },
+      "test": {
+        "count": 385,
+        "labels": {
+          "0": 199,
+          "1": 186
+        },
+        "domains": {
+          "wp": 385
+        }
+      },
+      "exact_text_overlap": {
+        "train_validation": 0,
+        "train_test": 0,
+        "validation_test": 0
+      }
+    },
+    "reuter": {
+      "train": {
+        "count": 2892,
+        "labels": {
+          "0": 1448,
+          "1": 1444
+        },
+        "domains": {
+          "wp": 1454,
+          "essay": 1438
+        }
+      },
+      "validation": {
+        "count": 321,
+        "labels": {
+          "0": 161,
+          "1": 160
+        },
+        "domains": {
+          "wp": 161,
+          "essay": 160
+        }
+      },
+      "test": {
+        "count": 418,
+        "labels": {
+          "0": 209,
+          "1": 209
+        },
+        "domains": {
+          "reuter": 418
+        }
+      },
+      "exact_text_overlap": {
+        "train_validation": 0,
+        "train_test": 0,
+        "validation_test": 0
+      }
+    },
+    "essay": {
+      "train": {
+        "count": 2878,
+        "labels": {
+          "0": 1433,
+          "1": 1445
+        },
+        "domains": {
+          "wp": 1454,
+          "reuter": 1424
+        }
+      },
+      "validation": {
+        "count": 319,
+        "labels": {
+          "0": 159,
+          "1": 160
+        },
+        "domains": {
+          "wp": 161,
+          "reuter": 158
+        }
+      },
+      "test": {
+        "count": 396,
+        "labels": {
+          "1": 210,
+          "0": 186
+        },
+        "domains": {
+          "essay": 396
+        }
+      },
+      "exact_text_overlap": {
+        "train_validation": 0,
+        "train_test": 0,
+        "validation_test": 0
+      }
+    }
+  }
+}

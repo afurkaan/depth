@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env*
+/data/models/
+/data/**/*.jsonl
+*.log
+last.pt
+/runs/
+
+!/data/

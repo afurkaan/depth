@@ -121,8 +121,34 @@ class SGGATD(Detector):
 
 
 class MRangeDetector(Detector):
-    id, name, planned = "m-range", "M-RangeDetector", True
+    id, name = "m-range", "M-RangeDetector"
     paper = "https://aclanthology.org/2025.findings-acl.469/"
+    checkpoint = "baselines/mrange/outputs/ghostbuster/indomain_all/best.pt"
+    proxy = "baselines/mrange/data/models/Llama-3.2-1B"
+    files = [checkpoint]
+    for filename in ("config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json"):
+        files.append(os.path.join(proxy, filename))
+
+    def load(self):
+        import torch
+        cli = import_from("baselines/mrange", "mrange.cli")
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        bf16 = self.device.type == "cuda" and torch.cuda.is_bf16_supported()
+        proxy = os.path.join(ROOT, self.proxy)
+        self.model, config, self.limit = cli.load_checkpoint(
+            os.path.join(ROOT, self.checkpoint), proxy, self.device,
+            torch.bfloat16 if bf16 else torch.float32)
+        if config.num_classes != 2:
+            raise ValueError("M-Range requires a binary checkpoint")
+        self.tokenizer = cli.tokenizer_for(proxy)
+        self.predict = cli.predict_one
+
+    def run(self, text):
+        if not text.strip():
+            yield {"type": "result", "p_ai": None}
+            return
+        result = self.predict(self.model, self.tokenizer, text, self.limit, self.device)
+        yield {"type": "result", "p_ai": result["machine_probability"], **result}
 
 
 class MAGRET(Detector):

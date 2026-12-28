@@ -1,0 +1,9 @@
+{
+  "source": "data/m4/multilingual/subtaskA_train_multilingual.jsonl",
+  "dropped_empty_text": [
+    {
+      "line": 60931,
+      "id": 60930
+    }
+  ]
+}
