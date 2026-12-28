@@ -17,25 +17,59 @@ next-word prediction, which gives 49 surprisal values per word. DEPTH uses them 
 This is a compact implementation written for the app from the definitions in the report. It is separate from the
 experiment code behind the report's tables.
 
+## Current app weights
+
+The app uses 6,000 MAGE training texts (3,000 per class). Five folds stratified by
+class and domain selected the original 52 features and C=1.0 (mean validation AUROC 0.7594).
+Adding adjacent-layer changes did not win. Both fits below use the same cached test features
+on 500 texts, with no exact normalized matches in training. The historical results below
+the comparison may differ slightly from this GPU run (fp16, rounded cache).
+Accuracy uses a 0.5 threshold. Short texts remain difficult. Long-text accuracy fell despite
+higher AUROC. The interval covers sampling variation on these test rows only.
+
+| MAGE | n | Old AUROC | New AUROC | Old accuracy | New accuracy |
+|---|---:|---:|---:|---:|---:|
+| All | 500 | 0.7044 | 0.7229 | 0.686 | 0.696 |
+| <65 tokens | 142 | 0.5376 | 0.5652 | 0.521 | 0.570 |
+| 65–255 tokens | 205 | 0.7557 | 0.7751 | 0.722 | 0.732 |
+| 256+ tokens | 153 | 0.8295 | 0.8431 | 0.791 | 0.765 |
+| cmv | 52 | 0.7189 | 0.7263 | 0.673 | 0.635 |
+| eli5 | 51 | 0.7277 | 0.7646 | 0.667 | 0.686 |
+| hswag | 45 | 0.5632 | 0.5573 | 0.600 | 0.578 |
+| roct | 52 | 0.5636 | 0.5962 | 0.596 | 0.615 |
+| sci_gen | 51 | 0.7338 | 0.7446 | 0.686 | 0.725 |
+| squad | 51 | 0.7415 | 0.7923 | 0.686 | 0.725 |
+| tldr | 50 | 0.6816 | 0.6736 | 0.680 | 0.700 |
+| wp | 50 | 0.8256 | 0.8320 | 0.820 | 0.840 |
+| xsum | 50 | 0.6704 | 0.7344 | 0.660 | 0.660 |
+| yelp | 48 | 0.7569 | 0.7500 | 0.792 | 0.792 |
+
+Paired bootstrap 95% interval for AUROC change (2,000 resamples, seed 42): [0.0020, 0.0345].
+
+Old false positive rate 0.336, false negative rate 0.292.
+
+New false positive rate 0.324, false negative rate 0.284.
+
 ## Fit again
 
 `fit.py` needs `train.csv` and `test.csv` of [yaful/MAGE](https://huggingface.co/datasets/yaful/MAGE) as
 `depth/data/mage_train.csv` and `depth/data/mage_test.csv`.
 
 ```bash
-.venv/bin/python depth/fit.py --per_class 3000
+.venv/bin/python depth/fit.py --per_class 3000 --select
+.venv/bin/python -m depth.compare depth/weights/gpt2-xl-1000.json depth/weights/gpt2-xl.json
 ```
 
 3000 texts per class is the size used in the report. Scored texts are cached, so a stopped run continues where it was
 and a larger run reuses a smaller one.
 
-The weights in the repository come from a smaller run, `--per_class 500`. On 500 MAGE test texts (250 human, 250 AI, balanced
+The original weights in `weights/gpt2-xl-1000.json` came from a smaller run, `--per_class 500`. On 500 MAGE test texts (250 human, 250 AI, balanced
 over domains):
 
 | | AUROC |
 |---|---|
 | 3 last-layer statistics | 0.660 |
-| **+ layer profile (used in the app)** | **0.706** (95% interval 0.66 to 0.75), accuracy 0.69 |
+| **+ layer profile (original fit)** | **0.706** (95% interval 0.66 to 0.75), accuracy 0.69 |
 | depth residual alone | 0.547 |
 
 | Reference texts per class | 60 | 125 | 250 | 500 |

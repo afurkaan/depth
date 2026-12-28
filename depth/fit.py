@@ -83,6 +83,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--per_class", type=int, default=3000)
     ap.add_argument("--test_per_class", type=int, default=250)
+    ap.add_argument("--select", action="store_true", help="Select profile basis and C by training CV")
+    ap.add_argument("--output", default=OUT)
     args = ap.parse_args()
 
     train = sample_mage("mage_train.csv", args.per_class)
@@ -95,27 +97,36 @@ def main():
     human = [r for r in tr if r["human"]]
     ref = HumanReference.fit(np.concatenate([r["final"] for r in human]), np.concatenate([r["depth"] for r in human]))
     x, y = np.array([r["features"] for r in tr]), np.array([not r["human"] for r in tr], int)
-    clf = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, class_weight="balanced", max_iter=5000)).fit(x, y)
+    selection = None
+    if args.select:
+        from depth.selection import select
+        classifier, selection = select(x, y, [r["domain"] for r in tr])
+    else:
+        sc, lr = make_pipeline(StandardScaler(), LogisticRegression(
+            C=1.0, class_weight="balanced", max_iter=5000)).fit(x, y)
+        classifier = dict(mean=sc.mean_.tolist(), scale=sc.scale_.tolist(),
+                          coef=lr.coef_[0].tolist(), intercept=float(lr.intercept_[0]))
 
     xt, yt = np.array([r["features"] for r in te]), np.array([not r["human"] for r in te], int)
-    p = clf.predict_proba(xt)[:, 1]
+    z = (xt - classifier["mean"]) / classifier["scale"]
+    p = 1 / (1 + np.exp(-(z @ classifier["coef"] + classifier["intercept"])))
     resid = [-np.mean(np.array(r["depth"]) - ref(np.array(r["final"]))) if len(r["depth"]) >= 10 else np.nan for r in te]
     ok = ~np.isnan(resid)
     metrics = {"auroc": roc_auc_score(yt, p), "accuracy": float(((p >= 0.5) == yt).mean()),
                "auroc_residual": roc_auc_score(yt[ok], np.array(resid)[ok]), "n_test": len(te)}
-    sc, lr = clf[0], clf[1]
     human_resid = [-np.mean(np.array(r["depth"]) - ref(np.array(r["final"]))) for r in human if len(r["depth"]) >= 10]
     out = {
         "model": "gpt2-xl", "n_reference": len(tr), "metrics": metrics,
         "reference": {"edges": ref.edges.tolist(), "values": ref.values.tolist()},
-        "classifier": {"mean": sc.mean_.tolist(), "scale": sc.scale_.tolist(),
-                       "coef": lr.coef_[0].tolist(), "intercept": float(lr.intercept_[0])},
+        "classifier": classifier,
         "profiles": {"human": x[y == 0][:, 3:].mean(0).tolist(), "machine": x[y == 1][:, 3:].mean(0).tolist()},
         "human_residual_quantiles": np.quantile(human_resid, [0.05, 0.25, 0.5, 0.75, 0.95]).tolist(),
     }
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(out, open(OUT, "w"), indent=1)
-    print(json.dumps(metrics, indent=1), "\nsaved", OUT)
+    if selection:
+        out["selection"] = selection
+    os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
+    json.dump(out, open(args.output, "w"), indent=1)
+    print(json.dumps(metrics, indent=1), "\nsaved", args.output)
 
 
 if __name__ == "__main__":
