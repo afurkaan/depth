@@ -1,0 +1,10 @@
+{
+  "name": "xgb-extra-split",
+  "mage": {
+    "n": 500,
+    "auroc": 0.892144,
+    "accuracy": 0.804,
+    "fpr": 0.156,
+    "fnr": 0.236
+  }
+}

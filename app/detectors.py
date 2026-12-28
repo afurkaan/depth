@@ -62,8 +62,20 @@ class Depth(Detector):
     id, name = "depth", "DEPTH"
     files = ["depth/models/gpt2-xl/model.safetensors", "depth/models/lens-gpt2-xl/params.pt", "depth/weights/gpt2-xl.json"]
 
+    files += ["depth/weights/classifier.json"] + [f"depth/weights/depth-{i}.ubj" for i in range(3)]
+
     def load(self):
         sys.path.insert(0, ROOT)
+        from xgboost import XGBClassifier
+        from depth.features import classify
+        self.classify = classify
+        with open(os.path.join(ROOT, self.files[3])) as f:
+            self.test_metrics = json.load(f)["mage"]
+        self.classifiers = []
+        for path in self.files[4:]:
+            model = XGBClassifier(n_jobs=1)
+            model.load_model(os.path.join(ROOT, path))
+            self.classifiers.append(model)
         from depth.scorer import DepthReader, HumanReference, residual_score
         self.w = json.load(open(os.path.join(ROOT, self.files[2])))
         self.reference = HumanReference(**self.w["reference"])
@@ -73,12 +85,7 @@ class Depth(Detector):
         self.reader.read("The first pass compiles the kernels, so it is done here and not on the first request.")
 
     def metrics(self):
-        return {"all": self.w["metrics"]["auroc"]}
-
-    def probability(self, features):
-        c = self.w["classifier"]
-        z = (features - np.array(c["mean"])) / np.array(c["scale"])
-        return float(1 / (1 + np.exp(-(z @ np.array(c["coef"]) + c["intercept"]))))
+        return {"all": self.test_metrics["auroc"]}
 
     def run(self, text):
         # The model sees one line with single spaces, as in the experiments, so that layout cannot decide.
@@ -99,7 +106,7 @@ class Depth(Detector):
                 residual, score = self.residual_score(r, self.reference)
                 normal = np.where(np.isnan(residual), np.nan, r.depth - residual)
                 enough = score is not None and np.isfinite(r.features).all()
-                yield {"type": "result", "p_ai": self.probability(r.features) if enough else None,
+                yield {"type": "result", "p_ai": self.classify(self.classifiers, r) if enough else None,
                        "depth": rounded(r.depth, 3), "residual": rounded(residual, 3), "normal": rounded(normal, 3),
                        "profile": rounded(r.profile, 3), "score": score, "scored_tokens": r.n_scored_tokens}
 

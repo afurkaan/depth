@@ -7,3 +7,5 @@ nltk==3.10.4
 numpy==2.4.6
 scikit-learn==1.9.1
 tqdm==4.70.1
+xgboost-cpu==3.2.0; sys_platform == "linux" and platform_machine == "x86_64"
+xgboost==3.2.0; sys_platform != "linux" or platform_machine != "x86_64"

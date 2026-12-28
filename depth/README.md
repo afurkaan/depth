@@ -5,8 +5,11 @@ next-word prediction, which gives 49 surprisal values per word. DEPTH uses them 
 
 * **Depth residual.** `D(w)` says how deep in the network the surprisal of a word changes. Subtracting the normal depth
   of human words that are equally surprising at the last layer leaves the residual. It needs no AI text, and is weak alone.
-* **Layer profile classifier.** Logistic regression on the mean surprisal at each of the 49 readouts and three
-  last-layer statistics (likelihood, rank, entropy). **The app takes its verdict from this one.** The residual is shown per word.
+* **Classifier.** The app uses three length-specific XGBoost classifiers with the original
+  layer profile, adjacent layer changes, and word-level depth and surprisal statistics.
+  Only one classifier runs per text. The displayed per-word residual is unchanged.
+
+[12-model experiment and external evaluation](EXPERIMENTS.md)
 
 | File | Content |
 |---|---|
@@ -17,9 +20,35 @@ next-word prediction, which gives 49 surprisal values per word. DEPTH uses them 
 This is a compact implementation written for the app from the definitions in the report. It is separate from the
 experiment code behind the report's tables.
 
-## Current app weights
+## Current app classifier
 
-The app uses 6,000 MAGE training texts (3,000 per class). Five folds stratified by
+Install the repository requirements again if upgrading from the logistic version.
+The app loads `weights/depth-{0,1,2}.ubj` and `weights/classifier.json`.
+The original `gpt2-xl.json` still supplies reference curves and residuals.
+The classifier was selected by MAGE training CV. Its MAGE test AUROC is 0.8921,
+with accuracy 0.804. Short texts remain difficult (accuracy 0.620).
+On Ghostbuster, accuracy rose from 0.830 to 0.905. Of 1,199 texts, 1,141
+had at least 256 scored tokens. No text had fewer than 65. In the 58 remaining
+texts accuracy fell from 0.707 to 0.621. The MLP with extra features and no length
+split had slightly higher Ghostbuster AUROC (0.9723 vs 0.9683). The app keeps the
+MAGE training CV winner to avoid tuning on external test data.
+
+Rebuild from the repository root after running the MAGE fit below with the same data
+and sampling seed. Use a clean cache if the source CSVs change.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
+.venv/bin/python -m depth.experiment select
+.venv/bin/python -m depth.experiment mage_test
+.venv/bin/python -m depth.export
+.venv/bin/python -m depth.ghostbuster
+.venv/bin/python -m depth.experiment ghostbuster_test
+.venv/bin/python -m depth.report > depth/EXPERIMENTS.md
+```
+
+## Previous logistic classifier
+
+The logistic baseline uses 6,000 MAGE training texts (3,000 per class). Five folds stratified by
 class and domain selected the original 52 features and C=1.0 (mean validation AUROC 0.7594).
 Adding adjacent-layer changes did not win. Both fits below use the same cached test features
 on 500 texts, with no exact normalized matches in training. The historical results below
