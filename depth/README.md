@@ -1,5 +1,7 @@
 # DEPTH
 
+[Feature ablations, five-seed results, paired inference, TreeSHAP and calibration](PAPER_RESULTS.md)
+
 A frozen GPT-2-XL reads the text once. After every layer a pretrained tuned lens turns the hidden state into a
 next-word prediction, which gives 49 surprisal values per word. DEPTH uses them in two ways, as in the progress report:
 
