@@ -94,6 +94,9 @@ textarea::placeholder{color:#6b858d}
 .axis .now{color:#0b3344;background:var(--cream);border-radius:5px;padding:0 5px;font-weight:700;z-index:1}
 .guesses span{left:0;right:auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;font:16px/1.25 SourceSerif,Georgia,serif}
 .guesses .hit{color:#fff;font-weight:700}
+.guesses .beside{max-width:calc(100% - 108px)}
+.guesses .depth{left:auto;right:0;font-family:inherit;font-size:14px;font-weight:600;padding-left:14px}
+.guesses .depth::before{content:"";position:absolute;left:0;top:50%;width:8px;height:3px;margin-top:-1.5px;background:currentColor}
 .water canvas,.water svg{display:block;width:100%}
 .heat{position:relative;cursor:pointer}
 .heat canvas{border-radius:8px}
@@ -153,7 +156,7 @@ summary{cursor:pointer;font-weight:600;padding:10px 0;width:max-content}
   .water .h-guess{grid-area:3/2}.water .guesses{grid-area:4/2}
   .water .h-prof{grid-area:5/2}.water .prof{grid-area:6/2}
   .water .h-prof,.water .h-guess{margin-top:20px}
-  .guesses{height:auto!important;min-height:52px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px 14px}.guesses span{position:static;transform:none}
+  .guesses{height:auto!important;min-height:52px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px 14px}.guesses span{position:static;transform:none}.guesses .beside{max-width:100%}.guesses .depth{display:none}
   .under,.controls{padding-left:36px}
   .floor li{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:20px;padding:22px}.who h3{white-space:nowrap}
   .floor .gauge,.scores{grid-column:1/-1}

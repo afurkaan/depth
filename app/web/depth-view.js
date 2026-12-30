@@ -316,13 +316,20 @@ export class DepthView {
     const word = this.words[focus];
     this.guessTitle.textContent = word ? t("depth.guessFor", { w: bare(word) }) : t("depth.guess");
     if (word == null) return this.guesses.replaceChildren();
-    const out = [];
+    const out = [], d = this.step === 3 && this.info.scored[focus] ? this.result.depth?.[focus] : null, at = d == null ? null : d * this.L;
     for (let l = 0; l <= shown; l += 3) {
       const g = this.layers[l].guesses[focus];
       if (g == null) continue;
       const s = el("span", { textContent: g.trim() || "␣", className: g.trim() && bare(word).startsWith(g.trim()) ? "hit" : "" });
       s.style.top = (l + .5) * ROW + "px";
+      if (at != null && Math.abs(l - at) < 2.2) s.classList.add("beside");
       out.push(s);
+    }
+    if (at != null) {                                      // the depth of the word, at its place among the layers
+      const mark = el("span", { className: "depth", textContent: `${t("depth.wordDepth")} ${num(at, 1)}` });
+      mark.style.top = (at + .5) * ROW + "px";
+      mark.style.color = d < this.info.depths.human ? AI : HUMAN;
+      out.push(mark);
     }
     this.guesses.replaceChildren(...out);
   }
