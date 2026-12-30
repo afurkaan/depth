@@ -10,7 +10,8 @@ One forward pass gives everything:
   profile     mean token surprisal at each of the readouts (features of the classifiers)
   table       the numbers per token and layer (input of the networks in networks.py)
 
-Two models can be read: GPT-2-XL (48 layers, any GPU or Apple chip) and Llama-2-7B-chat (32 layers, 4-bit, NVIDIA only).
+Two models can be read: GPT-2-XL (48 layers, any GPU or Apple chip) and Llama-2-7B-chat (32 layers, 4-bit;
+on computers without an NVIDIA card through nf4.py).
 
 `DepthReader.stream` yields the readouts one by one while the model is still running, which is
 what the app draws. `DepthReader.read` returns the finished result for batch work.
@@ -122,12 +123,12 @@ class DepthReader:
         self.start_id = self.tok.bos_token_id
         self.lock = threading.Lock()            # one text at a time on the device
 
-    def _load_lens(self, path):
-        lens = torch.load(path, map_location="cpu", weights_only=True)
+    def _load_lens(self, path, dtype=None):
+        dtype, lens = dtype or self.dtype, torch.load(path, map_location="cpu", weights_only=True, mmap=True)
         self.lens = []
         for i in range(self.n_layers):
             w, b = (next(v for k, v in lens.items() if re.search(rf"(^|\.){i}\.{part}$", k)) for part in ("weight", "bias"))
-            self.lens.append((w.to(self.device, self.dtype), b.to(self.device, self.dtype)))
+            self.lens.append((w.to(self.device, dtype), b.to(self.device, dtype)))
 
     # ------------------------------------------------------------------ text -> tokens -> words
     def _prepare(self, text, start_token):
@@ -159,7 +160,7 @@ class DepthReader:
         if layer < self.n_layers:
             if lens == "tuned":
                 w, b = self.lens[layer]
-                h = h + h @ w.T + b
+                h = h + h @ w.T.to(h.dtype) + b.to(h.dtype)
             h = self.norm(h.float())
         logits = self.head(h[:-1].float())
         targets = ids[1:, None]
@@ -260,17 +261,21 @@ class DepthReader:
 
 
 class LlamaReader(DepthReader):
-    """Reads Llama-2-7B-chat with 4-bit weights and fp32 arithmetic. Needs an NVIDIA GPU with about 7 GB free
-    and bitsandbytes. Always used with the start token."""
+    """Reads Llama-2-7B-chat with 4-bit weights and fp32 arithmetic. On an NVIDIA GPU it needs about 7 GB and
+    bitsandbytes, elsewhere about 6 GB and the packed weights of nf4.py. Always used with the start token."""
     name = "llama2-chat"
     start_counts = True
 
-    def __init__(self, device="cuda:0", model=None, tokenizer=None):
-        self.device, self.dtype = device, torch.float32
+    def __init__(self, device=None, model=None, tokenizer=None):
+        self.device, self.dtype = device or pick_device(), torch.float32
+        nvidia = torch.device(self.device).type == "cuda"
+        if model is None and not nvidia:
+            from depth import nf4
+            model = nf4.load(self.device)
         self.tok = tokenizer or AutoTokenizer.from_pretrained(LLAMA_DIR)
-        self.model = model or load_4bit(LLAMA_DIR, device)
+        self.model = model or load_4bit(LLAMA_DIR, self.device)
         self._take_apart()
-        self._load_lens(LLAMA_LENS_PATH)
+        self._load_lens(LLAMA_LENS_PATH, None if nvidia else torch.float16)      # half the memory, converted when used
 
 
 def load_4bit(folder, device):

@@ -27,9 +27,9 @@ AUROC on 500 human and 500 AI texts of each dataset, all of them without line br
 
 | | Papers | Here |
 |---|---|---|
-| Models | Falcon-7B and Falcon-7B-Instruct (Binoculars); GPT-J and GPT-Neo-2.7B (Fast-DetectGPT) | Llama-2-7B as observer, Llama-2-7B-chat as performer. DEPTH reads the same chat model, so the app loads it once |
+| Models | Falcon-7B and Falcon-7B-Instruct (Binoculars); GPT-J and GPT-Neo-2.7B (Fast-DetectGPT) | Llama-2-7B as observer, Llama-2-7B-chat as performer. DEPTH reads the same chat model |
 | Precision | not quantised | 4-bit weights with fp32 arithmetic, so that each model fits on an 11 GB card |
 | Text | | first 512 tokens, line breaks and repeated spaces become one space |
-| Threshold | fixed by the authors for their models | from human texts of MAGE, see [app/fit_options.py](../../app/fit_options.py) |
+| Threshold | fixed by the authors for their models | from human texts of MAGE |
 
 The scores equal those of our experiments to five decimals (checked on eight texts).

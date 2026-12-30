@@ -1,67 +1,26 @@
 import { DepthView } from "./depth-view.js";
 import { renderMasked } from "./sgg-view.js";
-import { renderAuthors, renderMagret, renderSentences } from "./more-views.js";
-import { chance, el, gauge, lang, num, percent, setLang, t, tone, values, verdict } from "./i18n.js";
+import { confidence, el, gauge, lang, num, setLang, t, tone, values, verdict } from "./i18n.js";
 
 const $ = id => document.getElementById(id);
 const text = $("text");
-const DATASETS = ["mage", "fresh", "raid", "detectrlx", "ghostbuster"];
-let families = [], detectors = {}, samples = [], sample = null, offline = false;
-let run = { text: "", results: {} };              // results[detector] = {state: running | done | error, result, stored, progress}
-let ticket = 0;                                   // a newer run cancels an older one
-const chosen = {};                                // method -> version
-const opened = new Set(), prompts = {};           // fold-outs the reader has opened; MAGRET prompts by task
-const views = { gpt2: new DepthView("GPT-2-XL", 48), llama2: new DepthView("Llama-2-7B", 32) };
-
-// ---------------------------------------------------------------- versions
-// A version is called <detector>:<name>. One detector is one pass over the text and answers for all its versions.
-const versions = f => f.groups.flatMap(g => g.options);
-const current = f => versions(f).find(o => o.id === chosen[f.id]) ?? versions(f).find(o => o.default) ?? versions(f)[0];
-const detectorOf = o => o.id.slice(0, o.id.indexOf(":"));
-const readerOf = o => detectorOf(o).replace("-logit", "");                       // whose layers the DEPTH view draws
-const answer = o => run.results[detectorOf(o)]?.result?.versions?.[o.id.slice(o.id.indexOf(":") + 1)];
-const loaded = d => ["ready", "paused"].includes(detectors[d]?.state);
-/** Can the detector answer without a long wait? The example texts have stored answers. */
-const quick = d => loaded(d) && !detectors[d].slow || !!sample?.stored.includes(d);
-
-/** Gets the answer of a version, unless it is there or on its way. */
-function want(o) {
-  for (const d of new Set([readerOf(o), detectorOf(o)]))
-    if (run.text && !run.results[d] && quick(d)) analyze(d, ticket);
-}
-const wantAll = () => families.forEach(f => want(current(f)));
-
-function picker(f) {
-  if (versions(f).length < 2) return null;
-  const now = current(f), id = "pick-" + f.id;
-  const select = el("select", { id }, ...f.groups.map(g => el("optgroup", { label: g[lang] },
-    ...g.options.map(o => el("option", { value: o.id, textContent: o[lang], selected: o === now })))));
-  select.onchange = () => {
-    chosen[f.id] = select.value;
-    want(current(f));
-    render();
-    $(id)?.focus();
-  };
-  return el("label", { className: "pick" }, el("span", { textContent: t("version") }), select);
-}
+let models = [], samples = [], sample = null, offline = false, unfolded = false;
+let run = { text: "", results: {} };                                     // results[id] = {state, result}
+let ticket = 0;                                                          // a newer run cancels an older one
+const depthView = new DepthView();
 
 // ---------------------------------------------------------------- texts and form
 function chooseSample(s) {
   sample = s;
   text.value = s ? s.text : "";
   text.scrollTop = 0;
-  if (s?.task) {                                     // a text of MAGRET's test set: its own task and prompt
-    chosen.magret = `magret-${s.task}:magret`;
-    chosen.seqxgpt = `seqxgpt:${s.task}`;
-    prompts[s.task] = s.prompt;
-  }
   resetRun();
 }
 
 function resetRun() {
   ticket++;
   run = { text: "", results: {} };
-  Object.values(views).forEach(v => v.reset());
+  depthView.reset();
   render();
 }
 
@@ -74,148 +33,79 @@ function looksEnglish(s) {
   return words.filter(w => common.has(w)).length / words.length > 0.12;
 }
 
-function sampleButton(s) {
-  return el("button", { type: "button", onclick: () => chooseSample(s), textContent: t("topics." + s.id) ?? s.id, ariaPressed: s === sample });
-}
-
 function renderForm() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(n => n.textContent = t(n.dataset.t));
   document.querySelectorAll("[data-ph]").forEach(n => n.placeholder = t(n.dataset.ph));
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   text.setAttribute("aria-label", t("text"));
+  if ($("samples").childElementCount !== samples.length)
+    $("samples").replaceChildren(...samples.map(s => el("button", { type: "button", onclick: () => chooseSample(s) })));
+  samples.forEach((s, i) => {
+    const b = $("samples").children[i];
+    b.textContent = t("topics." + s.id);
+    b.setAttribute("aria-pressed", s === sample);
+  });
 
-  const n = wordCount(), busy = Object.entries(run.results).some(([d, r]) => r.state === "running" && !detectors[d].slow);
-  const answers = families.some(f => quick(detectorOf(current(f))));
-  const loading = !offline && !answers && (!families.length || Object.values(detectors).some(d => d.state === "loading"));
+  const n = wordCount(), busy = Object.values(run.results).some(r => r.state === "running");
+  const loading = !offline && (!models.length || models.some(m => m.state === "loading"));
   $("count").textContent = n ? t("words", { n }) : "";
-  $("go").disabled = busy || !n || !answers;
+  $("go").disabled = busy || loading || !n || !models.some(m => m.state === "ready");
   $("go").textContent = t(busy ? "running" : loading ? "loading" : "analyze");
-  const note = offline ? "offline" : n && !answers && !loading ? "noModel" : n && !looksEnglish(text.value) ? "notEnglish" : n && n < 65 ? "short" : null;
+  const note = offline ? "offline" : n && !looksEnglish(text.value) ? "notEnglish" : n && n < 65 ? "short" : null;
   $("note").hidden = !note;
   $("note").textContent = note ? t(note) : "";
 }
 
-function renderSamples() {
-  const own = samples.filter(s => !s.task), magret = samples.filter(s => s.task);
-  $("samples").replaceChildren(...own.map(sampleButton), ...(magret.length ? [el("h3", { textContent: t("samplesMagret") }), ...magret.map(sampleButton)] : []));
-}
-
 // ---------------------------------------------------------------- DEPTH, the main view
 function renderStage() {
-  const f = families.find(x => x.id === "depth"), root = $("stage");
-  root.hidden = !run.text || !f;
+  const m = models.find(x => x.id === "depth"), r = run.results.depth, root = $("stage");
+  root.hidden = !run.text || !m;
   if (root.hidden) return root.replaceChildren();
-  const o = current(f), reader = run.results[readerOf(o)], own = run.results[detectorOf(o)], view = views[readerOf(o)];
   const wrap = el("div", { className: "wrap" });
   root.replaceChildren(wrap);
-  if (!reader || !own || reader.state === "error" || own.state === "error") {
-    wrap.append(el("h2", { textContent: "DEPTH" }), picker(f), el("p", { className: "big wait", textContent: status(o) }), ...missingFiles(o));
+  if (!r || r.state === "error") {
+    wrap.append(el("h2", { textContent: "DEPTH" }), el("p", { textContent: r ? t("failed") : t("state." + m.state) }));
+    if (m.state === "missing") wrap.append(el("p", { textContent: t("missingFiles", { f: m.missing.join(", ") }) }));
     return;
   }
-  Object.assign(view, { sample, picker: picker(f), stored: own.stored ? t("stored") : "",
-    choice: { levels: o.levels, p: own.state === "done" ? answer(o)?.p ?? null : undefined } });
-  wrap.append(view.node);
-  view.render();
+  depthView.sample = sample;
+  depthView.auroc = m.metrics?.mage;
+  wrap.append(depthView.node);
+  depthView.render();
 }
 
-// ---------------------------------------------------------------- the other methods
-/** Why a version has no result to show. */
-function status(o) {
-  const d = detectorOf(o), r = run.results[d];
-  if (!r) return t(loaded(d) ? "notRun" : "state." + detectors[d].state);
-  if (r.state === "error") return t("failed");
-  if (r.state === "running") return r.progress ? t("steps", { k: r.progress.done, n: r.progress.of }) : t("running1");
-  return t(r.result?.needs_prompt ? "needsPrompt" : "noScore");
-}
-const missingFiles = o => detectors[detectorOf(o)].state === "missing" && !run.results[detectorOf(o)]
-  ? [el("p", { className: "hint", textContent: t("missingFiles", { f: detectors[detectorOf(o)].missing.join(", ") }) })] : [];
+// ---------------------------------------------------------------- baselines
+function baselineRow(m) {
+  const r = run.results[m.id], p = r?.result?.p_ai, done = r?.state === "done";
+  const name = el("div", { className: "who" }, el("h3", { textContent: m.name }), el("p", { textContent: t("methods." + m.id) ?? "" }),
+    m.paper ? el("a", { href: m.paper, target: "_blank", rel: "noopener", textContent: t("paper") }) : null);
+  if (m.state !== "ready")
+    return el("li", { className: "off" }, name, el("p", { className: "state", textContent: t("state." + m.state) }));
 
-/** Test results: AUROC on the common test sets, or what the paper's method reached on its own. */
-function scores(o) {
-  const own = !o.auroc && o.own, of = own ? own.values : o.auroc;
-  if (!of || !Object.keys(of).length) return null;
-  return el("div", { className: "scores" }, el("h4", { textContent: t("metrics." + (own ? own.metric : "AUROC")) }),
-    values(...Object.entries(of).map(([d, v]) => [t("domains." + d) ?? d, num(v, 3)])));
-}
-
-function fold(key, title, ...content) {
-  const box = el("details", { open: opened.has(key) }, el("summary", { textContent: title }), ...content);
-  box.ontoggle = () => { box.open ? opened.add(key) : opened.delete(key); };
-  return box;
-}
-
-/** A detector that takes minutes starts only on request; MAGRET also needs the prompt behind the text. */
-function liveForm(o) {
-  const d = detectorOf(o), task = d.startsWith("magret-") ? d.slice(7) : null, ask = task && task !== "squad";
-  if (!detectors[d].slow || !loaded(d) || run.results[d]?.state === "running") return null;
-  const field = ask ? el("textarea", { rows: 3, maxLength: 2000, value: prompts[task] ?? "", oninput: () => { prompts[task] = field.value; } }) : null;
-  return el("form", { className: "live", onsubmit: e => {
-    e.preventDefault();
-    analyze(d, ticket, { live: true, prompt: ask ? field.value : "" });
-    render();
-  } }, ask ? el("label", {}, el("span", { textContent: t("prompt." + task) }), field) : null,
-  el("button", { type: "submit", textContent: t("live") }), el("span", { textContent: [task === "squad" ? t("prompt.squad") : "", t("liveTime", { m: detectors[d].slow })].join(" ") }));
-}
-
-function row(f) {
-  const o = current(f), d = detectorOf(o), r = run.results[d], a = answer(o), p = r?.state === "done" ? a?.p : null, link = o.link ?? f.link;
-  const who = el("div", { className: "who" }, el("h3", { textContent: f.name[lang] ?? f.name }), el("p", { textContent: t("methods." + f.id) ?? "" }),
-    link ? el("a", { href: link, target: "_blank", rel: "noopener", textContent: t("paper") }) : null, picker(f));
   const out = el("div", { className: "out" });
-  if (p == null) out.append(el("span", { textContent: status(o) }));
-  else if (a.sentences) out.append(el("b", { textContent: t("sentences.count", { n: a.sentences.length, k: a.sentences.filter(s => s.marked).length }) }));
-  else out.append(el("b", { className: tone(p, o.levels), textContent: t(verdict(p, o.levels)) }), el("span", { textContent: chance(p) }));
-  if (r?.stored) out.append(el("span", { className: "stored", textContent: t("stored") }));
-
-  const li = el("li", { className: r || quick(d) ? "" : "off" }, who, out, a?.sentences ? el("span") : gauge(p, o.levels, r?.state === "running"), scores(o));
-  if (p != null) {
-    if (f.id === "sgg-atd") li.append(fold(f.id, t("sgg.open"), ...renderMasked(run.text, r.result)));
-    if (a.sentences) li.append(fold(f.id, t("sentences.open"), ...renderSentences(run.text, a.sentences)));
-    if (a.authors) li.append(f.id === "magret" ? fold(f.id, t(r.result.rewrites ? "magret.open" : "magret.openAuthors"), ...renderMagret(a, r.result))
-      : fold(f.id, t("magret.openAuthors"), renderAuthors(a.authors)));
+  if (done && p != null) out.append(el("b", { className: tone(p), textContent: t(verdict(p)) }), el("span", { textContent: `${t("confidence")} ${confidence(p)}` }));
+  else out.append(el("span", { textContent: t(r?.state === "error" ? "failed" : done ? r.result?.examples_only ? "examplesOnly" : "noScore" : "running1") }));
+  if (done && p != null && r.result.examples_only) out.append(el("p", { textContent: t("stored") }));
+  const scores = el("div", { className: "scores" }, el("h4", { textContent: t(m.id === "magret" ? "f1" : "auroc") }),
+    values(...Object.entries(m.metrics ?? {}).map(([d, v]) => [t("domains." + d) ?? "", num(v, 2)])));
+  const row = el("li", {}, name, out, gauge(p, r?.state === "running"), m.metrics ? scores : null);
+  if (m.id === "sgg-atd" && done && p != null) {
+    const more = el("details", { open: unfolded }, el("summary", { textContent: t("sgg.open") }), ...renderMasked(run.text, r.result));
+    more.ontoggle = () => { unfolded = more.open; };
+    row.append(more);
   }
-  const extra = [liveForm(o), ...(r ? [] : missingFiles(o))].filter(Boolean);
-  if (extra.length) li.append(el("div", { className: "extra" }, ...extra));
-  return li;
+  return row;
 }
 
-/** Every version with its result for this text and its test results. */
-function allVersions() {
-  const all = families.flatMap(versions), show = opened.has("all");
-  const box = el("details", { className: "all", open: show }, el("summary", {}, el("h2", { textContent: t("all.open") }), el("span", { textContent: t("all.count", { n: all.length }) })));
-  box.ontoggle = () => { if (box.open !== opened.has("all")) { box.open ? opened.add("all") : opened.delete("all"); renderMethods(); } };
-  if (!show) return box;
-  const best = Object.fromEntries(DATASETS.map(d => [d, Math.max(...all.map(o => o.auroc?.[d] ?? 0))]));
-  const line = o => {
-    const a = answer(o), p = run.results[detectorOf(o)]?.state === "done" ? a?.p : null, bar = el("i");
-    if (p != null) bar.style.width = p * 100 + "%";
-    return el("tr", {}, el("th", { scope: "row", textContent: o[lang] }),
-      el("td", { className: "p" }, p == null ? el("span", { textContent: status(o) }) : el("span", { className: "track" }, bar), p == null ? null : el("b", { textContent: percent(p) })),
-      el("td", {}, p == null || a.sentences ? "" : el("b", { className: tone(p, o.levels), textContent: t(verdict(p, o.levels)) })),
-      ...DATASETS.map(d => el("td", { className: "n" + (o.auroc?.[d] === best[d] ? " best" : ""), textContent: o.auroc?.[d] == null ? "" : num(o.auroc[d], 3) })),
-      el("td", { className: "n", textContent: o.own ? Object.values(o.own.values).map(v => num(v, 3)).join(" / ") : "", title: o.own ? `${t("metrics." + o.own.metric)}: ${Object.keys(o.own.values).map(d => t("domains." + d)).join(" / ")}` : "" }));
-  };
-  const heads = [t("version"), t("all.chance"), t("all.verdict"), ...DATASETS.map(d => t("domains." + d)), t("all.own")];
-  box.append(el("p", { className: "hint", textContent: t("all.note") }),
-    el("button", { type: "button", className: "second", textContent: t("all.run"), onclick: () => { all.forEach(want); render(); } }),
-    el("div", { className: "scroll" }, el("table", { className: "versions" },
-      el("thead", {}, el("tr", {}, ...heads.map(h => el("th", { scope: "col", textContent: h })))),
-      ...families.flatMap(f => f.groups.map(g => el("tbody", {},
-        el("tr", { className: "group" }, el("th", { colSpan: heads.length, scope: "colgroup" }, el("b", { textContent: f.name[lang] ?? f.name }), g[lang] ? ` ${g[lang]}` : "")),
-        ...g.options.map(line)))))));
-  return box;
-}
-
-function renderMethods() {
-  const root = $("methods");
+function renderBaselines() {
+  const root = $("baselines");
   root.hidden = !run.text;
-  if (root.hidden) return root.replaceChildren();
-  root.replaceChildren(el("div", { className: "wrap" }, el("h2", { textContent: t("baselines") }), el("p", { className: "hint", textContent: t("rule") }),
-    el("ul", {}, ...families.filter(f => f.id !== "depth").map(row)), allVersions()));
+  root.replaceChildren(el("div", { className: "wrap" }, el("h2", { textContent: t("baselines") }),
+    el("ul", {}, ...models.filter(m => m.id !== "depth").map(baselineRow))));
 }
 
-function render() { renderForm(); renderSamples(); renderStage(); renderMethods(); }
+function render() { renderForm(); renderStage(); renderBaselines(); }
 
 // ---------------------------------------------------------------- running the models
 /** Python counts code points, JavaScript UTF-16 units: shift positions in texts that contain emoji and the like. */
@@ -223,29 +113,26 @@ function positionFixer(s) {
   if (!/[\ud800-\udbff]/.test(s)) return e => e;
   const at = [0];
   for (const c of s) at.push(at.at(-1) + c.length);
-  const pair = ([a, b]) => [at[a], at[b]], move = m => { [m.start, m.end] = pair([m.start, m.end]); };
+  const pair = ([a, b]) => [at[a], at[b]];
   return e => {
     if (e.spans) e.spans = e.spans.map(pair);
     if (e.keywords) e.keywords = e.keywords.map(pair);
-    e.masked?.forEach(move);
-    Object.values(e.versions ?? {}).forEach(v => v.sentences?.forEach(move));
+    e.masked?.forEach(m => { [m.start, m.end] = pair([m.start, m.end]); });
     return e;
   };
 }
 
-async function analyze(d, mine, request = {}) {
-  const slot = run.results[d] = { state: "running" }, fix = positionFixer(run.text), view = views[d];
-  const show = change => {
+async function analyze(id, mine) {
+  const slot = run.results[id], fix = positionFixer(run.text);
+  const finish = (state, result) => {
     if (mine !== ticket) return;
-    Object.assign(slot, change);
-    renderForm(); renderMethods();
-    const depth = families.find(f => f.id === "depth"), o = depth && current(depth);
-    if (o && change.state && [detectorOf(o), readerOf(o)].includes(d)) renderStage();
+    Object.assign(slot, { state, result });
+    renderForm(); renderBaselines();
+    if (id === "depth" && state === "error") renderStage();
   };
-  view?.reset();
   try {
     const res = await fetch("/api/analyze", {
-      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ model: d, text: run.text, ...request }),
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ model: id, text: run.text }),
     });
     if (!res.ok) throw new Error(res.status);
     const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -256,34 +143,33 @@ async function analyze(d, mine, request = {}) {
       const lines = buffer.split("\n");
       buffer = lines.pop();
       for (const e of lines.map(l => fix(JSON.parse(l)))) {
-        if (e.type === "error") throw new Error(e.message);
-        if (e.type === "stored") slot.stored = true;
-        else if (e.type === "progress") show({ progress: e });
-        else view?.push(e, run.text);
+        if (e.type === "error") throw new Error("model");
+        // DEPTH counts as finished when its animation gets to the verdict
+        if (id === "depth") depthView.push(e, run.text, () => finish("done", e));
         last = e;
       }
-      if (done) return show({ state: "done", result: last });
+      if (done) { if (id !== "depth") finish("done", last); return; }
     }
   } catch (e) {
-    console.error(d, e);
-    if (mine === ticket) view?.reset();
-    show({ state: "error" });
+    console.error(id, e);
+    if (id === "depth" && mine === ticket) depthView.reset();
+    finish("error");
   }
 }
 
 $("form").onsubmit = e => {
   e.preventDefault();
-  ticket++;
-  Object.values(views).forEach(v => v.reset());
-  run = { text: text.value, results: {} };
-  wantAll();
+  const mine = ++ticket;
+  const chosen = models.filter(m => m.state === "ready").map(m => m.id);
+  run = { text: text.value, results: Object.fromEntries(chosen.map(id => [id, { state: "running" }])) };
+  depthView.reset();
   render();
+  chosen.forEach(id => analyze(id, mine));
   $("stage").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
 };
 text.oninput = () => {
-  const edited = sample && text.value !== sample.text;
-  if (edited) sample = null;
-  if (run.text) resetRun(); else { renderForm(); if (edited) renderSamples(); }
+  if (sample && text.value !== sample.text) sample = null;
+  if (run.text) resetRun(); else renderForm();
 };
 $("clear").onclick = () => { chooseSample(null); text.focus(); };
 document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { setLang(b.dataset.lang); render(); });
@@ -291,11 +177,11 @@ document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { setLan
 async function poll() {
   try {
     const next = await (await fetch("/api/models")).json();
-    const changed = offline || JSON.stringify(next) !== JSON.stringify({ families, detectors });
-    offline = false;
-    if (changed) { ({ families, detectors } = next); wantAll(); render(); }
+    const changed = offline || JSON.stringify(next) !== JSON.stringify(models);
+    offline = false; models = next;
+    if (changed) render();
   } catch { offline = true; renderForm(); }
-  if (offline || Object.values(detectors).some(d => ["loading", "paused"].includes(d.state)) || Object.entries(run.results).some(([d, r]) => r.state === "running" && detectors[d].slow)) setTimeout(poll, 1500);
+  if (offline || models.some(m => m.state === "loading")) setTimeout(poll, 1500);
 }
 
 render();

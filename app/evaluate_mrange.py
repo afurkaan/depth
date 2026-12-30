@@ -1,5 +1,4 @@
-"""Test AUROC of the M-RangeDetector weights used in the app, saved in app/mrange_metrics.json. The page shows the
-Ghostbuster values from app/option_scores.json, together with the results of all other versions.
+"""Test AUROC of the M-RangeDetector weights used in the app, saved for the page in app/mrange_metrics.json.
 
   * Ghostbuster: the baseline's own test split, by domain
   * MAGE: the same test texts DEPTH is measured on, a data set M-RangeDetector was not trained on

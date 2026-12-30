@@ -1,8 +1,8 @@
 // The DEPTH view. Every value drawn here comes from the running model: the server sends one readout per
 // layer as soon as that layer has finished, and the page shows them at a pace the eye can follow.
-import { chance, el, gauge, num, t, tone, values, verdict } from "./i18n.js";
+import { confidence, el, gauge, num, t, tone, values, verdict } from "./i18n.js";
 
-const LAYER_MS = 105, WORDS_MS = 1100, PROFILE_MS = 1900;
+const ROW = 10, LAYER_MS = 130, WORDS_MS = 1100, PROFILE_MS = 1900;
 const MAX_S = 14;                                   // surprisal (nats) drawn as full brightness
 const RAMP = [[13, 61, 80], [35, 102, 120], [104, 168, 173], [196, 220, 200], [250, 243, 210]];
 const AI = "#ff9f94", HUMAN = "#9adcb0";
@@ -22,10 +22,7 @@ const svg = (tag, attrs, text) => {
 };
 
 export class DepthView {
-  /** `choice`: what the app shows with the layers: {levels, auroc, p}. p is undefined until it is known, null for a text that is too short. */
-  constructor(model, layers) {
-    this.model = model; this.L = layers; this.row = layers > 40 ? 7 : 10;      // height of a layer in pixels
-    this.choice = { levels: [0.5, 0.5] };
+  constructor() {
     this.node = el("div");
     this.resize = new ResizeObserver(() => { if (this.canvas) this.draw(); });
     this.reset();
@@ -33,15 +30,16 @@ export class DepthView {
 
   reset() {
     cancelAnimationFrame(this.frame);
-    Object.assign(this, { info: null, layers: [], result: null, text: "", words: [], clock: 0, playing: false, picked: null, hot: null });
+    Object.assign(this, { info: null, layers: [], result: null, text: "", words: [], clock: 0, playing: false, picked: null, hot: null, onEnd: null });
     if (this.node.isConnected) this.render();
   }
 
   // -------------------------------------------------------------- data from the server
-  push(e, text) {
+  push(e, text, onEnd) {
     if (e.type === "words") {
       this.info = e; this.text = text;
       this.words = e.spans.map(([a, b]) => text.slice(a, b));
+      this.L = e.layers;
       this.picked = this.firstExample(); this.auto = true;
       this.clock = 0; this.playing = true; this.last = null;
       this.render();
@@ -49,7 +47,7 @@ export class DepthView {
     } else if (e.type === "layer") {
       this.layers[e.layer] = e;
     } else if (e.type === "result") {
-      this.result = e;
+      this.result = e; this.onEnd = onEnd;
       // keep the word chosen at the start unless a clearer one exists and the reader has not got far yet
       if (this.auto && this.shown < 12) this.picked = this.goodExample() ?? this.picked;
       if (still() || this.nothing) this.clock = this.end;
@@ -63,10 +61,10 @@ export class DepthView {
   /** The text was too short for the model to run at all. */
   get nothing() { return !!this.result && this.layers.length <= this.L; }
   get step() {
-    if (this.nothing) return this.choice.p === undefined ? 2 : 3;
+    if (this.nothing) return 3;
     if (this.clock < WORDS_MS) return 0;
     if (this.shown < this.L) return 1;
-    return this.clock >= this.end && this.result && this.choice.p !== undefined ? 3 : 2;
+    return this.clock >= this.end && this.result ? 3 : 2;
   }
 
   tick(now) {
@@ -87,8 +85,13 @@ export class DepthView {
 
   finish() {
     this.playing = false;
+    const done = this.onEnd; this.onEnd = null;
+    done?.();
     this.render();
   }
+
+  /** Layers named on the axis. */
+  get marks() { return [0, 1, 2, 3, 4].map(k => k * (this.L ?? 32) / 4); }
 
   replay() { cancelAnimationFrame(this.frame); this.clock = 0; this.last = null; this.playing = true; this.render(); this.frame = requestAnimationFrame(n => this.tick(n)); }
 
@@ -104,7 +107,7 @@ export class DepthView {
   goodExample() {
     let best = null;
     this.words.forEach((w, i) => {
-      const guess = this.layers[this.L]?.guesses?.[i]?.trim(), d = this.result.depth[i];
+      const guess = this.layers[this.L]?.guesses[i]?.trim(), d = this.result.depth[i];
       if (guess && d != null && this.info.scored[i] && guess.length > 3 && bare(w) === guess && (best == null || d > this.result.depth[best])) best = i;
     });
     return best;
@@ -114,7 +117,7 @@ export class DepthView {
   render() {
     const idle = !this.info, r = this.result, over = this.step === 3 && !idle;
     this.node.className = "analysis" + (idle ? " idle" : "");
-    this.steps = t("depth.steps", { m: this.model }).map(s => el("li", { textContent: s }));
+    this.steps = t("depth.steps").map(s => el("li", { textContent: s }));
     this.big = el("p", { className: "big" });
     this.reading = el("div", { className: "reading" });
     this.canvas = el("canvas");
@@ -124,11 +127,12 @@ export class DepthView {
     this.guesses = el("div", { className: "guesses" });
     this.guessTitle = el("h3", { className: "h-guess" });
     this.wordInfo = el("div", { className: "word" });
-    for (const n of [this.axis, this.guesses]) n.style.height = (this.L + 1) * this.row + "px";
+    for (const n of [this.axis, this.guesses]) n.style.height = ((this.L ?? 32) + 1) * ROW + "px";
 
+    const p = over ? r.p_ai : null;
     const head = el("div", { className: "head" },
-      el("div", {}, el("h2", { textContent: t("depth.prediction") }), this.big, this.picker, this.stored ? el("p", { className: "stored", textContent: this.stored }) : null),
-      el("div", {}, gauge(over ? this.choice.p : null, this.choice.levels, !over), over ? this.facts() : null));
+      el("div", {}, el("h2", { textContent: t("depth.prediction") }), this.big),
+      el("div", {}, gauge(p, !over), over ? this.facts() : null));
 
     const water = el("div", { className: "water" }, el("span"),
       el("h3", { className: "h-heat", textContent: t("depth.heat") }), el("h3", { className: "h-prof", textContent: t("depth.profile") }), this.guessTitle,
@@ -140,7 +144,7 @@ export class DepthView {
     const keys = el("div", { className: "keys" }, el("span", {}, t("depth.low"), ramp, t("depth.high")),
       over ? el("span", {}, tick(AI), t("depth.early")) : null, over ? el("span", {}, tick(HUMAN), t("depth.late")) : null);
 
-    this.slider = el("input", { type: "range", min: 0, max: this.L, id: "layer", value: 0 });
+    this.slider = el("input", { type: "range", min: 0, max: this.L ?? 32, id: "layer", value: 0 });
     this.layerLabel = el("label", { htmlFor: "layer" });
     this.slider.oninput = () => {
       this.playing = false;
@@ -156,7 +160,7 @@ export class DepthView {
     } });
 
     this.node.replaceChildren(head, el("ol", { className: "steps" }, ...this.steps),
-      el("h2", { textContent: t("depth.title") }), el("p", { className: "caption", textContent: t("depth.caption", { m: this.model }) }), this.reading, water,
+      el("h2", { textContent: t("depth.title") }), el("p", { className: "caption", textContent: t("depth.caption") }), this.reading, water,
       el("div", { className: "under" }, keys, this.wordInfo),
       el("div", { className: "controls" }, this.toggle, this.slider, this.layerLabel),
       ...(this.info?.truncated ? [el("p", { className: "caption", textContent: t("depth.truncated") })] : []));
@@ -170,8 +174,9 @@ export class DepthView {
 
   /** Values next to the verdict: the text as a whole, then what is known about the example. */
   facts() {
-    const { mean_depth: own } = this.result, s = this.sample, at = d => d == null ? null : t("depth.atLayer", { l: num(d * this.L, 1) });
-    return values([t("depth.meanDepth"), at(own)], [t("depth.humanDepth"), at(this.info?.depths.human)], [t("depth.aiDepth"), at(this.info?.depths.machine)],
+    const s = this.sample, at = d => d == null ? null : t("depth.atLayer", { l: num(d * this.L, 1) });
+    return values([t("depth.meanDepth"), at(this.result.mean_depth)], [t("depth.humanDepth"), at(this.info.depths.human)],
+      [`${t("auroc")} (MAGE)`, this.auroc == null ? null : num(this.auroc, 2)],
       ...(s ? [[t("truth"), s.ai && s.generator ? `${t("ai")}, ${s.generator}` : t(s.ai ? "ai" : "human")], [t("source"), s.source]] : []));
   }
 
@@ -206,9 +211,9 @@ export class DepthView {
   draw() {
     const idle = !this.info, step = idle ? -1 : this.step, shown = idle ? -1 : this.shown;
     this.steps.forEach((li, i) => li.className = i === step ? "on" : i < step ? "past" : "");
-    const { p, levels } = this.choice;
-    this.big.className = "big" + (step === 3 && p != null ? " " + tone(p, levels) : " wait");
-    if (step === 3 && p != null) this.big.replaceChildren(t(verdict(p, levels)), el("span", { textContent: chance(p) }));
+    const p = this.result?.p_ai;
+    this.big.className = "big" + (step === 3 && p != null ? " " + tone(p) : " wait");
+    if (step === 3 && p != null) this.big.replaceChildren(t(verdict(p)), el("span", { textContent: `${t("confidence")} ${confidence(p)}` }));
     else this.big.textContent = step === 3 ? t("depth.tooShort") : step < 1 ? t("depth.reading") : step === 1 ? t("depth.layer", { l: Math.max(0, shown) }) : t("depth.deciding");
     const l = Math.max(0, shown);
     this.slider.value = l;
@@ -238,7 +243,7 @@ export class DepthView {
   }
 
   drawHeat(shown, step, focus) {
-    const n = this.words.length, L = this.L, ROW = this.row, w = this.heat.clientWidth, h = (L + 1) * ROW, dpr = devicePixelRatio || 1;
+    const n = this.words.length, L = this.L ?? 32, w = this.heat.clientWidth, h = (L + 1) * ROW, dpr = devicePixelRatio || 1;
     if (!w) return;
     const c = this.canvas;
     c.width = w * dpr; c.height = h * dpr; c.style.height = h + "px";
@@ -270,16 +275,14 @@ export class DepthView {
   }
 
   drawAxis(shown, step) {
-    const y = l => (l + .5) * this.row + "px";
+    const y = l => (l + .5) * ROW + "px";
     const marks = this.marks.filter(l => !(step === 1 && Math.abs(l - shown) < 3)).map(l => { const s = el("span", { textContent: l }); s.style.top = y(l); return s; });
     if (shown >= 0 && step === 1) { const s = el("span", { className: "now", textContent: shown }); s.style.top = y(shown); marks.push(s); }
     this.axis.replaceChildren(...marks);
   }
 
-  get marks() { return [0, 1, 2, 3, 4].map(k => k * this.L / 4); }
-
   drawProfile(shown) {
-    const L = this.L, ROW = this.row, w = this.profile.clientWidth, h = (L + 1) * ROW;
+    const L = this.L ?? 32, w = this.profile.clientWidth, h = (L + 1) * ROW;
     if (!w) return;
     const root = svg("svg", { viewBox: `0 0 ${w} ${h}`, height: h, role: "img", "aria-label": t("depth.profile") });
     this.profile.replaceChildren(root);
@@ -314,11 +317,11 @@ export class DepthView {
     this.guessTitle.textContent = word ? t("depth.guessFor", { w: bare(word) }) : t("depth.guess");
     if (word == null) return this.guesses.replaceChildren();
     const out = [];
-    for (let l = 0; l <= shown; l += Math.round(28 / this.row)) {
-      const g = this.layers[l].guesses?.[focus];
+    for (let l = 0; l <= shown; l += 3) {
+      const g = this.layers[l].guesses[focus];
       if (g == null) continue;
       const s = el("span", { textContent: g.trim() || "␣", className: g.trim() && bare(word).startsWith(g.trim()) ? "hit" : "" });
-      s.style.top = (l + .5) * this.row + "px";
+      s.style.top = (l + .5) * ROW + "px";
       out.push(s);
     }
     this.guesses.replaceChildren(...out);
@@ -326,8 +329,8 @@ export class DepthView {
 
   drawWordInfo(focus) {
     if (this.step !== 3 || !this.words[focus]) return this.wordInfo.replaceChildren();
-    const d = this.info.scored[focus] ? this.result.depth?.[focus] : null;
-    this.wordInfo.replaceChildren(values([t("depth.word"), bare(this.words[focus])],
-      [t("depth.wordDepth"), d == null ? t("depth.notScored") : t("depth.atLayer", { l: num(d * this.L, 1) }), d == null ? "" : d < this.info.depths.human ? "is-ai" : "is-human"]));
+    const w = bare(this.words[focus]), d = this.info.scored[focus] ? this.result.depth?.[focus] : null;
+    this.wordInfo.replaceChildren(values([t("depth.word"), w], d == null ? [t("depth.wordDepth"), t("depth.notScored")]
+      : [t("depth.wordDepth"), t("depth.atLayer", { l: num(d * this.L, 1) }), d < this.info.depths.human ? "is-ai" : "is-human"]));
   }
 }

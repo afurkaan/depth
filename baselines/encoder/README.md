@@ -3,8 +3,8 @@
 The usual supervised detector, and the strongest one we compared DEPTH with on texts like its training data:
 [DeBERTa-v3-base](https://huggingface.co/microsoft/deberta-v3-base) fine-tuned to tell human from AI text.
 
-`predict.py` loads one trained model and scores a text: logit(AI) - logit(human) of the first 512 tokens. The app turns the
-score into a probability with `app/option_scores.json`.
+`predict.py` loads one trained model and scores a text: logit(AI) - logit(human) of the first 512 tokens. It is
+not part of the app.
 
 | Version | Training texts |
 |---|---|
@@ -44,5 +44,4 @@ AUROC on 500 human and 500 AI texts of each dataset, all of them without line br
 
 About 740 MB per version, so they are not in git and not on the web. They are on the workstation where they were trained.
 To run one on another computer, copy its folder to `models/<version>/` (`config.json`, `model.safetensors` and the
-tokenizer files). It runs on the CPU in well under a second per text. Without the weights the app shows stored results for
-its example texts.
+tokenizer files). It runs on the CPU in well under a second per text.

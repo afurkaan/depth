@@ -31,10 +31,9 @@ All tables and both figures: [results/REPORT.md](results/REPORT.md).
 
 `weights/` and `models/` hold seed 0 of the three runs (macro-F1 0.888, 0.943 and 0.956).
 
-- **Example texts** have stored results, so they work on every computer.
-- **Pasted texts** need all four models: an NVIDIA card with 11 GB, llama.cpp, and `bash app/download_models.sh magret`
-  (`seqxgpt` for the SeqXGPT networks). One text takes two to three minutes. The path of `llama-server` is in
-  [configs/models.yaml](configs/models.yaml).
+- The app shows stored results for its ten example texts, made with the SQuAD weights.
+- **Other texts** need all four models: an NVIDIA card with 11 GB, llama.cpp and two to three minutes per text. Use
+  `magret/rewrite.py` and `magret/predict.py`; the path of `llama-server` is in [configs/models.yaml](configs/models.yaml).
 - The fine-tuned encoders (`models/encoder-<task>`, 220 MB each) are not in git. `python -m magret.export` makes them.
 - MAGRET knows four models and learned from 20 prompts per task. A text of another model, or one written from an unknown
   prompt, is outside what it was built for.

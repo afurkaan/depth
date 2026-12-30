@@ -5,15 +5,16 @@ settled only near the end. DEPTH measures this. A frozen model reads the text on
 [tuned lens](https://arxiv.org/abs/2303.08112) turns the state after every layer into a next-word prediction, and so every
 word gets one surprisal per layer.
 
-Two models can be read: GPT-2-XL (48 layers, runs on a laptop) and Llama-2-7B-chat (32 layers, NVIDIA card with 11 GB).
+Two models can be read: GPT-2-XL (48 layers, runs on a laptop) and Llama-2-7B-chat (32 layers, runs on
+an NVIDIA card with 11 GB or, through `nf4.py`, on an M1 with 16 GB).
 
 ## From layers to a score
 
 | | What it uses | Labelled training texts |
 |---|---|---|
 | **Raw depth**, the zero-shot score | `D(w)`: how deep in the network the surprisal of a word changes, from 0 (first layers) to 1 (last layers). The score of a text is minus the mean of `D(w)` | none |
-| **XGBoost**, the default in the app | 142 statistics of layer profile, layer changes, word depth and word surprisal; one classifier each for short, medium and long texts | 6,000, MAGE |
-| **Map network** | the whole table of tokens and layers, with the tokens resized to 96 columns, read by a small 1-D CNN. Values per token and layer: surprisal, log rank, entropy, curvature | 300 to 60,000, MAGE, RAID, DetectRL-X |
+| **XGBoost** | 142 statistics of layer profile, layer changes, word depth and word surprisal; one classifier each for short, medium and long texts | 6,000, MAGE |
+| **Map network**, in the app on Llama-2-7B | the whole table of tokens and layers, with the tokens resized to 96 columns, read by a small 1-D CNN. Values per token and layer: surprisal, log rank, entropy, curvature | 300 to 60,000, MAGE, RAID, DetectRL-X |
 | **Token network** | the same table without resizing, read by dilated convolutions | the same |
 | **Sentence network** | one value per token, averaged over each sentence: which sentences look like AI text? | texts with a human and an AI part |
 | **Logistic regression** | three last-layer statistics and the 49-value layer profile | 1,000 or 6,000, MAGE |
@@ -51,8 +52,7 @@ FRESH was written by eight open models in December 2026; no detector was trained
   41% of the essays by learners of English score higher than 95% of the other human texts; below about 64 tokens it detects
   little.
 
-The numbers of all versions are in the app under "All versions" and in
-[app/option_scores.json](../app/option_scores.json). More experiments with the XGBoost classifier:
+The scores of all versions are in [results/version_scores.npz](results/version_scores.npz). The app runs the network `w4_mrd`. More experiments with the XGBoost classifier:
 [twelve classifiers compared](EXPERIMENTS.md), [features, seeds, paired tests and calibration](PAPER_RESULTS.md). How the
 method was developed, with every test and what failed: [method report](REPORT.md).
 
@@ -63,11 +63,12 @@ method was developed, with every test and what failed: [method report](REPORT.md
 | `scorer.py` | reads a text at every layer: surprisal, word depth, raw depth, layer profile. `DepthReader.stream` hands out each layer while the model runs |
 | `zeroshot.py` | all scores that need no training, also log-likelihood, Fast-DetectGPT, ... from the last layer |
 | `networks.py`, `weights/networks/` | the small networks, 74 trained runs of five seeds each (55 MB). Two of them, `r_l3g_*`, were trained on Llama-3.1-8B, which the app cannot read |
-| `features.py`, `trees.py`, `weights/trees.npz` | the XGBoost classifiers. `trees.npz` holds the same trees as `weights/depth-*.ubj` as plain arrays, so the app runs without XGBoost |
+| `nf4.py` | Llama-2 with 4-bit weights on computers without an NVIDIA card |
+| `features.py`, `trees.py`, `weights/trees.npz` | the XGBoost classifiers. `trees.npz` holds the same trees as `weights/depth-*.ubj` as plain arrays, so they run without XGBoost |
 | `weights/gpt2-xl.json`, `gpt2-xl-1000.json` | the logistic classifiers |
 | `fit.py`, `experiment.py`, `export.py`, `ghostbuster.py`, `paper.py` | training and tests of the XGBoost and logistic classifiers |
 | `import_networks.py` | packs trained networks for the app. They were trained with the code of our experiments, which is not in this repository |
-| `results/version_scores.npz` | the score of every version on every test text; `app/fit_options.py` reads it |
+| `results/version_scores.npz` | the score of every version on every test text |
 
 ## The XGBoost classifiers
 

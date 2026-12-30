@@ -1,0 +1,102 @@
+{
+ "4b6d64d7fabe1b6b212b14ee8f659775ff6f3a97fec3514ebe8974bf25aef497": {
+  "p_ai": 0.0003,
+  "authors": {
+   "human": 0.9997,
+   "llama": 0.0002,
+   "wizard": 0.0001,
+   "qwen": 0.0,
+   "glm": 0.0
+  }
+ },
+ "56bec719bca28239d0871b7b2152696c3061498f40a5a3bb76794a6e94592fd4": {
+  "p_ai": 0.9591,
+  "authors": {
+   "human": 0.0409,
+   "llama": 0.9574,
+   "wizard": 0.0003,
+   "qwen": 0.0006,
+   "glm": 0.0008
+  }
+ },
+ "6dc6265fd5bc878cf8af3b8d8efb1db1479c5be412a5be9c531397d2e9ab4ec3": {
+  "p_ai": 0.1941,
+  "authors": {
+   "human": 0.8059,
+   "llama": 0.1938,
+   "wizard": 0.0001,
+   "qwen": 0.0001,
+   "glm": 0.0001
+  }
+ },
+ "9ddf2f8c9f0411160985ef521811beff4a34463aa79c794cc1945b62a79f9950": {
+  "p_ai": 0.9703,
+  "authors": {
+   "human": 0.0297,
+   "llama": 0.9659,
+   "wizard": 0.0005,
+   "qwen": 0.0015,
+   "glm": 0.0025
+  }
+ },
+ "7761e7f01c3b0ea58e1e35cf43985e8288f1ec6633962b9512e80d8d5aead7b4": {
+  "p_ai": 0.0297,
+  "authors": {
+   "human": 0.9703,
+   "llama": 0.0294,
+   "wizard": 0.0001,
+   "qwen": 0.0001,
+   "glm": 0.0001
+  }
+ },
+ "91a4a8119a9c8ceeb710d1424335cffa1f4c5fedb52ef3de58379c8692610cef": {
+  "p_ai": 0.0003,
+  "authors": {
+   "human": 0.9997,
+   "llama": 0.0003,
+   "wizard": 0.0,
+   "qwen": 0.0,
+   "glm": 0.0
+  }
+ },
+ "85ad5aed48a25b63cc66a8c4ae1e1fc728513e65f05938db8d6164ec64ade357": {
+  "p_ai": 0.9653,
+  "authors": {
+   "human": 0.0347,
+   "llama": 0.9504,
+   "wizard": 0.0011,
+   "qwen": 0.0051,
+   "glm": 0.0086
+  }
+ },
+ "1a8ab0c68d1113ad6e4b757571070703689c0a2e58eeef368f030873a9435223": {
+  "p_ai": 0.9685,
+  "authors": {
+   "human": 0.0315,
+   "llama": 0.8492,
+   "wizard": 0.0035,
+   "qwen": 0.0633,
+   "glm": 0.0525
+  }
+ },
+ "d07fd749ddba4969050968cf8192b8df87e005797682b6b6b0270843989e3f79": {
+  "p_ai": 0.0071,
+  "authors": {
+   "human": 0.9929,
+   "llama": 0.007,
+   "wizard": 0.0001,
+   "qwen": 0.0,
+   "glm": 0.0001
+  }
+ },
+ "34004e7183c65c0179c375891bac361e9740d3eb8f1d8f574596d388e39d6500": {
+  "p_ai": 0.0039,
+  "authors": {
+   "human": 0.9961,
+   "llama": 0.0035,
+   "wizard": 0.0002,
+   "qwen": 0.0001,
+   "glm": 0.0001
+  }
+ }
+}

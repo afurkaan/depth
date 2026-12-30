@@ -5,10 +5,20 @@ import json
 from pathlib import Path
 import sys
 
-from app.detectors import Depth, MRangeDetector, SGGATD
+from app.detectors import MRangeDetector, SGGATD
 
 cache = Path('depth/cache')
 names = ['test', 'dipper', 'outfox']
+
+
+class Depth:
+    """DEPTH on GPT-2-XL with the three XGBoost classifiers. The app uses the Llama-2 network instead."""
+    def load(self):
+        from depth import scorer, trees
+        from depth.features import classify
+        self.reader, self.classify, self.classifiers = scorer.DepthReader(), classify, trees.load()
+
+
 models = {'depth':Depth, 'mrange':MRangeDetector, 'sgg':SGGATD}
 
 

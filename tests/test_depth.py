@@ -134,3 +134,35 @@ def test_sentences_cover_the_text():
     assert len(rows) == 3 and rows[0]["start"] == 0 and rows[-1]["end"] == len(TEXT)
     assert all(a["end"] == b["start"] for a, b in zip(rows, rows[1:]))
     assert rows[0]["score"] < rows[1]["score"] < rows[2]["score"]
+
+
+def test_packed_llama_computes_like_its_unpacked_weights(tmp_path):
+    """nf4.py on a tiny random Llama: every weight is a level times its block's scale, and the packed model gives the same states."""
+    import json
+
+    from transformers import LlamaConfig, LlamaForCausalLM
+
+    from depth import nf4
+    torch.manual_seed(0)
+    config = LlamaConfig(vocab_size=100, hidden_size=128, intermediate_size=256, num_hidden_layers=2, num_attention_heads=4)
+    model = LlamaForCausalLM(config).eval()
+    model.save_pretrained(tmp_path)
+    with open(tmp_path / "model.safetensors.index.json", "w") as f:
+        json.dump({"weight_map": {k: "model.safetensors" for k in model.state_dict()}}, f)
+    nf4.convert(str(tmp_path), str(tmp_path / "packed" / "model.safetensors"))
+
+    unpack = nf4.Unpacker("cpu")
+    for name, module in model.named_modules():
+        if name.endswith("_proj"):
+            w = module.weight.data
+            back = unpack(*nf4.pack(w), tuple(w.shape))
+            scale = w.reshape(-1, 64).abs().amax(1, keepdim=True)
+            assert ((back - w).reshape(-1, 64).abs() <= scale * .153).all()          # half the widest gap between two levels
+            assert torch.equal(unpack(*nf4.pack(back), tuple(w.shape)), back)
+            module.weight.data = back
+    model.model.embed_tokens.half().float(), model.lm_head.half().float(), model.model.norm.half().float()
+    ids = torch.randint(0, 100, (1, 40))
+    for device in ["cpu"] + ["mps"] * torch.backends.mps.is_available():
+        packed = nf4.load(device, str(tmp_path), str(tmp_path / "packed" / "model.safetensors"))
+        with torch.inference_mode():
+            assert torch.allclose(packed(ids.to(device)).logits.cpu(), model(ids).logits, atol=2e-3), device
