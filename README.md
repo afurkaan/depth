@@ -28,8 +28,9 @@ bash app/download_models.sh          # 17 GB; the files stay out of git
 Then open http://localhost:8000. The first start takes a minute or so while the models load.
 
 DEPTH on GPT-2-XL, SGG-ATD and M-RangeDetector analyse any text you paste. The other detectors need an NVIDIA card or
-weights that are not on the web. For the 17 example texts the app has stored results of every version, so everything can be
-shown on a laptop too.
+weights that are not on the web. For the 17 example texts the app has stored results, so every version can be shown on a
+laptop too. MAGRET's ELI5 and Yelp versions need the prompt behind a text and have results only for the examples from those
+two sets.
 
 A detector whose files are missing is listed with a note and skipped. Single parts:
 `bash app/download_models.sh depth`, `... sgg-atd` or `... m-range`.
