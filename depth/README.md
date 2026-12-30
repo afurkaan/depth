@@ -53,7 +53,8 @@ FRESH was written by eight open models in December 2026; no detector was trained
 
 The numbers of all versions are in the app under "All versions" and in
 [app/option_scores.json](../app/option_scores.json). More experiments with the XGBoost classifier:
-[twelve classifiers compared](EXPERIMENTS.md), [features, seeds, paired tests and calibration](PAPER_RESULTS.md).
+[twelve classifiers compared](EXPERIMENTS.md), [features, seeds, paired tests and calibration](PAPER_RESULTS.md). How the
+method was developed, with every test and what failed: [method report](REPORT.md).
 
 ## Files
 

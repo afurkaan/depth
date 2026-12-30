@@ -106,8 +106,8 @@ the FRESH texts for M-RangeDetector, 16 and 11 for SGG-ATD.
 The app lists these values for every version. MAGRET and SeqXGPT answer another question, which of four models or a human
 wrote a text, and were tested on their own data: [baselines/magret](baselines/magret).
 
-More tables: [DEPTH](depth/README.md), [error rates](BASELINE_COMPARISON.md) and [attacks](OUTFOX_COMPARISON.md). The last two
-use other texts, so their values differ from those above.
+More tables: [DEPTH](depth/README.md) and its [method report](depth/REPORT.md), [error rates](BASELINE_COMPARISON.md) and
+[attacks](OUTFOX_COMPARISON.md). They use other texts or samples, so some values differ from those above.
 
 ## Add a detector
 
