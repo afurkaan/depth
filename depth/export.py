@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 from xgboost import XGBClassifier
 
+from depth import trees
 from depth.experiment import cache, load, predict, train
 
 if __name__ == '__main__':
@@ -21,4 +22,5 @@ if __name__ == '__main__':
         models[i].load_model(path)
     np.testing.assert_allclose(predict(models, load('mage_test')),
                                np.load(cache/f'mage_test_{name}.npy'), atol=1e-7)
+    trees.convert()        # the app reads weights/trees.npz, without XGBoost
     (out/'classifier.json').write_text(json.dumps(dict(name=name, mage=result[name]['all']),indent=2)+'\n')

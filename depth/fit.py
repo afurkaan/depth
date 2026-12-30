@@ -1,8 +1,5 @@
-"""Fit what DEPTH needs besides the frozen model, from MAGE reference texts:
-
-  * f, the normal depth of human words by final surprisal        (human texts only)
-  * the classifier: logistic regression on 3 final-layer statistics + the 49-value layer profile
-  * the mean layer profile of human and machine texts            (only drawn in the app)
+"""Fit the logistic classifier on MAGE reference texts: 3 final-layer statistics + the 49-value layer profile.
+Zero-shot DEPTH (raw depth) has nothing to fit; its AUROC on the test texts is reported next to the classifier's.
 
     python depth/fit.py --per_class 3000      # size used in the report
     python depth/fit.py --per_class 500       # quick version
@@ -25,7 +22,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from depth.scorer import HERE, DepthReader, HumanReference, residual_score  # noqa: E402
+from depth.scorer import HERE, MIN_WORDS, DepthReader  # noqa: E402
 
 OUT = os.path.join(HERE, "weights", "gpt2-xl.json")
 csv.field_size_limit(sys.maxsize)
@@ -94,8 +91,6 @@ def main():
     tr = score_texts(reader, train, os.path.join(HERE, "cache", "mage_train.jsonl"))
     te = score_texts(reader, test, os.path.join(HERE, "cache", "mage_test.jsonl"))
 
-    human = [r for r in tr if r["human"]]
-    ref = HumanReference.fit(np.concatenate([r["final"] for r in human]), np.concatenate([r["depth"] for r in human]))
     x, y = np.array([r["features"] for r in tr]), np.array([not r["human"] for r in tr], int)
     selection = None
     if args.select:
@@ -110,17 +105,14 @@ def main():
     xt, yt = np.array([r["features"] for r in te]), np.array([not r["human"] for r in te], int)
     z = (xt - classifier["mean"]) / classifier["scale"]
     p = 1 / (1 + np.exp(-(z @ classifier["coef"] + classifier["intercept"])))
-    resid = [-np.mean(np.array(r["depth"]) - ref(np.array(r["final"]))) if len(r["depth"]) >= 10 else np.nan for r in te]
-    ok = ~np.isnan(resid)
+    raw = np.array([-np.mean(r["depth"]) if len(r["depth"]) >= MIN_WORDS else np.nan for r in te])
+    ok = ~np.isnan(raw)
     metrics = {"auroc": roc_auc_score(yt, p), "accuracy": float(((p >= 0.5) == yt).mean()),
-               "auroc_residual": roc_auc_score(yt[ok], np.array(resid)[ok]), "n_test": len(te)}
-    human_resid = [-np.mean(np.array(r["depth"]) - ref(np.array(r["final"]))) for r in human if len(r["depth"]) >= 10]
+               "auroc_raw_depth": roc_auc_score(yt[ok], raw[ok]), "n_test": len(te)}
     out = {
         "model": "gpt2-xl", "n_reference": len(tr), "metrics": metrics,
-        "reference": {"edges": ref.edges.tolist(), "values": ref.values.tolist()},
         "classifier": classifier,
         "profiles": {"human": x[y == 0][:, 3:].mean(0).tolist(), "machine": x[y == 1][:, 3:].mean(0).tolist()},
-        "human_residual_quantiles": np.quantile(human_resid, [0.05, 0.25, 0.5, 0.75, 0.95]).tolist(),
     }
     if selection:
         out["selection"] = selection
