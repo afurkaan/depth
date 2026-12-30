@@ -7,5 +7,9 @@ nltk==3.10.4
 numpy==2.4.6
 scikit-learn==1.9.1
 tqdm==4.70.1
-xgboost-cpu==3.2.0; sys_platform == "linux" and platform_machine == "x86_64"
-xgboost==3.2.0; sys_platform != "linux" or platform_machine != "x86_64"
+rapidfuzz==3.14.6
+# language models with 4-bit weights, on NVIDIA cards only: DEPTH on Llama-2, Binoculars, SeqXGPT
+accelerate==1.16.0; sys_platform == "linux"
+bitsandbytes==0.50.2; sys_platform == "linux"
+# Not needed by the app: to train and test the XGBoost classifiers, install xgboost-cpu==3.2.0 on Linux or xgboost==3.2.0
+# elsewhere. The app reads the finished trees from depth/weights/trees.npz.

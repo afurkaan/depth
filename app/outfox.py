@@ -41,10 +41,9 @@ def score(name):
                 if key not in seen:
                     if name=='depth':
                         import numpy as np
-                        from depth.scorer import residual_score
+                        from depth.scorer import raw_depth
                         r = d.reader.read(' '.join(text.split()))
-                        _, s = residual_score(r, d.reference)
-                        p = d.classify(d.classifiers,r) if s is not None and np.isfinite(r.features).all() else None
+                        p = d.classify(d.classifiers,r) if raw_depth(r) is not None and np.isfinite(r.features).all() else None
                     else:
                         p = next(d.run(text))['p_ai']
                     seen[key] = p

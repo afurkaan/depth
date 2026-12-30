@@ -1,0 +1,219 @@
+[
+ {"id": "depth", "name": "DEPTH", "groups": [
+  {"tr": "Eğitimsiz (zero-shot)", "en": "Zero-shot (no training)", "options": [
+   {"id": "gpt2:raw_depth", "on": true, "tr": "Ham derinlik, GPT-2-XL", "en": "Raw depth, GPT-2-XL"},
+   {"id": "llama2:raw_depth", "on": true, "tr": "Ham derinlik, Llama-2-7B", "en": "Raw depth, Llama-2-7B"},
+   {"id": "gpt2:top1_depth", "on": true, "tr": "Kelimenin ilk tahmin olduğu katman, GPT-2-XL", "en": "Layer where the word becomes the first guess, GPT-2-XL"},
+   {"id": "llama2:top1_depth", "on": true, "tr": "Kelimenin ilk tahmin olduğu katman, Llama-2-7B", "en": "Layer where the word becomes the first guess, Llama-2-7B"}
+  ]},
+  {"tr": "GPT-2-XL ile eğitilenler", "en": "Trained on GPT-2-XL", "options": [
+   {"id": "gpt2:xgb", "on": true, "tr": "XGBoost, metin uzunluğuna göre", "en": "XGBoost by text length", "default": true},
+   {"id": "gpt2:lr6000", "on": true, "tr": "Lojistik regresyon, 6.000 metin", "en": "Logistic regression, 6,000 texts"},
+   {"id": "gpt2:lr1000", "on": true, "tr": "Lojistik regresyon, 1.000 metin", "en": "Logistic regression, 1,000 texts"},
+   {"id": "gpt2:g2_base_all", "on": true, "tr": "Harita ağı, tüm katmanlar", "en": "Map network, all layers"},
+   {"id": "gpt2:g2_base_final", "on": true, "tr": "Harita ağı, son katman (kontrol)", "en": "Map network, last layer (control)"},
+   {"id": "gpt2:xgb_map", "on": true, "tr": "XGBoost ve harita ağının ortalaması", "en": "Mean of XGBoost and map network"}
+  ]},
+  {"tr": "Llama-2 harita ağları: eğitim verisi", "en": "Llama-2 map networks: training data", "options": [
+   {"id": "llama2:w4_mrd", "on": true, "tr": "MAGE + RAID + DetectRL-X", "en": "MAGE + RAID + DetectRL-X"},
+   {"id": "llama2:w4_mrd_cut", "on": true, "tr": "MAGE + RAID + DetectRL-X, kısaltılmış kopyalarla", "en": "MAGE + RAID + DetectRL-X, with shortened copies"},
+   {"id": "llama2:w4_mrd_aug", "on": true, "tr": "MAGE + RAID + DetectRL-X, bozulmuş kopyalarla", "en": "MAGE + RAID + DetectRL-X, with disturbed copies"},
+   {"id": "llama2:w4_mrd_esl100", "on": true, "tr": "MAGE + RAID + DetectRL-X + 100 İngilizce öğrenen yazısı", "en": "MAGE + RAID + DetectRL-X + 100 learner essays"},
+   {"id": "llama2:w4_mrd_esl700", "on": true, "tr": "MAGE + RAID + DetectRL-X + 700 İngilizce öğrenen yazısı", "en": "MAGE + RAID + DetectRL-X + 700 learner essays"},
+   {"id": "llama2:w4_mr", "on": true, "tr": "MAGE + RAID", "en": "MAGE + RAID"},
+   {"id": "llama2:w4_md", "on": true, "tr": "MAGE + DetectRL-X", "en": "MAGE + DetectRL-X"},
+   {"id": "llama2:w4_rd", "on": true, "tr": "RAID + DetectRL-X", "en": "RAID + DetectRL-X"},
+   {"id": "llama2:m60k_all", "on": true, "tr": "MAGE, 60.000 metin", "en": "MAGE, 60,000 texts"},
+   {"id": "llama2:full_all", "on": true, "tr": "MAGE, 30.000 metin", "en": "MAGE, 30,000 texts"},
+   {"id": "llama2:full_all_aug", "on": true, "tr": "MAGE, 30.000 metin, bozulmuş kopyalarla", "en": "MAGE, 30,000 texts, with disturbed copies"},
+   {"id": "llama2:base_all", "on": true, "tr": "MAGE, 30.000 metin, surprisal ve log rank", "en": "MAGE, 30,000 texts, surprisal and log rank"},
+   {"id": "llama2:r_l2t_all", "on": true, "tr": "MAGE, 12.000 metin", "en": "MAGE, 12,000 texts"},
+   {"id": "llama2-logit:r_l2g_all", "on": true, "tr": "MAGE, 12.000 metin, logit lens", "en": "MAGE, 12,000 texts, logit lens"},
+   {"id": "llama2:le_map_n10000", "on": true, "tr": "MAGE, 10.000 metin", "en": "MAGE, 10,000 texts"},
+   {"id": "llama2:r_l2t6_all", "on": true, "tr": "MAGE, 6.000 metin", "en": "MAGE, 6,000 texts"},
+   {"id": "llama2:le_map_n3000", "on": true, "tr": "MAGE, 3.000 metin", "en": "MAGE, 3,000 texts"},
+   {"id": "llama2:le_map_n1000", "on": true, "tr": "MAGE, 1.000 metin", "en": "MAGE, 1,000 texts"},
+   {"id": "llama2:le_map_n300", "on": true, "tr": "MAGE, 300 metin", "en": "MAGE, 300 texts"}
+  ]},
+  {"tr": "Llama-2 harita ağları: hangi katmanlar", "en": "Llama-2 map networks: which layers", "options": [
+   {"id": "llama2:full_band0-8", "on": true, "tr": "Katman 0–8", "en": "Layers 0–8"},
+   {"id": "llama2:full_band8-16", "on": true, "tr": "Katman 8–16", "en": "Layers 8–16"},
+   {"id": "llama2:full_band16-24", "on": true, "tr": "Katman 16–24", "en": "Layers 16–24"},
+   {"id": "llama2:full_band24-32", "on": true, "tr": "Katman 24–32", "en": "Layers 24–32"},
+   {"id": "llama2:full_upto16", "on": true, "tr": "Katman 0–16", "en": "Layers 0–16"},
+   {"id": "llama2:full_upto24", "on": true, "tr": "Katman 0–24", "en": "Layers 0–24"},
+   {"id": "llama2:full_final", "on": true, "tr": "Son katman, 30.000 metin (kontrol)", "en": "Last layer, 30,000 texts (control)"},
+   {"id": "llama2:base_final", "on": true, "tr": "Son katman, surprisal ve log rank (kontrol)", "en": "Last layer, surprisal and log rank (control)"},
+   {"id": "llama2:m60k_final", "on": true, "tr": "Son katman, 60.000 metin (kontrol)", "en": "Last layer, 60,000 texts (control)"},
+   {"id": "llama2:r_l2t_final", "on": true, "tr": "Son katman, 12.000 metin (kontrol)", "en": "Last layer, 12,000 texts (control)"},
+   {"id": "llama2:r_l2t6_final", "on": true, "tr": "Son katman, 6.000 metin (kontrol)", "en": "Last layer, 6,000 texts (control)"}
+  ]},
+  {"tr": "Llama-2 harita ağları: hangi değerler", "en": "Llama-2 map networks: which values", "options": [
+   {"id": "llama2:surp__all", "on": true, "tr": "surprisal, tüm katmanlar", "en": "surprisal, all layers"},
+   {"id": "llama2:surp__final", "on": true, "tr": "surprisal, son katman", "en": "surprisal, last layer"},
+   {"id": "llama2:logrank__all", "on": true, "tr": "log rank, tüm katmanlar", "en": "log rank, all layers"},
+   {"id": "llama2:logrank__final", "on": true, "tr": "log rank, son katman", "en": "log rank, last layer"},
+   {"id": "llama2:ent__all", "on": true, "tr": "entropi, tüm katmanlar", "en": "entropy, all layers"},
+   {"id": "llama2:ent__final", "on": true, "tr": "entropi, son katman", "en": "entropy, last layer"},
+   {"id": "llama2:curv__all", "on": true, "tr": "eğrilik, tüm katmanlar", "en": "curvature, all layers"},
+   {"id": "llama2:curv__final", "on": true, "tr": "eğrilik, son katman", "en": "curvature, last layer"},
+   {"id": "llama2:surp+logrank__all", "on": true, "tr": "surprisal + log rank, tüm katmanlar", "en": "surprisal + log rank, all layers"},
+   {"id": "llama2:surp+logrank__final", "on": true, "tr": "surprisal + log rank, son katman", "en": "surprisal + log rank, last layer"},
+   {"id": "llama2:surp+ent__all", "on": true, "tr": "surprisal + entropi, tüm katmanlar", "en": "surprisal + entropy, all layers"},
+   {"id": "llama2:surp+ent__final", "on": true, "tr": "surprisal + entropi, son katman", "en": "surprisal + entropy, last layer"},
+   {"id": "llama2:surp+curv__all", "on": true, "tr": "surprisal + eğrilik, tüm katmanlar", "en": "surprisal + curvature, all layers"},
+   {"id": "llama2:surp+curv__final", "on": true, "tr": "surprisal + eğrilik, son katman", "en": "surprisal + curvature, last layer"},
+   {"id": "llama2:logrank+ent__all", "on": true, "tr": "log rank + entropi, tüm katmanlar", "en": "log rank + entropy, all layers"},
+   {"id": "llama2:logrank+ent__final", "on": true, "tr": "log rank + entropi, son katman", "en": "log rank + entropy, last layer"},
+   {"id": "llama2:logrank+curv__all", "on": true, "tr": "log rank + eğrilik, tüm katmanlar", "en": "log rank + curvature, all layers"},
+   {"id": "llama2:logrank+curv__final", "on": true, "tr": "log rank + eğrilik, son katman", "en": "log rank + curvature, last layer"},
+   {"id": "llama2:ent+curv__all", "on": true, "tr": "entropi + eğrilik, tüm katmanlar", "en": "entropy + curvature, all layers"},
+   {"id": "llama2:ent+curv__final", "on": true, "tr": "entropi + eğrilik, son katman", "en": "entropy + curvature, last layer"},
+   {"id": "llama2:surp+logrank+ent__all", "on": true, "tr": "surprisal + log rank + entropi, tüm katmanlar", "en": "surprisal + log rank + entropy, all layers"},
+   {"id": "llama2:surp+logrank+ent__final", "on": true, "tr": "surprisal + log rank + entropi, son katman", "en": "surprisal + log rank + entropy, last layer"},
+   {"id": "llama2:surp+logrank+curv__all", "on": true, "tr": "surprisal + log rank + eğrilik, tüm katmanlar", "en": "surprisal + log rank + curvature, all layers"},
+   {"id": "llama2:surp+logrank+curv__final", "on": true, "tr": "surprisal + log rank + eğrilik, son katman", "en": "surprisal + log rank + curvature, last layer"},
+   {"id": "llama2:surp+ent+curv__all", "on": true, "tr": "surprisal + entropi + eğrilik, tüm katmanlar", "en": "surprisal + entropy + curvature, all layers"},
+   {"id": "llama2:surp+ent+curv__final", "on": true, "tr": "surprisal + entropi + eğrilik, son katman", "en": "surprisal + entropy + curvature, last layer"},
+   {"id": "llama2:logrank+ent+curv__all", "on": true, "tr": "log rank + entropi + eğrilik, tüm katmanlar", "en": "log rank + entropy + curvature, all layers"},
+   {"id": "llama2:logrank+ent+curv__final", "on": true, "tr": "log rank + entropi + eğrilik, son katman", "en": "log rank + entropy + curvature, last layer"},
+   {"id": "llama2:surp+logrank+ent+curv__all", "on": true, "tr": "surprisal + log rank + entropi + eğrilik, tüm katmanlar", "en": "surprisal + log rank + entropy + curvature, all layers"},
+   {"id": "llama2:surp+logrank+ent+curv__final", "on": true, "tr": "surprisal + log rank + entropi + eğrilik, son katman", "en": "surprisal + log rank + entropy + curvature, last layer"},
+   {"id": "llama2:lensct_all", "on": true, "tr": "LensCT değerleri, tüm katmanlar", "en": "LensCT values, all layers"}
+  ]},
+  {"tr": "Llama-2 token ağları", "en": "Llama-2 token networks", "options": [
+   {"id": "llama2:tok_mrd_all", "on": true, "tr": "MAGE + RAID + DetectRL-X, tüm katmanlar", "en": "MAGE + RAID + DetectRL-X, all layers"},
+   {"id": "llama2:tok_mrd_cut", "on": true, "tr": "MAGE + RAID + DetectRL-X, kısaltılmış kopyalarla", "en": "MAGE + RAID + DetectRL-X, with shortened copies"},
+   {"id": "llama2:tok_mrd_final", "on": true, "tr": "MAGE + RAID + DetectRL-X, son katman (kontrol)", "en": "MAGE + RAID + DetectRL-X, last layer (control)"},
+   {"id": "llama2:tok_all", "on": true, "tr": "MAGE, tüm katmanlar", "en": "MAGE, all layers"},
+   {"id": "llama2:tok_final", "on": true, "tr": "MAGE, son katman (kontrol)", "en": "MAGE, last layer (control)"}
+  ]}
+ ]},
+ {"id": "sgg-atd", "name": "SGG-ATD", "link": "https://aclanthology.org/2025.findings-ijcnlp.84/", "groups": [
+  {"tr": "", "en": "", "options": [
+   {"id": "sgg-atd:all", "on": true, "tr": "Ortak model (yazı, hikâye, haber)", "en": "Joint model (essays, stories, news)", "default": true}
+  ]}
+ ]},
+ {"id": "m-range", "name": "M-RangeDetector", "link": "https://aclanthology.org/2025.findings-acl.469/", "groups": [
+  {"tr": "Ghostbuster", "en": "Ghostbuster", "options": [
+   {"id": "m-range:ghostbuster/indomain_all", "on": true, "tr": "Üç alan birlikte", "en": "All three domains", "default": true},
+   {"id": "m-range:ghostbuster/indomain_essay", "on": true, "tr": "Öğrenci yazısı", "en": "Student essays"},
+   {"id": "m-range:ghostbuster/indomain_wp", "on": true, "tr": "Hikâye", "en": "Stories"},
+   {"id": "m-range:ghostbuster/indomain_reuter", "on": true, "tr": "Haber", "en": "News"}
+  ]},
+  {"tr": "Ghostbuster, eğitimde görülmeyen alan", "en": "Ghostbuster, domain left out of training", "options": [
+   {"id": "m-range:ghostbuster/ood_essay", "on": true, "tr": "Öğrenci yazısı görülmedi", "en": "Without student essays"},
+   {"id": "m-range:ghostbuster/ood_wp", "on": true, "tr": "Hikâye görülmedi", "en": "Without stories"},
+   {"id": "m-range:ghostbuster/ood_reuter", "on": true, "tr": "Haber görülmedi", "en": "Without news"}
+  ]},
+  {"tr": "Diğer veri kümeleri", "en": "Other datasets", "options": [
+   {"id": "m-range:m4/monolingual_none", "on": true, "tr": "M4, İngilizce", "en": "M4, English"},
+   {"id": "m-range:m4/multilingual_none", "on": true, "tr": "M4, çok dilli", "en": "M4, multilingual"},
+   {"id": "m-range:outfox/chatgpt", "on": true, "tr": "OUTFOX, ChatGPT", "en": "OUTFOX, ChatGPT"},
+   {"id": "m-range:turingbench/aa", "on": true, "tr": "TuringBench, 20 yazar", "en": "TuringBench, 20 authors"}
+  ]},
+  {"tr": "Kısa eğitim denemeleri", "en": "Short training runs", "options": [
+   {"id": "m-range:short/alpha30", "on": true, "tr": "Alfa 0,30", "en": "Alpha 0.30"},
+   {"id": "m-range:short/alpha40", "on": true, "tr": "Alfa 0,40", "en": "Alpha 0.40"},
+   {"id": "m-range:short/alpha60", "on": true, "tr": "Alfa 0,60", "en": "Alpha 0.60"},
+   {"id": "m-range:short/warmup90", "on": true, "tr": "90 adım ısınma", "en": "90 warm-up steps"}
+  ]},
+  {"tr": "Llama 3.2 3B üzerinde", "en": "On Llama 3.2 3B", "options": [
+   {"id": "m-range-3b:proxy/Llama-3.2-3B/ood_essay", "on": true, "tr": "Öğrenci yazısı görülmedi", "en": "Without student essays"},
+   {"id": "m-range-3b:proxy/Llama-3.2-3B/ood_wp", "on": true, "tr": "Hikâye görülmedi", "en": "Without stories"},
+   {"id": "m-range-3b:proxy/Llama-3.2-3B/ood_reuter", "on": true, "tr": "Haber görülmedi", "en": "Without news"}
+  ]},
+  {"tr": "Qwen2.5 1.5B üzerinde", "en": "On Qwen2.5 1.5B", "options": [
+   {"id": "m-range-qwen:proxy/Qwen2.5-1.5B/ood_essay", "on": true, "tr": "Öğrenci yazısı görülmedi", "en": "Without student essays"},
+   {"id": "m-range-qwen:proxy/Qwen2.5-1.5B/ood_wp", "on": true, "tr": "Hikâye görülmedi", "en": "Without stories"},
+   {"id": "m-range-qwen:proxy/Qwen2.5-1.5B/ood_reuter", "on": true, "tr": "Haber görülmedi", "en": "Without news"}
+  ]}
+ ]},
+ {"id": "magret", "name": "MAGRET", "link": "https://aclanthology.org/2025.coling-main.557/", "groups": [
+  {"tr": "Yazı (SQuAD)", "en": "Writing (SQuAD)", "options": [
+   {"id": "magret-squad:magret", "on": true, "tr": "Tam model", "en": "Full model", "default": true},
+   {"id": "magret-squad:wo_sem", "on": true, "tr": "Anlamsal modül olmadan", "en": "Without semantic module"},
+   {"id": "magret-squad:wo_ret", "on": true, "tr": "Yeniden yazma olmadan", "en": "Without rewriting"}
+  ]},
+  {"tr": "Soru yanıtlama (ELI5)", "en": "Question answering (ELI5)", "options": [
+   {"id": "magret-eli5:magret", "on": true, "tr": "Tam model", "en": "Full model"},
+   {"id": "magret-eli5:wo_sem", "on": true, "tr": "Anlamsal modül olmadan", "en": "Without semantic module"},
+   {"id": "magret-eli5:wo_ret", "on": true, "tr": "Yeniden yazma olmadan", "en": "Without rewriting"}
+  ]},
+  {"tr": "Yorum yazma (Yelp)", "en": "Review writing (Yelp)", "options": [
+   {"id": "magret-yelp:magret", "on": true, "tr": "Tam model", "en": "Full model"},
+   {"id": "magret-yelp:wo_sem", "on": true, "tr": "Anlamsal modül olmadan", "en": "Without semantic module"},
+   {"id": "magret-yelp:wo_ret", "on": true, "tr": "Yeniden yazma olmadan", "en": "Without rewriting"}
+  ]}
+ ]},
+ {"id": "seqxgpt", "name": "SeqXGPT", "link": "https://aclanthology.org/2023.emnlp-main.73/", "groups": [
+  {"tr": "Yazarı bulma", "en": "Who wrote it", "options": [
+   {"id": "seqxgpt:squad", "on": true, "tr": "SQuAD", "en": "SQuAD", "default": true},
+   {"id": "seqxgpt:eli5", "on": true, "tr": "ELI5", "en": "ELI5"},
+   {"id": "seqxgpt:yelp", "on": true, "tr": "Yelp", "en": "Yelp"}
+  ]},
+  {"tr": "İnsan mı, yapay zekâ mı", "en": "Human or AI", "options": [
+   {"id": "seqxgpt:squad-binary", "on": true, "tr": "SQuAD", "en": "SQuAD"},
+   {"id": "seqxgpt:eli5-binary", "on": true, "tr": "ELI5", "en": "ELI5"},
+   {"id": "seqxgpt:yelp-binary", "on": true, "tr": "Yelp", "en": "Yelp"}
+  ]}
+ ]},
+ {"id": "zeroshot", "name": {"tr": "Eğitimsiz yöntemler", "en": "Zero-shot baselines"}, "groups": [
+  {"tr": "İki model (Llama-2-7B)", "en": "Two models (Llama-2-7B)", "options": [
+   {"id": "pair:binoculars", "on": true, "tr": "Binoculars", "en": "Binoculars", "default": true, "link": "https://arxiv.org/abs/2401.12070"},
+   {"id": "pair:fastdetect2", "on": true, "tr": "Fast-DetectGPT, iki model", "en": "Fast-DetectGPT, two models", "link": "https://arxiv.org/abs/2310.05130"}
+  ]},
+  {"tr": "Tek model, GPT-2-XL", "en": "One model, GPT-2-XL", "options": [
+   {"id": "gpt2:fastdetect", "on": true, "tr": "Fast-DetectGPT, GPT-2-XL", "en": "Fast-DetectGPT, GPT-2-XL", "link": "https://arxiv.org/abs/2310.05130"},
+   {"id": "gpt2:loglik", "on": true, "tr": "Log olasılık, GPT-2-XL", "en": "Log-likelihood, GPT-2-XL"},
+   {"id": "gpt2:logrank", "on": true, "tr": "Log rank, GPT-2-XL", "en": "Log rank, GPT-2-XL"},
+   {"id": "gpt2:entropy", "on": true, "tr": "Entropi, GPT-2-XL", "en": "Entropy, GPT-2-XL"},
+   {"id": "gpt2:lrr", "on": true, "tr": "DetectLLM-LRR, GPT-2-XL", "en": "DetectLLM-LRR, GPT-2-XL", "link": "https://arxiv.org/abs/2306.05540"}
+  ]},
+  {"tr": "Tek model, Llama-2-7B", "en": "One model, Llama-2-7B", "options": [
+   {"id": "llama2:fastdetect", "on": true, "tr": "Fast-DetectGPT, Llama-2-7B", "en": "Fast-DetectGPT, Llama-2-7B", "link": "https://arxiv.org/abs/2310.05130"},
+   {"id": "llama2:loglik", "on": true, "tr": "Log olasılık, Llama-2-7B", "en": "Log-likelihood, Llama-2-7B"},
+   {"id": "llama2:logrank", "on": true, "tr": "Log rank, Llama-2-7B", "en": "Log rank, Llama-2-7B"},
+   {"id": "llama2:entropy", "on": true, "tr": "Entropi, Llama-2-7B", "en": "Entropy, Llama-2-7B"},
+   {"id": "llama2:lrr", "on": true, "tr": "DetectLLM-LRR, Llama-2-7B", "en": "DetectLLM-LRR, Llama-2-7B", "link": "https://arxiv.org/abs/2306.05540"}
+  ]}
+ ]},
+ {"id": "encoder", "name": {"tr": "DeBERTa sınıflandırıcısı", "en": "DeBERTa classifier"}, "groups": [
+  {"tr": "Birden çok veri kümesi", "en": "Several datasets", "options": [
+   {"id": "encoder-mrd:encoder", "on": true, "tr": "MAGE + RAID + DetectRL-X", "en": "MAGE + RAID + DetectRL-X", "default": true},
+   {"id": "encoder-mr:encoder", "on": true, "tr": "MAGE + RAID", "en": "MAGE + RAID"},
+   {"id": "encoder-md:encoder", "on": true, "tr": "MAGE + DetectRL-X", "en": "MAGE + DetectRL-X"},
+   {"id": "encoder-rd:encoder", "on": true, "tr": "RAID + DetectRL-X", "en": "RAID + DetectRL-X"}
+  ]},
+  {"tr": "Yalnızca MAGE", "en": "MAGE only", "options": [
+   {"id": "encoder-60k0:encoder", "on": true, "tr": "60.000 metin, 1. eğitim", "en": "60,000 texts, run 1"},
+   {"id": "encoder-60k1:encoder", "on": true, "tr": "60.000 metin, 2. eğitim", "en": "60,000 texts, run 2"},
+   {"id": "encoder-mage:encoder", "on": true, "tr": "30.000 metin", "en": "30,000 texts"},
+   {"id": "encoder-n10000:encoder", "on": true, "tr": "10.000 metin", "en": "10,000 texts"},
+   {"id": "encoder-n3000:encoder", "on": true, "tr": "3.000 metin", "en": "3,000 texts"},
+   {"id": "encoder-n1000:encoder", "on": true, "tr": "1.000 metin", "en": "1,000 texts"},
+   {"id": "encoder-n300:encoder", "on": true, "tr": "300 metin", "en": "300 texts"}
+  ]}
+ ]},
+ {"id": "combined", "name": {"tr": "Birleşik karar", "en": "Combined verdict"}, "groups": [
+  {"tr": "MAGE + RAID + DetectRL-X ile eğitilenler", "en": "Trained on MAGE + RAID + DetectRL-X", "options": [
+   {"id": "combined:eb2", "on": true, "tr": "DeBERTa + Binoculars", "en": "DeBERTa + Binoculars", "default": true},
+   {"id": "combined:eb2_second", "on": true, "tr": "DeBERTa + Binoculars, DEPTH onayıyla", "en": "DeBERTa + Binoculars, confirmed by DEPTH"},
+   {"id": "combined:ebm2", "on": true, "tr": "DeBERTa + Binoculars + DEPTH", "en": "DeBERTa + Binoculars + DEPTH"}
+  ]},
+  {"tr": "Yalnızca MAGE ile eğitilenler", "en": "Trained on MAGE only", "options": [
+   {"id": "combined:eb", "on": true, "tr": "DeBERTa + Binoculars", "en": "DeBERTa + Binoculars"},
+   {"id": "combined:ebm", "on": true, "tr": "DeBERTa + Binoculars + DEPTH", "en": "DeBERTa + Binoculars + DEPTH"}
+  ]}
+ ]},
+ {"id": "sentences", "name": {"tr": "Cümle analizi", "en": "Sentence by sentence"}, "groups": [
+  {"tr": "İki karışık kümeyle eğitim (MIX2)", "en": "Trained on MIX2", "options": [
+   {"id": "llama2:loc2_all", "on": true, "tr": "Tüm katmanlar", "en": "All layers", "default": true},
+   {"id": "llama2:loc2_final", "on": true, "tr": "Son katman (kontrol)", "en": "Last layer (control)"}
+  ]},
+  {"tr": "İlk karışık küme (MIX)", "en": "Trained on MIX", "options": [
+   {"id": "llama2:loc_all", "on": true, "tr": "Tüm katmanlar", "en": "All layers"},
+   {"id": "llama2:loc_final", "on": true, "tr": "Son katman (kontrol)", "en": "Last layer (control)"}
+  ]}
+ ]}
+]
