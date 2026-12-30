@@ -1,0 +1,108 @@
+# Generator models of MAGRET-Bench. The key is the label used in data files and result tables.
+# The paper names only "ChatGPT-3.5, Claude, LLaMA (7B), ChatGLM (9B), Wizard (7B), Qwen (7B)";
+# the concrete checkpoints below are our choices (README.md, "Choices").
+#
+# sampling: "both"        -> temperature and top_p can be set together (full 4x4 grid)
+#           "single_axis" -> the API accepts only one of them per request
+#
+# Local models are served by llama.cpp (one server per GPU) from Q6_K GGUF files: native fp16
+# inference in PyTorch reaches only ~30 tokens/s on a GTX 1080 Ti, llama.cpp ~90 with 8 slots.
+# `repo` is the matching unquantised checkpoint, kept for white-box scoring (SeqXGPT baseline).
+
+# Column order of the result tables. A model takes part only if it is `enabled`.
+order: [chatgpt, claude, llama, wizard, qwen, glm]
+
+models:
+  llama:
+    display: LLaMA
+    open_source: true
+    backend: llamacpp
+    gguf: {repo: TheBloke/Llama-2-7B-Chat-GGUF, file: llama-2-7b-chat.Q6_K.gguf}
+    # This GGUF carries no chat template (llama.cpp would fall back to ChatML). Llama-2 chat
+    # format without a system prompt; the tokenizer adds <s> itself.
+    chat_template: "{% for m in messages %}{% if m['role'] == 'user' %}[INST] {{ m['content'] | trim }} [/INST]{% endif %}{% endfor %}"
+    slots: 6                       # full multi-head attention -> 0.5 MB of KV cache per token
+    repo: NousResearch/Llama-2-7b-chat-hf      # ungated mirror of meta-llama/Llama-2-7b-chat-hf
+    revision: 351844e75ed0bcbbe3f10671b3c808d2b83894ee
+    hf_chat_template: llama2
+    sampling: both
+
+  wizard:
+    display: Wizard
+    open_source: true
+    backend: llamacpp
+    gguf: {repo: bartowski/WizardLM-2-7B-GGUF, file: WizardLM-2-7B-Q6_K.gguf}
+    # No embedded template either. WizardLM-2 uses the Vicuna v1.1 format (model card).
+    chat_template: "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions. {% for m in messages %}{% if m['role'] == 'user' %}USER: {{ m['content'] | trim }} ASSISTANT:{% endif %}{% endfor %}"
+    slots: 8
+    repo: dreamgen/WizardLM-2-7B               # mirror of microsoft/WizardLM-2-7B (withdrawn upstream)
+    revision: b5f2d7bff91445a47331dcce588aee009d11d255
+    hf_chat_template: vicuna
+    sampling: both
+
+  qwen:
+    display: Qwen
+    open_source: true
+    backend: llamacpp
+    gguf: {repo: Qwen/Qwen2-7B-Instruct-GGUF, file: qwen2-7b-instruct-q6_k.gguf}
+    chat_template: null            # ChatML template embedded in the GGUF (verified)
+    slots: 8
+    repo: Qwen/Qwen2-7B-Instruct
+    revision: f2826a00ceef68f0f2b946d945ecc0477ce4450c
+    hf_chat_template: tokenizer
+    sampling: both
+
+  glm:
+    display: GLM
+    open_source: true
+    backend: llamacpp
+    gguf: {repo: bartowski/glm-4-9b-chat-GGUF, file: glm-4-9b-chat-Q6_K.gguf}
+    chat_template: null            # GLM-4 template embedded in the GGUF (verified)
+    slots: 8
+    repo: zai-org/glm-4-9b-chat-hf
+    revision: 8599336fc6c125203efb2360bfaf4c80eef1d1bf
+    hf_chat_template: tokenizer
+    sampling: both
+
+  # The two closed-source generators are switched off: we used open models only.
+  # Set `enabled: true` to bring one back.
+  chatgpt:
+    display: ChatGPT
+    enabled: false
+    open_source: false
+    backend: openai
+    model: gpt-3.5-turbo                       # needs OPENAI_API_KEY; confirm the id is still served
+    concurrency: 4
+    sampling: both
+
+  claude:
+    display: Claude
+    enabled: false
+    open_source: false
+    backend: anthropic
+    # Every Claude 3.x model (the paper's era) is retired. Only Opus 4.6, Sonnet 4.6 and Haiku 4.5
+    # still accept non-default temperature / top_p, only on API version 2023-06-01, and never both
+    # in one request -- hence `single_axis`. Opus 5.5 and other current models reject them outright.
+    model: claude-opus-4-6
+    api_version: "2023-06-01"
+    concurrency: 4
+    sampling: single_axis
+
+llamacpp:
+  server_bin: ~/miniforge3/envs/magret-llamacpp/bin/llama-server   # conda-forge llama.cpp, CUDA 12.9
+  ctx_per_slot: 1280             # longest prompt (~150 tokens) + 1000 generated tokens
+  base_port: 18080               # GPU g is served on base_port + g
+  # Sent with every request. temperature is applied before top-p, as transformers does; every
+  # other llama.cpp sampler (top-k 40, min-p 0.05, ...) is switched off.
+  request: {top_k: 0, min_p: 0.0, repeat_penalty: 1.0, samplers: [temperature, top_p], cache_prompt: false}
+  # Greedy texts: one request at a time is bit-reproducible (~36 tokens/s); using all slots is
+  # ~2.5x faster, but GPU batching noise changes roughly one greedy text in three between runs.
+  # true = the fast, approximate mode.
+  greedy_parallel: true
+
+# In-process transformers loading of `repo` (white-box scoring, or `backend: hf` generation).
+#   fp16_split: unquantised fp16 weights spread over both GPUs (one model at a time)
+#   4bit / 8bit: bitsandbytes quantisation on a single GPU
+hf:
+  load_mode: fp16_split
+  max_memory: {0: "9500MiB", 1: "10300MiB"}    # GPU 0 also drives the desktop

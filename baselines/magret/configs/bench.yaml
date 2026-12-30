@@ -1,0 +1,28 @@
+# MAGRET-Bench construction (paper Sec. 5, "Dataset Construction").
+
+tasks:
+  squad: {display: SQuAD, kind: writing}   # academic essay writing: continue the first 30 words
+  eli5:  {display: ELI5,  kind: qa}        # open-ended question answering
+  yelp:  {display: Yelp,  kind: review}    # review generation from an LLM-made summary
+
+# our split name -> SICO file stem
+splits:
+  train: incontext    # 20 samples
+  val: eval           # 32 samples (paper says 30)
+  test: test          # 200 samples
+
+# Use only the first N samples of a split (null = all). The paper tests on 200 prompts per task;
+# 100 halves the generation time and is enough for approximate numbers.
+limits: {train: null, val: null, test: 100}
+
+max_new_tokens: 1000              # "maximum token generation limit" in the paper
+grid: [0.3, 0.5, 0.7, 0.9]        # values used for both temperature and top-p
+seed: 20250119
+
+# Generation is done phase by phase so that a usable benchmark exists as early as possible.
+#   greedy       1 text  per prompt and model: the "rewritten text" T'_m
+#   diagonal     4 texts per prompt and model: temperature = top_p = v   (x-axis of Fig. 3)
+#   offdiagonal 12 texts per prompt and model: the rest of the 4x4 grid  (Tables 1-2)
+# For single-axis models (Claude): diagonal = temperature-only sweep, offdiagonal = top-p-only sweep.
+# Default: no off-diagonal cells (they are only needed for the full 4x4 grids of Tables 1-2).
+phases: [greedy, diagonal]

@@ -1,0 +1,54 @@
+# Numbers reported in the MAGRET paper (COLING 2025), keyed like our result files.
+# Classes use our model labels: chatgpt, claude, llama, wizard, qwen, glm.
+
+table3:   # multiclass F1, paper Table 3 (7 classes)
+  squad:
+    seqxgpt: {human: 0.346, chatgpt: 0.829, claude: 0.786, llama: 0.990, wizard: 0.998, qwen: 0.857, glm: 0.730, macro: 0.791}
+    magret:  {human: 0.822, chatgpt: 0.956, claude: 0.980, llama: 0.941, wizard: 0.970, qwen: 0.885, glm: 0.888, macro: 0.920}
+    wo_sem:  {human: 0.796, chatgpt: 0.944, claude: 0.976, llama: 0.921, wizard: 0.954, qwen: 0.864, glm: 0.876, macro: 0.905}
+    wo_ret:  {human: 0.787, chatgpt: 0.886, claude: 0.710, llama: 0.829, wizard: 0.941, qwen: 0.578, glm: 0.550, macro: 0.754}
+  eli5:
+    seqxgpt: {human: 0.597, chatgpt: 0.865, claude: 0.933, llama: 0.999, wizard: 0.998, qwen: 0.993, glm: 0.988, macro: 0.911}
+    magret:  {human: 0.949, chatgpt: 0.987, claude: 0.993, llama: 0.971, wizard: 0.945, qwen: 0.915, glm: 0.921, macro: 0.954}
+    wo_sem:  {human: 0.933, chatgpt: 0.982, claude: 0.993, llama: 0.952, wizard: 0.937, qwen: 0.892, glm: 0.900, macro: 0.941}
+    wo_ret:  {human: 0.872, chatgpt: 0.902, claude: 0.904, llama: 0.905, wizard: 0.568, qwen: 0.611, glm: 0.567, macro: 0.761}
+  yelp:
+    seqxgpt: {human: 0.678, chatgpt: 0.949, claude: 0.935, llama: 0.997, wizard: 0.994, qwen: 0.974, glm: 0.981, macro: 0.930}
+    magret:  {human: 0.952, chatgpt: 0.992, claude: 0.978, llama: 0.978, wizard: 0.969, qwen: 0.954, glm: 0.948, macro: 0.967}
+    wo_sem:  {human: 0.940, chatgpt: 0.989, claude: 0.971, llama: 0.964, wizard: 0.920, qwen: 0.896, glm: 0.872, macro: 0.936}
+    wo_ret:  {human: 0.933, chatgpt: 0.974, claude: 0.916, llama: 0.954, wizard: 0.914, qwen: 0.871, glm: 0.928, macro: 0.927}
+
+table4:   # binary, paper Table 4 (MAGRET rows = human F1 and mean of the per-model F1s)
+  squad:
+    seqxgpt: {human: 0.489, machine: 0.976, macro: 0.732}
+    magret:  {human: 0.822, machine: 0.937, macro: 0.880}
+    wo_sem:  {human: 0.796, machine: 0.922, macro: 0.859}
+    wo_ret:  {human: 0.787, machine: 0.749, macro: 0.768}
+  eli5:
+    seqxgpt: {human: 0.694, machine: 0.996, macro: 0.845}
+    magret:  {human: 0.949, machine: 0.955, macro: 0.952}
+    wo_sem:  {human: 0.933, machine: 0.943, macro: 0.938}
+    wo_ret:  {human: 0.872, machine: 0.743, macro: 0.808}
+  yelp:
+    seqxgpt: {human: 0.678, machine: 0.989, macro: 0.833}
+    magret:  {human: 0.952, machine: 0.970, macro: 0.961}
+    wo_sem:  {human: 0.940, machine: 0.935, macro: 0.938}
+    wo_ret:  {human: 0.933, machine: 0.926, macro: 0.930}
+
+# Tables 1-2: ChatGPT, 1-gram Jaccard ratios, rows top-p, columns temperature (0.3, 0.5, 0.7, 0.9)
+table1_chatgpt:
+  0.3: [5.15, 5.31, 5.01, 5.28]
+  0.5: [5.35, 4.88, 4.53, 4.29]
+  0.7: [4.45, 3.89, 4.32, 3.97]
+  0.9: [4.89, 3.72, 3.24, 3.31]
+table2_chatgpt:
+  0.3: [0.60, 0.60, 0.59, 0.60]
+  0.5: [0.59, 0.61, 0.61, 0.61]
+  0.7: [0.62, 0.63, 0.63, 0.63]
+  0.9: [0.61, 0.59, 0.59, 0.63]
+
+# Figure 3, read off the plots (approximate): Macro-F1 at parameter 0.3 and 0.9
+figure3_approx:
+  squad: {magret: [0.93, 0.90], wo_sem: [0.92, 0.88], wo_ret: [0.75, 0.75], seqxgpt: [0.75, 0.75]}
+  eli5:  {magret: [0.96, 0.94], wo_sem: [0.95, 0.93], wo_ret: [0.76, 0.76], seqxgpt: [0.82, 0.82]}
+  yelp:  {magret: [0.97, 0.95], wo_sem: [0.94, 0.92], wo_ret: [0.92, 0.93], seqxgpt: [0.83, 0.84]}

@@ -230,3 +230,4 @@ nltk_data/
 logs/
 checkpoints/
 .DS_Store
+/baselines/magret/outputs/

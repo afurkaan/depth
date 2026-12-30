@@ -1,0 +1,78 @@
+{
+  "human": {
+    "texts": 152,
+    "words_mean": 136.44736842105263
+  },
+  "llama": {
+    "texts": 760,
+    "greedy": 152,
+    "sampled": 608,
+    "words_mean": 398.0934210526316,
+    "words_min": 129,
+    "words_max": 727,
+    "empty": 0,
+    "short": 0,
+    "cut_off": 28,
+    "refusals": 11,
+    "same_as_greedy": {
+      "t0.3_p0.3": 0.125,
+      "t0.5_p0.5": 0.019736842105263157,
+      "t0.7_p0.7": 0.0,
+      "t0.9_p0.9": 0.0
+    }
+  },
+  "wizard": {
+    "texts": 760,
+    "greedy": 152,
+    "sampled": 608,
+    "words_mean": 491.33684210526314,
+    "words_min": 227,
+    "words_max": 733,
+    "empty": 0,
+    "short": 0,
+    "cut_off": 5,
+    "refusals": 0,
+    "same_as_greedy": {
+      "t0.3_p0.3": 0.03289473684210526,
+      "t0.5_p0.5": 0.0,
+      "t0.7_p0.7": 0.0,
+      "t0.9_p0.9": 0.0
+    }
+  },
+  "qwen": {
+    "texts": 760,
+    "greedy": 152,
+    "sampled": 608,
+    "words_mean": 332.43684210526317,
+    "words_min": 28,
+    "words_max": 647,
+    "empty": 0,
+    "short": 0,
+    "cut_off": 0,
+    "refusals": 5,
+    "same_as_greedy": {
+      "t0.3_p0.3": 0.14473684210526316,
+      "t0.5_p0.5": 0.013157894736842105,
+      "t0.7_p0.7": 0.0,
+      "t0.9_p0.9": 0.0
+    }
+  },
+  "glm": {
+    "texts": 760,
+    "greedy": 152,
+    "sampled": 608,
+    "words_mean": 403.3,
+    "words_min": 69,
+    "words_max": 600,
+    "empty": 0,
+    "short": 0,
+    "cut_off": 0,
+    "refusals": 0,
+    "same_as_greedy": {
+      "t0.3_p0.3": 0.05263157894736842,
+      "t0.5_p0.5": 0.0,
+      "t0.7_p0.7": 0.0,
+      "t0.9_p0.9": 0.0
+    }
+  }
+}

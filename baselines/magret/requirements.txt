@@ -1,0 +1,10 @@
+# On top of ../../requirements.txt. Generation also needs llama.cpp (llama-server).
+matplotlib
+pytest
+rouge-score
+# only on a computer with an NVIDIA card
+accelerate; sys_platform == "linux"
+bitsandbytes; sys_platform == "linux"
+# only for the closed models, which are switched off
+openai>=3
+anthropic>=2

@@ -1,0 +1,53 @@
+# MAGRET training. The paper gives only: both modules trained 100 epochs with the best weights
+# chosen on the validation set, then 50 more epochs "to integrate the prediction results".
+# Everything else here is our choice (marked [A] in docs/PAPER_NOTES.md).
+
+seeds: [0, 1, 2]
+
+statistical:            # classifier on the 6 similarities x rewrite models  (= w/o Sem)
+  epochs: 100
+  hidden: 64            # 0 = a single linear layer
+  dropout: 0.1
+  lr: 0.01
+  weight_decay: 0.0001
+
+semantic:               # contrastive BERT + source classifier              (= w/o ReT)
+  encoder: google-bert/bert-base-uncased
+  pooling: mean         # mean | cls
+  max_len: 256          # tokens; texts are mostly 150-500 tokens
+  epochs: 100
+  patience: 12          # stop after this many epochs without validation gain (0 = never)
+  batch_size: 12        # instances of one prompt per step; the prompt's rewrites are added
+  lr: 0.00002
+  weight_decay: 0.01
+  warmup: 0.1
+  contrastive_weight: 1.0
+  tau: 0.1              # InfoNCE temperature
+  margin: 0.3           # cosine above this is penalised for negative-only pairs (human vs greedy)
+
+fusion:                 # integrates both modules + encoder cosines to the rewrites (= MAGRET)
+  epochs: 50
+  hidden: 32
+  dropout: 0.1
+  lr: 0.01
+  weight_decay: 0.0001
+  # Which split the fusion layer is fitted on. The modules above have seen `train`, where their
+  # outputs are over-confident, so stacking on `train` would just learn to trust the BERT.
+  fit_on: val           # val | train | train+val
+
+# SeqXGPT baseline (magret.whitebox + magret.seqxgpt). Architecture and optimiser follow the
+# original code (github.com/Jihuai-wpy/SeqXGPT); the paper says only "trained 100 epochs".
+seqxgpt:
+  whitebox:
+    max_tokens: 512     # tokens scored per text (longer texts are cut; the vote needs no more)
+    batch_tokens: 4096  # padded tokens per forward pass
+  max_words: 400        # words per text given to the classifier
+  epochs: 100
+  batch_size: 32
+  # Original default 5e-5 is tuned for ~30k training documents; ours has 340, i.e. ~1,100 steps.
+  # With a list, the value with the best validation Macro-F1 (first seed) is used.
+  lr: [0.00005, 0.0005]
+  weight_decay: 0.1
+  warmup: 0.1
+  dropout: 0.1
+  balanced: false       # plain cross-entropy as in the original (1 human text per 16 machine texts)

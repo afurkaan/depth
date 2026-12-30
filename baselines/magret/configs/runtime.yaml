@@ -1,0 +1,12 @@
+# How this machine is used. Both cards are GTX 1080 Ti, but they do not cool equally.
+#
+# GPU 0 reaches 90-91 C at only ~135 W with its fan at 100 % (measured 2026-11-25) and then
+# throttles; GPU 1 holds ~80 C at 275 W. So sustained work goes to GPU 1 only, and anything
+# running on a listed GPU is paused when that GPU gets hotter than `limit_c`.
+
+gpus: [1]                # GPUs that may carry generation / training load
+
+thermal:
+  limit_c: 83            # pause the GPU's jobs at or above this temperature ...
+  resume_c: 76           # ... and continue once it has cooled down to this
+  poll_s: 15
