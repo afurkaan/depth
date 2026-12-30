@@ -4,15 +4,18 @@ import { confidence, el, gauge, lang, num, setLang, t, tone, values, verdict } f
 
 const $ = id => document.getElementById(id);
 const text = $("text");
-let models = [], samples = [], sample = null, offline = false, unfolded = false;
+let models = [], samples = [], offline = false, unfolded = false;
+let sample = null;                                                       // the chosen example, null for the reader's own text
+const drafts = {};                                                       // what was typed: "own" and changed examples by id
+let fileName = "", problem = null;                                       // of the last upload
 let run = { text: "", results: {} };                                     // results[id] = {state, result}
 let ticket = 0;                                                          // a newer run cancels an older one
 const depthView = new DepthView();
 
 // ---------------------------------------------------------------- texts and form
-function chooseSample(s) {
-  sample = s;
-  text.value = s ? s.text : "";
+function choose(s) {
+  sample = s; problem = null;
+  text.value = drafts[s ? s.id : "own"] ?? s?.text ?? "";
   text.scrollTop = 0;
   resetRun();
 }
@@ -22,6 +25,25 @@ function resetRun() {
   run = { text: "", results: {} };
   depthView.reset();
   render();
+}
+
+const changed = () => !!sample && text.value !== sample.text;
+
+async function openFile(file) {
+  if (!file) return;
+  const mine = ++ticket;
+  try {
+    const res = await fetch("/api/file?name=" + encodeURIComponent(file.name), { method: "POST", body: file });
+    const answer = await res.json();
+    if (mine !== ticket) return;
+    if (!res.ok) throw answer.detail;
+    drafts.own = answer.text; fileName = file.name;
+    choose(null);
+  } catch (e) {
+    if (mine !== ticket) return;
+    problem = typeof e === "string" ? e : "broken";
+    renderForm();
+  }
 }
 
 const wordCount = () => (text.value.match(/\S+/g) || []).length;
@@ -40,7 +62,7 @@ function renderForm() {
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   text.setAttribute("aria-label", t("text"));
   if ($("samples").childElementCount !== samples.length)
-    $("samples").replaceChildren(...samples.map(s => el("button", { type: "button", onclick: () => chooseSample(s) })));
+    $("samples").replaceChildren(...samples.map(s => el("button", { type: "button", onclick: () => choose(s) })));
   samples.forEach((s, i) => {
     const b = $("samples").children[i];
     b.textContent = t("topics." + s.id);
@@ -49,10 +71,13 @@ function renderForm() {
 
   const n = wordCount(), busy = Object.values(run.results).some(r => r.state === "running");
   const loading = !offline && (!models.length || models.some(m => m.state === "loading"));
-  $("count").textContent = n ? t("words", { n }) : "";
+  $("own").setAttribute("aria-pressed", !sample);
+  $("clear").hidden = sample ? !changed() : !text.value;
+  $("clear").textContent = t(sample ? "restore" : "clear");
+  $("count").replaceChildren(...!sample && fileName ? [el("b", { textContent: fileName, title: fileName })] : [], n ? t("words", { n: num(n, 0) }) : "");
   $("go").disabled = busy || loading || !n || !models.some(m => m.state === "ready");
   $("go").textContent = t(busy ? "running" : loading ? "loading" : "analyze");
-  const note = offline ? "offline" : n && !looksEnglish(text.value) ? "notEnglish" : n && n < 65 ? "short" : null;
+  const note = offline ? "offline" : problem ? "file." + problem : n && !looksEnglish(text.value) ? "notEnglish" : n && n < 65 ? "short" : null;
   $("note").hidden = !note;
   $("note").textContent = note ? t(note) : "";
 }
@@ -69,7 +94,7 @@ function renderStage() {
     if (m.state === "missing") wrap.append(el("p", { textContent: t("missingFiles", { f: m.missing.join(", ") }) }));
     return;
   }
-  depthView.sample = sample;
+  depthView.sample = run.sample;
   depthView.auroc = m.metrics?.mage;
   wrap.append(depthView.node);
   depthView.render();
@@ -102,6 +127,7 @@ function renderBaselines() {
   const root = $("baselines");
   root.hidden = !run.text;
   root.replaceChildren(el("div", { className: "wrap" }, el("h2", { textContent: t("baselines") }),
+    depthView.parts.length > 1 ? el("p", { className: "limit", textContent: t("firstTokens") }) : null,
     el("ul", {}, ...models.filter(m => m.id !== "depth").map(baselineRow))));
 }
 
@@ -116,6 +142,7 @@ function positionFixer(s) {
   const pair = ([a, b]) => [at[a], at[b]];
   return e => {
     if (e.spans) e.spans = e.spans.map(pair);
+    e.sentences?.forEach(m => { [m.start, m.end] = pair([m.start, m.end]); });
     if (e.keywords) e.keywords = e.keywords.map(pair);
     e.masked?.forEach(m => { [m.start, m.end] = pair([m.start, m.end]); });
     return e;
@@ -145,7 +172,10 @@ async function analyze(id, mine) {
       for (const e of lines.map(l => fix(JSON.parse(l)))) {
         if (e.type === "error") throw new Error("model");
         // DEPTH counts as finished when its animation gets to the verdict
-        if (id === "depth") depthView.push(e, run.text, () => finish("done", e));
+        if (id === "depth") {
+          depthView.push(e, run.text, () => finish("done", e));
+          if (e.type === "parts") renderBaselines();
+        }
         last = e;
       }
       if (done) { if (id !== "depth") finish("done", last); return; }
@@ -161,29 +191,43 @@ $("form").onsubmit = e => {
   e.preventDefault();
   const mine = ++ticket;
   const chosen = models.filter(m => m.state === "ready").map(m => m.id);
-  run = { text: text.value, results: Object.fromEntries(chosen.map(id => [id, { state: "running" }])) };
+  run = { text: text.value, sample: changed() ? null : sample, results: Object.fromEntries(chosen.map(id => [id, { state: "running" }])) };
   depthView.reset();
   render();
   chosen.forEach(id => analyze(id, mine));
   $("stage").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
 };
 text.oninput = () => {
-  if (sample && text.value !== sample.text) sample = null;
+  drafts[sample ? sample.id : "own"] = text.value;
+  if (!sample && !text.value) fileName = "";
+  problem = null;
   if (run.text) resetRun(); else renderForm();
 };
-$("clear").onclick = () => { chooseSample(null); text.focus(); };
+$("own").onclick = () => { choose(null); text.focus({ preventScroll: true }); };
+$("clear").onclick = () => {
+  delete drafts[sample ? sample.id : "own"];
+  if (!sample) fileName = "";
+  choose(sample);
+  text.focus({ preventScroll: true });
+};
+$("upload").onclick = () => $("file").click();
+$("file").onchange = () => { openFile($("file").files[0]); $("file").value = ""; };
+const holdsFile = e => [...e.dataTransfer?.types ?? []].includes("Files");
+$("form").ondragover = e => { if (holdsFile(e)) { e.preventDefault(); $("form").classList.add("drop"); } };
+$("form").ondragleave = e => { if (!$("form").contains(e.relatedTarget)) $("form").classList.remove("drop"); };
+$("form").ondrop = e => { $("form").classList.remove("drop"); if (holdsFile(e)) { e.preventDefault(); openFile(e.dataTransfer.files[0]); } };
 document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { setLang(b.dataset.lang); render(); });
 
 async function poll() {
   try {
     const next = await (await fetch("/api/models")).json();
-    const changed = offline || JSON.stringify(next) !== JSON.stringify(models);
+    const news = offline || JSON.stringify(next) !== JSON.stringify(models);
     offline = false; models = next;
-    if (changed) render();
+    if (news) render();
   } catch { offline = true; renderForm(); }
   if (offline || models.some(m => m.state === "loading")) setTimeout(poll, 1500);
 }
 
 render();
-fetch("/api/samples").then(r => r.json()).then(s => { samples = s; if (!text.value) chooseSample(s[0]); else render(); }).catch(() => {});
+fetch("/api/samples").then(r => r.json()).then(s => { samples = s; render(); }).catch(() => {});
 poll();

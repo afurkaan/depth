@@ -39,6 +39,15 @@ Llama-2 runs with 4-bit weights. On an NVIDIA card bitsandbytes does that. Every
 the weights once into a file of 4 GB; the download script calls it. A text takes 5 to 10 seconds on an M1. The downloaded
 weights (`depth/models/llama2-chat/model-0000*.safetensors`, 13.5 GB) are not needed after that.
 
+A text can be typed, pasted or read from a PDF, Word (.docx) or TXT file ([app/documents.py](app/documents.py)); scanned PDFs
+have no text and are refused. Files are not stored. Llama-2 reads 511 tokens at a time, so DEPTH cuts a longer text at sentence
+ends into parts of about 460 tokens, at most ten, and gives the mean of their probabilities, weighted by length. This mean was not
+tested as a detector of its own. SGG-ATD and M-RangeDetector read the first 512 tokens.
+
+Sentences that resemble AI text are marked by a second network, `loc2_all`, from the same reading. On texts that are partly
+AI-written it reaches an AUROC of 0.91 per sentence. It marks about one in ten sentences of human texts too, so one or two marked
+sentences in a long text mean little ([method report](depth/REPORT.md), tests 9 and 10).
+
 A probability between 0.45 and 0.55 is shown as "uncertain". [app/depth.json](app/depth.json) holds what turns the score of
 DEPTH into a probability, fitted on 2,000 MAGE training texts that the network was not trained on, and the averages of human
 and AI texts that the page draws.

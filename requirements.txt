@@ -7,6 +7,7 @@ nltk==3.10.4
 numpy==2.4.6
 scikit-learn==1.9.1
 tqdm==4.70.1
+pypdf==7.4.2
 rapidfuzz==3.14.6
 # language models with 4-bit weights, on NVIDIA cards only: DEPTH on Llama-2, Binoculars, SeqXGPT
 accelerate==1.16.0; sys_platform == "linux"

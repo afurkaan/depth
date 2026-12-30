@@ -1,4 +1,4 @@
-import { el, t } from "./i18n.js";
+import { el, t, values } from "./i18n.js";
 
 /** The text with its masked words, each with ALBERT's prediction where that was wrong. */
 export function renderMasked(text, result) {
@@ -12,6 +12,6 @@ export function renderMasked(text, result) {
     at = m.end;
   }
   node.append(text.slice(at));
-  return [el("p", { textContent: t("sgg.count", { k: result.keywords.length, m: result.masked.length, c: right }) }), node,
+  return [values([t("sgg.count"), `${result.masked.length} / ${result.keywords.length}`], [t("sgg.right"), `${right} / ${result.masked.length}`]), node,
     el("p", { className: "keys" }, el("span", {}, el("i", { className: "box hit" }), t("sgg.hit")), el("span", {}, el("i", { className: "box" }), t("sgg.miss")))];
 }

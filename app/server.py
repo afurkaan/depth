@@ -6,11 +6,13 @@ import threading
 import traceback
 
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request as Upload
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+import documents
 from detectors import DETECTORS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -36,7 +38,7 @@ def load_all():
 
 class Request(BaseModel):
     model: str
-    text: str = Field(min_length=1, max_length=50_000)
+    text: str = Field(min_length=1, max_length=documents.MAX_CHARS)
 
 
 @app.get("/api/models")
@@ -50,6 +52,20 @@ def models():
 def samples():
     with open(os.path.join(HERE, "samples.json"), encoding="utf-8") as f:
         return json.load(f)
+
+
+@app.post("/api/file")
+async def file(name: str, upload: Upload):
+    """The text of a PDF, Word or text file, sent as the body of the request."""
+    data = bytearray()
+    async for chunk in upload.stream():
+        data += chunk
+        if len(data) > documents.MAX_BYTES:
+            raise HTTPException(400, "size")
+    try:
+        return {"text": await run_in_threadpool(documents.read, name, bytes(data))}
+    except documents.Unreadable as e:
+        raise HTTPException(400, str(e))
 
 
 @app.post("/api/analyze")

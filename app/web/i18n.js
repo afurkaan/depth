@@ -1,7 +1,8 @@
 // Every visible string of the page, in both languages.
 const TEXT = {
   tr: {
-    text: "Metin", samples: "Örnek metinler", placeholder: "İngilizce bir metin yapıştırın veya yazın",
+    text: "Metin", samples: "Örnek metinler", placeholder: "İngilizce metninizi buraya yazın, yapıştırın ya da PDF, Word veya TXT dosyası bırakın",
+    own: "Kendi metnim", upload: "Dosya yükle", restore: "Örneği geri yükle",
     analyze: "Analiz et", running: "Analiz ediliyor", loading: "Modeller yükleniyor", clear: "Temizle", words: "{n} kelime",
     human: "İnsan", ai: "Yapay zekâ", unsure: "Kararsız", percent: "%{p}", confidence: "Güven",
     truth: "Gerçek etiket", source: "Kaynak",
@@ -10,6 +11,11 @@ const TEXT = {
     offline: "Sunucuya bağlanılamıyor.",
     notEnglish: "Modeller yalnızca İngilizce metinlerle eğitildi.",
     short: "65 kelimeden kısa metinlerde doğruluk düşüktür.",
+    firstTokens: "SGG-ATD ve M-RangeDetector metnin ilk 512 token'ını okur.",
+    file: {
+      type: "Yalnızca PDF, Word (.docx) ve TXT dosyaları açılabilir.", size: "Dosya 20 MB'tan büyük.", locked: "PDF parola korumalı.",
+      broken: "Dosya okunamadı.", empty: "Dosyada metin bulunamadı.",
+    },
     missingFiles: "Eksik dosyalar: {f}",
     baselines: "Baseline sonuçları", model: "Model", prediction: "Tahmin", auroc: "Test AUROC", f1: "Test makro F1", paper: "Makale",
     domains: { essay: "Öğrenci yazısı", cw: "Hikâye", news: "Haber", ghostbuster: "Ghostbuster", mage: "MAGE", squad: "SQuAD" },
@@ -20,22 +26,23 @@ const TEXT = {
     },
     sgg: {
       open: "Maskelenen kelimeler",
-      count: "{k} anahtar kelimenin {m} tanesi maskelendi, ALBERT bunların {c} tanesini doğru tahmin etti.",
-      hit: "doğru tahmin", miss: "yanlış tahmin (gri: ALBERT'in tahmini)",
+      count: "Maskelenen", right: "ALBERT'in doğru tahmini",
+      hit: "doğru tahmin", miss: "yanlış tahmin, yanında ALBERT'in önerisi",
     },
     depth: {
-      prediction: "DEPTH tahmini", title: "Katman analizi",
-      caption: "Satırlar Llama-2-7B'nin katmanları, sütunlar metindeki kelimeler. Açık renk, kelimenin o katmanda düşük olasılıkla tahmin edildiğini gösterir.",
+      prediction: "DEPTH tahmini",
       steps: ["Metin", "Llama-2-7B katmanları", "Katman profili", "Sınıflandırıcı"],
-      heat: "Kelime surprisal değerleri", profile: "Ortalama surprisal",
-      guessFor: "“{w}” tahminleri", guess: "Tahminler",
-      low: "düşük", high: "yüksek", early: "insan ortalamasından sığ", late: "insan ortalamasından derin",
-      layer: "Katman {l}", reading: "Metin okunuyor", deciding: "Sınıflandırılıyor",
+      heat: "Kelimelerin her katmandaki surprisal değeri", profile: "Ortalama surprisal",
+      low: "düşük", high: "yüksek",
+      layer: "Katman {l}", layerAxis: "Katman", reading: "Metin okunuyor", deciding: "Sınıflandırılıyor",
       replay: "Yeniden oynat", pause: "Duraklat", play: "Devam et",
       thisText: "bu metin", humanAvg: "insan ort.", aiAvg: "yapay zekâ ort.",
       meanDepth: "Ortalama derinlik", humanDepth: "İnsan ortalaması", atLayer: "{l}. katman",
-      word: "Kelime", wordDepth: "Derinlik", notScored: "Puanlamaya dahil değil",
-      truncated: "Metnin ilk 512 token'ı analiz edildi.",
+      wordTitle: "“{w}” için katman tahminleri", wordTitleEmpty: "Katman tahminleri",
+      guess: "Tahmin edilen kelime", chance: "Doğru kelimenin olasılığı", blank: "(boşluk)", tiny: "<%1",
+      wordDepth: "Kelimenin derinliği", notScored: "İlk kelimeler puanlanmaz",
+      sentence: "cümle", marked: "yapay zekâya benzeyen cümleler, {a} / {b}",
+      part: "Bölüm", cut: "Metnin ilk {a} kelimesi analiz edildi, toplam {b}.",
       tooShort: "Analiz için en az 25 kelime gerekir.",
     },
     topics: {
@@ -45,7 +52,8 @@ const TEXT = {
     },
   },
   en: {
-    text: "Text", samples: "Example texts", placeholder: "Paste or type an English text",
+    text: "Text", samples: "Example texts", placeholder: "Type or paste your English text here, or drop a PDF, Word or TXT file",
+    own: "My text", upload: "Upload file", restore: "Restore example",
     analyze: "Analyze", running: "Analyzing", loading: "Loading models", clear: "Clear", words: "{n} words",
     human: "Human", ai: "AI", unsure: "Uncertain", percent: "{p}%", confidence: "Confidence",
     truth: "True label", source: "Source",
@@ -54,6 +62,11 @@ const TEXT = {
     offline: "Cannot connect to the server.",
     notEnglish: "The models were trained on English text only.",
     short: "Accuracy is low for texts under 65 words.",
+    firstTokens: "SGG-ATD and M-RangeDetector read the first 512 tokens of the text.",
+    file: {
+      type: "Only PDF, Word (.docx) and TXT files can be opened.", size: "The file is larger than 20 MB.", locked: "The PDF is password-protected.",
+      broken: "The file could not be read.", empty: "No text was found in the file.",
+    },
     missingFiles: "Missing files: {f}",
     baselines: "Baseline results", model: "Model", prediction: "Prediction", auroc: "Test AUROC", f1: "Test macro-F1", paper: "Paper",
     domains: { essay: "Student essays", cw: "Stories", news: "News", ghostbuster: "Ghostbuster", mage: "MAGE", squad: "SQuAD" },
@@ -64,22 +77,23 @@ const TEXT = {
     },
     sgg: {
       open: "Masked words",
-      count: "{m} of {k} keywords were masked. ALBERT predicted {c} of them correctly.",
-      hit: "correct prediction", miss: "wrong prediction (grey: ALBERT's prediction)",
+      count: "Masked", right: "Predicted correctly by ALBERT",
+      hit: "correct prediction", miss: "wrong prediction, next to it the word ALBERT chose",
     },
     depth: {
-      prediction: "DEPTH prediction", title: "Layer analysis",
-      caption: "Rows are the layers of Llama-2-7B, columns are the words of the text. Light colours mark words that are predicted with low probability at that layer.",
+      prediction: "DEPTH prediction",
       steps: ["Text", "Llama-2-7B layers", "Layer profile", "Classifier"],
-      heat: "Word surprisal", profile: "Mean surprisal",
-      guessFor: "“{w}” predictions", guess: "Predictions",
-      low: "low", high: "high", early: "shallower than the human average", late: "deeper than the human average",
-      layer: "Layer {l}", reading: "Reading text", deciding: "Classifying",
+      heat: "Surprisal of every word at every layer", profile: "Mean surprisal",
+      low: "low", high: "high",
+      layer: "Layer {l}", layerAxis: "Layer", reading: "Reading text", deciding: "Classifying",
       replay: "Replay", pause: "Pause", play: "Resume",
       thisText: "this text", humanAvg: "human avg.", aiAvg: "AI avg.",
       meanDepth: "Mean depth", humanDepth: "Human average", atLayer: "layer {l}",
-      word: "Word", wordDepth: "Depth", notScored: "Not scored",
-      truncated: "The first 512 tokens of the text were analyzed.",
+      wordTitle: "Layer predictions for “{w}”", wordTitleEmpty: "Layer predictions",
+      guess: "Predicted word", chance: "Probability of the actual word", blank: "(space)", tiny: "<1%",
+      wordDepth: "Depth of the word", notScored: "The first words are not scored",
+      sentence: "sentence", marked: "sentences that resemble AI text, {a} of {b}",
+      part: "Part", cut: "The first {a} of {b} words were analyzed.",
       tooShort: "The analysis needs at least 25 words.",
     },
     topics: {
@@ -103,6 +117,9 @@ export const verdict = p => p > 0.45 && p < 0.55 ? "unsure" : p >= 0.5 ? "ai" : 
 export const tone = p => ({ ai: "is-ai", human: "is-human", unsure: "" })[verdict(p)];
 /** Probability of the likelier class, as "72%". */
 export const confidence = p => t("percent", { p: Math.min(99, Math.round(Math.max(p, 1 - p) * 100)) });
+
+/** Probability of one word, as "72%"; small ones as "<1%". */
+export const chance = p => p < .005 ? t("depth.tiny") : t("percent", { p: Math.round(p * 100) });
 
 export function el(tag, props = {}, ...children) {
   const n = Object.assign(document.createElement(tag), props);

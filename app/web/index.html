@@ -27,15 +27,22 @@
   <main class="wrap">
     <form id="form" class="entry">
       <div class="write">
-        <textarea id="text" spellcheck="false" maxlength="50000" data-ph="placeholder"></textarea>
+        <textarea id="text" spellcheck="false" maxlength="100000" data-ph="placeholder"></textarea>
         <p id="note" class="note" hidden></p>
         <div class="foot">
           <button id="go" class="go" type="submit"></button>
-          <button id="clear" class="plain" type="button" data-t="clear"></button>
+          <button id="upload" class="plain" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3.5M6.2 7 10 3.2 13.8 7M3.5 12.5v2.8c0 .8.6 1.4 1.4 1.4h10.2c.8 0 1.4-.6 1.4-1.4v-2.8"/></svg><span data-t="upload"></span>
+          </button>
+          <input id="file" type="file" accept=".pdf,.docx,.txt,.md" hidden>
+          <button id="clear" class="plain" type="button"></button>
           <span id="count"></span>
         </div>
       </div>
       <div class="samples">
+        <button id="own" class="own" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 16.5l.8-3.6L13.6 3.6a1.6 1.6 0 0 1 2.3 0l.5.5a1.6 1.6 0 0 1 0 2.3L7.1 15.7z"/></svg><span data-t="own"></span>
+        </button>
         <h2 data-t="samples"></h2>
         <div id="samples"></div>
       </div>

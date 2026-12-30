@@ -67,9 +67,34 @@ class Detector:
         raise NotImplementedError
 
 
+def split(line, tokenizer, longest=511, usual=460, most=10):
+    """Passages of a long text as [first word, end word) pairs. The model reads 511 tokens at a time, so a longer text is
+    cut into parts of about the same length, at the end of a sentence where there is one near by."""
+    words = [m.span() for m in re.finditer(r"\S+", line)]
+    ends = [b for _, b in tokenizer(line, add_special_tokens=False, return_offsets_mapping=True, verbose=False)["offset_mapping"]]
+    if len(ends) <= longest:
+        return [(0, len(words))]
+    upto = np.searchsorted(ends, [b for _, b in words], side="right")          # tokens up to the end of each word
+    size = len(ends) / np.ceil(len(ends) / usual)
+    closes = np.array([bool(re.search(r"[.!?][\"')\]]*$", line[a:b])) for a, b in words])
+    parts, first, before = [], 0, 0
+    while first < len(words) and len(parts) < most:
+        if len(ends) - before <= longest:
+            end = len(words)
+        else:
+            fits = np.flatnonzero(upto[first:] - before <= longest) + first
+            near = fits[closes[fits] & (upto[fits] - before > size - 120)]
+            pick = near if len(near) else fits[-1:] if len(fits) else np.array([first])
+            end = int(pick[np.abs(upto[pick] - before - size).argmin()]) + 1
+        parts.append((first, end))
+        first, before = end, int(upto[end - 1])
+    return parts
+
+
 class Depth(Detector):
     """The best version of DEPTH we trained: Llama-2-7B-chat read at every layer, then a small network on the
-    token-by-layer map (depth/networks.py). app/depth.json turns its score into a probability."""
+    token-by-layer map (depth/networks.py). app/depth.json turns its score into a probability. A second network
+    gives one score per sentence from the same reading."""
     id, name = "depth", "DEPTH"
     llama = "depth/models/llama2-chat"
     files = [f"{llama}/config.json", f"{llama}/tokenizer.json", "depth/models/lens-llama2-chat/params.pt"]
@@ -86,8 +111,8 @@ class Depth(Detector):
         from depth.scorer import LlamaReader
         with open(os.path.join(ROOT, "app/depth.json")) as f:
             self.w = json.load(f)
-        self.networks = networks.load("llama2-chat", names={self.w["network"]})
-        self.score_all = networks.score_all
+        self.net = networks
+        self.networks = networks.load("llama2-chat", names={self.w["network"], self.w["sentence_network"]})
         self.auroc = mage_auroc(f"llama2:{self.w['network']}")
         self.reader = LlamaReader()
         self.reader.lock = GPU
@@ -102,25 +127,52 @@ class Depth(Detector):
         n = np.log(tokens)
         return float(1 / (1 + np.exp(-(constant + slope * score + length * n + both * score * n))))
 
+    def sentences(self, line, reading, logits, places):
+        """Sentences that were read, in the text as typed. Marked: above the score that 95 % of the sentences in human
+        texts stay under."""
+        starts, out = [m.start() for m in re.finditer(r"\S+", line)], []
+        for s in self.net.sentences(line, reading.token_spans, logits):
+            mine = [i for i, a in enumerate(starts) if s["start"] <= a < s["end"]]
+            if mine and s["score"] is not None:
+                out.append({"start": places[mine[0]][0], "end": places[mine[-1]][1], "marked": s["score"] >= self.w["sentence_level"]})
+        return out
+
     def run(self, text):
+        """Events: the passages, then for each passage its words, layers and result, then the result of the whole text."""
+        places = [m.span() for m in re.finditer(r"\S+", text)]
+        parts = split(" ".join(text.split()), self.reader.tok) if places else [(0, 0)]
+        spans = [[places[a][0], places[b - 1][1]] if places else [0, 0] for a, b in parts]
+        yield {"type": "parts", "spans": spans, "words_read": parts[-1][1], "words": len(places)}
+        done = []
+        for k, (a, b) in enumerate(spans):
+            for event in self.read(text[a:b], a):
+                yield {**event, "part": k}
+            done.append(event)
+        known = [e for e in done if e["p_ai"] is not None]
+        mean = lambda key: float(np.average([e[key] for e in known], weights=[e["scored_tokens"] for e in known])) if known else None
+        yield {"type": "result", "p_ai": mean("p_ai"), "mean_depth": mean("mean_depth")}
+
+    def read(self, text, offset):
         # The model sees one line with single spaces, as in the experiments, so that layout cannot decide.
         # The words are the same ones in the same order; the page gets their places in the text as typed.
-        places = [[m.start(), m.end()] for m in re.finditer(r"\S+", text)]
-        for event in self.reader.stream(" ".join(text.split()), start_token=True, everything=True):
+        places, line = [[m.start() + offset, m.end() + offset] for m in re.finditer(r"\S+", text)], " ".join(text.split())
+        for event in self.reader.stream(line, start_token=True, everything=True):
             if event[0] == "words":
-                _, words, scored, truncated, n_tokens = event
-                yield {"type": "words", "spans": places[:len(words)], "scored": scored.tolist(), "truncated": truncated,
-                       "tokens": n_tokens, "layers": self.reader.n_layers, "profiles": self.w["profiles"], "depths": self.w["depths"]}
+                _, words, scored, _, n_tokens = event
+                yield {"type": "words", "spans": places[:len(words)], "scored": scored.tolist(), "tokens": n_tokens,
+                       "layers": self.reader.n_layers, "profiles": self.w["profiles"], "depths": self.w["depths"]}
             elif event[0] == "layer":
                 _, layer, surprisal, guesses = event
                 yield {"type": "layer", "layer": layer, "surprisal": rounded(surprisal, 2),
                        "guesses": [guesses.get(i) for i in range(len(surprisal))]}
             else:
                 r = event[1]
-                score = self.score_all(self.networks, r.table or {"surp": []}).get(self.w["network"])      # None: too short
-                yield {"type": "result", "p_ai": None if score is None else self.probability(float(score), r.n_scored_tokens),
+                scores = self.net.score_all(self.networks, r.table or {"surp": []})      # empty: too short
+                score = scores.get(self.w["network"])
+                yield {"type": "part", "p_ai": None if score is None else self.probability(float(score), r.n_scored_tokens),
                        "depth": rounded(r.depth, 3), "mean_depth": float(r.depth[r.usable].mean()) if r.usable.any() else None,
-                       "profile": rounded(r.profile, 3)}
+                       "profile": rounded(r.profile, 3), "scored_tokens": r.n_scored_tokens,
+                       "sentences": self.sentences(line, r, scores[self.w["sentence_network"]], places) if scores else []}
 
 
 class SGGATD(Detector):
